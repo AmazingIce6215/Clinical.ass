@@ -125,6 +125,15 @@ const list: Source[] = [
   { id: "bts-oxygen-2017", publisher: "Thorax", title: "O'Driscoll BR, et al. BTS guideline for oxygen use in adults in healthcare and emergency settings", year: 2017, url: "https://doi.org/10.1136/thoraxjnl-2016-209729" },
   { id: "nice-cg95", publisher: "NICE", title: "Recent-onset chest pain of suspected cardiac origin: assessment and diagnosis (CG95)", url: "https://www.nice.org.uk/guidance/cg95" },
   { id: "esc-acs-2023", publisher: "European Heart Journal", title: "Byrne RA, et al. 2023 ESC Guidelines for the management of acute coronary syndromes", year: 2023, url: "https://doi.org/10.1093/eurheartj/ehad191" },
+  { id: "resus-nls-2021", publisher: "Resuscitation Council UK", title: "Newborn resuscitation and support of transition of infants at birth guidelines", year: 2021, url: "https://www.resus.org.uk/library/2021-resuscitation-guidelines/newborn-resuscitation-and-support-transition-infants-birth" },
+  { id: "who-newborn-resus-2012", publisher: "World Health Organization", title: "Guidelines on basic newborn resuscitation", year: 2012, url: "https://www.who.int/publications/i/item/9789241503693" },
+  { id: "nice-ng195", publisher: "NICE", title: "Neonatal infection: antibiotics for prevention and treatment (NG195)", url: "https://www.nice.org.uk/guidance/ng195" },
+  { id: "who-preterm-2022", publisher: "World Health Organization", title: "WHO recommendations for care of the preterm or low-birth-weight infant", year: 2022, url: "https://www.who.int/publications/i/item/9789240058262" },
+  { id: "who-imci-2014", publisher: "World Health Organization", title: "Integrated Management of Childhood Illness (IMCI) chart booklet", year: 2014, url: "https://www.who.int/publications/m/item/integrated-management-of-childhood-illness---chart-booklet-(march-2014)" },
+  { id: "bts-sign-asthma-2019", publisher: "British Thoracic Society and SIGN", title: "British guideline on the management of asthma (SIGN 158)", year: 2019, url: "https://www.brit-thoracic.org.uk/quality-improvement/guidelines/asthma/" },
+  { id: "who-growth-standards", publisher: "World Health Organization", title: "WHO Child Growth Standards", url: "https://www.who.int/tools/child-growth-standards" },
+  { id: "who-sam-2023", publisher: "World Health Organization", title: "WHO guideline on the prevention and management of wasting and nutritional oedema (acute malnutrition) in infants and children under 5 years", year: 2023, url: "https://www.who.int/publications/i/item/9789240082830" },
+  { id: "aha-chd-screening-2009", publisher: "Circulation", title: "Mahle WT, et al. Role of pulse oximetry in examining newborns for congenital heart disease (AHA/AAP scientific statement)", year: 2009, url: "https://doi.org/10.1161/CIRCULATIONAHA.109.192576" },
 ];
 
 export const SOURCES: Record<string, Source> = Object.fromEntries(list.map((s) => [s.id, s]));
