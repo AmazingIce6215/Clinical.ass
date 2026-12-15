@@ -7,6 +7,9 @@ import { AppShell } from "@/components/app-shell";
 import { ARTICLES, PAPER_LABEL, SUBJECT_LABEL, SUBJECT_PAPER, type Subject } from "@/lib/content";
 import { useLearner } from "@/lib/learner/store";
 import { search } from "@/lib/search";
+import { topicMapStats } from "@/lib/content/topic-map";
+
+const MAP_STATS = topicMapStats();
 
 const SUBJECTS = Object.keys(SUBJECT_LABEL) as Subject[];
 
@@ -36,7 +39,11 @@ export default function LibraryPage() {
             <p className="section-label">Library</p>
             <h1 className="mt-1 text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl">Read it once, properly.</h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-muted sm:text-base">
-              {ARTICLES.length} high-yield ERPM topics, each with a nutshell, red flags, what the consultant will ask, and the public guideline it is based on.
+              {ARTICLES.length} topics written so far, each with a nutshell, red flags, what the consultant will ask, and the public guideline it is based on.{" "}
+              <Link href="/library/map" className="font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4">
+                See all {MAP_STATS.total} topics on the map
+              </Link>
+              .
             </p>
           </div>
           <div className="flex items-center gap-3">

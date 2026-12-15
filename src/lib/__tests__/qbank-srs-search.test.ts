@@ -143,3 +143,21 @@ describe("content integrity", () => {
     }
   });
 });
+
+describe("topic map", () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { TOPIC_MAP, topicMapStats } = require("@/lib/content/topic-map") as typeof import("@/lib/content/topic-map");
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { ARTICLES: ALL } = require("@/lib/content") as typeof import("@/lib/content");
+
+  test("every written article sits somewhere on the map", () => {
+    const slugs = new Set(TOPIC_MAP.flatMap((s) => s.topics.map((t) => t.slug)));
+    expect(ALL.filter((a) => !slugs.has(a.slug)).map((a) => a.slug)).toEqual([]);
+  });
+
+  test("counts written topics once", () => {
+    const stats = topicMapStats();
+    expect(stats.written).toBe(ALL.length);
+    expect(stats.total).toBeGreaterThan(350);
+  });
+});

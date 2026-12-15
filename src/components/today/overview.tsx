@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ARTICLES, QUESTIONS, SUBJECT_LABEL, SUBJECT_PAPER, type Article, type ErpmPaper, type Subject } from "@/lib/content";
+import { TOPIC_MAP, topicMapStats } from "@/lib/content/topic-map";
 import { articleMastery, dailyTallies, overallAccuracy, type MasteryBand } from "@/lib/learner/overview";
 import { daysUntil, setExamDate, streak, type LearnerState } from "@/lib/learner/store";
 import { cn } from "@/lib/utils";
@@ -168,6 +169,14 @@ export function SyllabusMap({ learner }: { learner: LearnerState }) {
   const mastery = articleMastery(learner.answers);
   const papers: ErpmPaper[] = [1, 2, 3];
   const subjects = (Object.keys(SUBJECT_PAPER) as Subject[]);
+  const mapStats = topicMapStats();
+  const comingCore: Partial<Record<Subject, number>> = {};
+  const seen = new Set<string>();
+  for (const sp of TOPIC_MAP) for (const t of sp.topics) {
+    if (!t.core || t.written || seen.has(t.slug)) continue;
+    seen.add(t.slug);
+    comingCore[sp.subject] = (comingCore[sp.subject] ?? 0) + 1;
+  }
 
   return (
     <section className="surface-card !p-5 sm:!p-6" aria-labelledby="map-h">
@@ -209,6 +218,13 @@ export function SyllabusMap({ learner }: { learner: LearnerState }) {
                         </li>
                       );
                     })}
+                    {comingCore[s] ? (
+                      <li>
+                        <Link href="/library/map" className="inline-flex min-h-8 items-center rounded-[6px] border border-dashed border-border px-2.5 text-sm text-muted hover:text-foreground">
+                          +{comingCore[s]} coming
+                        </Link>
+                      </li>
+                    ) : null}
                   </ul>
                 </div>
               );
@@ -216,6 +232,12 @@ export function SyllabusMap({ learner }: { learner: LearnerState }) {
           </div>
         ))}
       </div>
+      <p className="mt-5 text-sm text-muted">
+        <Link href="/library/map" className="font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4">
+          See all {mapStats.total} topics across medicine
+        </Link>{" "}
+        ({mapStats.written} written so far).
+      </p>
     </section>
   );
 }
