@@ -9,6 +9,7 @@ import { coreBArticles } from "./articles/core-b";
 import { coreCArticles } from "./articles/core-c";
 import { coreDArticles } from "./articles/core-d";
 import { coreEArticles } from "./articles/core-e";
+import { coreFArticles } from "./articles/core-f";
 import { paper1Questions } from "./questions/paper1";
 import { paper1MoreQuestions } from "./questions/paper1-more";
 import { paper2Questions } from "./questions/paper2";
@@ -20,13 +21,14 @@ import { coreBQuestions } from "./questions/core-b";
 import { coreCQuestions } from "./questions/core-c";
 import { coreDQuestions } from "./questions/core-d";
 import { coreEQuestions } from "./questions/core-e";
+import { coreFQuestions } from "./questions/core-f";
 import { SUBJECT_PAPER, type Article, type ErpmPaper, type Question, type Subject } from "./types";
 
 export * from "./types";
 export { SOURCES, getSource, formatSource } from "./sources";
 
-export const ARTICLES: Article[] = [...paper1Articles, ...paper1MoreArticles, ...paper2Articles, ...paper2MoreArticles, ...paper3Articles, ...paper3MoreArticles, ...coreAArticles, ...coreBArticles, ...coreCArticles, ...coreDArticles, ...coreEArticles];
-export const QUESTIONS: Question[] = [...paper1Questions, ...paper1MoreQuestions, ...paper2Questions, ...paper2MoreQuestions, ...paper3Questions, ...paper3MoreQuestions, ...coreAQuestions, ...coreBQuestions, ...coreCQuestions, ...coreDQuestions, ...coreEQuestions];
+export const ARTICLES: Article[] = [...paper1Articles, ...paper1MoreArticles, ...paper2Articles, ...paper2MoreArticles, ...paper3Articles, ...paper3MoreArticles, ...coreAArticles, ...coreBArticles, ...coreCArticles, ...coreDArticles, ...coreEArticles, ...coreFArticles];
+export const QUESTIONS: Question[] = [...paper1Questions, ...paper1MoreQuestions, ...paper2Questions, ...paper2MoreQuestions, ...paper3Questions, ...paper3MoreQuestions, ...coreAQuestions, ...coreBQuestions, ...coreCQuestions, ...coreDQuestions, ...coreEQuestions, ...coreFQuestions];
 
 const articleBySlug = new Map(ARTICLES.map((a) => [a.slug, a]));
 const questionById = new Map(QUESTIONS.map((q) => [q.id, q]));

@@ -142,6 +142,16 @@ const list: Source[] = [
   { id: "boast-open-2017", publisher: "British Orthopaedic Association", title: "BOAST: Open fractures", year: 2017, url: "https://www.boa.ac.uk/standards-guidance/boasts.html" },
   { id: "boast-compartment-2016", publisher: "British Orthopaedic Association", title: "BOAST: Diagnosis and management of compartment syndrome of the limbs", year: 2016, url: "https://www.boa.ac.uk/standards-guidance/boasts.html" },
   { id: "nice-cg97", publisher: "NICE", title: "Lower urinary tract symptoms in men: management (CG97)", url: "https://www.nice.org.uk/guidance/cg97" },
+  { id: "nice-ng201", publisher: "NICE", title: "Antenatal care (NG201)", url: "https://www.nice.org.uk/guidance/ng201" },
+  { id: "nice-ng25", publisher: "NICE", title: "Preterm labour and birth (NG25)", url: "https://www.nice.org.uk/guidance/ng25" },
+  { id: "rcog-gtg73", publisher: "Royal College of Obstetricians and Gynaecologists", title: "Care of women presenting with suspected preterm prelabour rupture of membranes from 24+0 weeks of gestation (Green-top Guideline No. 73)", year: 2019, url: "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" },
+  { id: "nice-ng229", publisher: "NICE", title: "Fetal monitoring in labour (NG229)", url: "https://www.nice.org.uk/guidance/ng229" },
+  { id: "figo-ctg-2015", publisher: "International Journal of Gynecology & Obstetrics", title: "Ayres-de-Campos D, et al. FIGO consensus guidelines on intrapartum fetal monitoring: cardiotocography", year: 2015, url: "https://doi.org/10.1016/j.ijgo.2015.06.020" },
+  { id: "who-abortion-2022", publisher: "World Health Organization", title: "Abortion care guideline (includes management of miscarriage)", year: 2022, url: "https://www.who.int/publications/i/item/9789240039483" },
+  { id: "figo-aub-2018", publisher: "International Journal of Gynecology & Obstetrics", title: "Munro MG, et al. The two FIGO systems for normal and abnormal uterine bleeding symptoms and classification of causes", year: 2018, url: "https://doi.org/10.1002/ijgo.12666" },
+  { id: "nice-ng88", publisher: "NICE", title: "Heavy menstrual bleeding: assessment and management (NG88)", url: "https://www.nice.org.uk/guidance/ng88" },
+  { id: "rcog-gtg62", publisher: "Royal College of Obstetricians and Gynaecologists", title: "Management of suspected ovarian masses in premenopausal women (Green-top Guideline No. 62)", url: "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" },
+  { id: "rcog-gtg34", publisher: "Royal College of Obstetricians and Gynaecologists", title: "The management of ovarian cysts in postmenopausal women (Green-top Guideline No. 34)", url: "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" },
 ];
 
 export const SOURCES: Record<string, Source> = Object.fromEntries(list.map((s) => [s.id, s]));
