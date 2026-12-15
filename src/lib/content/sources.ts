@@ -187,6 +187,17 @@ const list: Source[] = [
   { id: "rcog-gtg69", publisher: "Royal College of Obstetricians and Gynaecologists", title: "The management of nausea and vomiting of pregnancy and hyperemesis gravidarum (Green-top Guideline No. 69)", url: "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" },
   { id: "rcog-gtg20a", publisher: "Royal College of Obstetricians and Gynaecologists", title: "External cephalic version and reducing the incidence of term breech presentation (Green-top Guideline No. 20a)", url: "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" },
   { id: "rcog-gtg20b", publisher: "Royal College of Obstetricians and Gynaecologists", title: "Management of breech presentation (Green-top Guideline No. 20b)", url: "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" },
+  { id: "bashh-pid-2019", publisher: "British Association for Sexual Health and HIV", title: "UK national guideline for the management of pelvic inflammatory disease", year: 2019, url: "https://www.bashh.org/resources/guidelines" },
+  { id: "nice-ng73", publisher: "NICE", title: "Endometriosis: diagnosis and management (NG73)", url: "https://www.nice.org.uk/guidance/ng73" },
+  { id: "nice-cg31", publisher: "NICE", title: "Obsessive-compulsive disorder and body dysmorphic disorder: treatment (CG31)", url: "https://www.nice.org.uk/guidance/cg31" },
+  { id: "nice-ng116", publisher: "NICE", title: "Post-traumatic stress disorder (NG116)", url: "https://www.nice.org.uk/guidance/ng116" },
+  { id: "nice-ng69", publisher: "NICE", title: "Eating disorders: recognition and treatment (NG69)", url: "https://www.nice.org.uk/guidance/ng69" },
+  { id: "rcpsych-meed-2022", publisher: "Royal College of Psychiatrists", title: "Medical emergencies in eating disorders (MEED): guidance on recognition and management (CR233)", year: 2022, url: "https://www.rcpsych.ac.uk/improving-care/campaigning-for-better-mental-health-policy/college-reports" },
+  { id: "who-occupational-health", publisher: "World Health Organization", title: "Occupational health: health topic", url: "https://www.who.int/health-topics/occupational-health" },
+  { id: "who-road-safety-2023", publisher: "World Health Organization", title: "Global status report on road safety", year: 2023, url: "https://www.who.int/publications/i/item/9789240086517" },
+  { id: "nice-cks-red-eye", publisher: "NICE Clinical Knowledge Summaries", title: "Red eye", url: "https://cks.nice.org.uk/topics/red-eye/" },
+  { id: "nice-cks-epistaxis", publisher: "NICE Clinical Knowledge Summaries", title: "Epistaxis (nosebleeds)", url: "https://cks.nice.org.uk/topics/epistaxis-nosebleeds/" },
+  { id: "nice-ng91", publisher: "NICE", title: "Otitis media (acute): antimicrobial prescribing (NG91)", url: "https://www.nice.org.uk/guidance/ng91" },
 ];
 
 export const SOURCES: Record<string, Source> = Object.fromEntries(list.map((s) => [s.id, s]));
