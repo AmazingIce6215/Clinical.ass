@@ -69,7 +69,7 @@ export const paper1Articles: Article[] = [
       "How much of the fluid quota has been used, and how many hours of leakage are left?",
       "How would you tell recovery-phase overload from ongoing leakage?",
     ],
-    calculators: ["mean-arterial-pressure", "shock-index"],
+    calculators: ["dengue-fluid-quota", "mean-arterial-pressure", "shock-index"],
     sourceIds: ["slmoh-dengue-adult", "who-dengue-2012"],
     review: checked,
   },

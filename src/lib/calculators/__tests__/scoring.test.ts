@@ -135,3 +135,16 @@ describe("known values for formulas", () => {
     expect(text).toMatch(/22\.9/);
   });
 });
+
+describe("dengue fluid quota", () => {
+  const { getCalculator } = jest.requireActual("@/lib/calculators/registry");
+  test("a 50 kg adult gets M + 5% = 4600 mL for the critical phase", () => {
+    expect(getCalculator("dengue-fluid-quota").calculate({ weight: 50 }).score).toBe(4600);
+  });
+  test("weight above 50 kg is capped", () => {
+    expect(getCalculator("dengue-fluid-quota").calculate({ weight: 72 }).score).toBe(4600);
+  });
+  test("a 15 kg child: M 1250 + deficit 750", () => {
+    expect(getCalculator("dengue-fluid-quota").calculate({ weight: 15 }).score).toBe(2000);
+  });
+});
