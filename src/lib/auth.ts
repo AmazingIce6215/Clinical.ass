@@ -396,6 +396,36 @@ export async function getProfileCreatedAt(firstName: string): Promise<string | n
   return null;
 }
 
+/** Passwordless sign-in: Supabase emails a one-time link that returns to /auth/callback. */
+export async function sendMagicLink(email: string, next = "/dashboard"): Promise<{ error?: string }> {
+  const normalizedEmail = email.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) return { error: "Enter a valid email address." };
+  if (!isSupabaseConfigured()) return { error: "Email sign-in links need the hosted service, which is not configured here." };
+  const supabase = createClient();
+  const { error } = await supabase.auth.signInWithOtp({
+    email: normalizedEmail,
+    options: { emailRedirectTo: getAuthCallbackUrl(next), shouldCreateUser: true },
+  });
+  if (error) return { error: mapAuthError(error.message) };
+  return {};
+}
+
+/** Google sign-in. Shown only when NEXT_PUBLIC_GOOGLE_AUTH=true and the provider is enabled in Supabase. */
+export function isGoogleAuthEnabled(): boolean {
+  return process.env.NEXT_PUBLIC_GOOGLE_AUTH === "true";
+}
+
+export async function signInWithGoogle(next = "/dashboard"): Promise<{ error?: string }> {
+  if (!isSupabaseConfigured()) return { error: "Google sign-in is not configured here." };
+  const supabase = createClient();
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: getAuthCallbackUrl(next) },
+  });
+  if (error) return { error: mapAuthError(error.message) };
+  return {};
+}
+
 export async function resetPin(email: string): Promise<{ error?: string }> {
   const normalizedEmail = email.trim().toLowerCase();
 

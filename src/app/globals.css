@@ -4,48 +4,55 @@
 
 :root {
   color-scheme: light;
-  --background: #f4f7f9;
-  --foreground: #14232e;
+  /* Orizon "Dawn": deep navy ink, warm paper, a sunrise accent. */
+  --background: #f7f5f0;
+  --foreground: #0f1c2e;
   --surface: #ffffff;
-  --surface-subtle: #edf2f5;
-  --muted: #5b6c78;
-  --border: #d9e2e8;
-  --brand: #153f5b;
-  --brand-strong: #0e344d;
-  --brand-soft: #e3eef4;
-  --accent: #0f766e;
+  --surface-subtle: #f1eee7;
+  --muted: #59647a;
+  --border: #e4dfd4;
+  --brand: #16305a;
+  --brand-strong: #0f2447;
+  --brand-soft: #e7edf7;
+  --accent: #c2410c;
   --accent-foreground: #ffffff;
-  --info: #245b86;
-  --info-soft: #e8f1f7;
-  --success: #18704d;
-  --success-soft: #e7f4ed;
-  --warning: #8a5a0a;
-  --warning-soft: #fff5da;
-  --danger: #b33a3a;
-  --danger-soft: #faecec;
+  --sunrise-1: #f97316;
+  --sunrise-2: #fb923c;
+  --sunrise-3: #fbbf24;
+  --info: #1d4f91;
+  --info-soft: #e8f0fb;
+  --success: #166a45;
+  --success-soft: #e5f4ec;
+  --warning: #8a5300;
+  --warning-soft: #fff3d6;
+  --danger: #b42318;
+  --danger-soft: #fdecea;
 }
 
 .dark {
   color-scheme: dark;
-  --background: #0b141b;
-  --foreground: #eef4f7;
-  --surface: #111e27;
-  --surface-subtle: #182832;
-  --muted: #9fb0bb;
-  --border: #2a3b46;
-  --brand: #65a8c7;
-  --brand-strong: #b9dceb;
-  --brand-soft: #173647;
-  --accent: #4fb7a9;
-  --accent-foreground: #071815;
-  --info: #7db4d8;
-  --info-soft: #132d3d;
-  --success: #69c89a;
-  --success-soft: #153429;
-  --warning: #e0b45b;
-  --warning-soft: #3b2d13;
-  --danger: #ef8b8b;
-  --danger-soft: #3e2022;
+  --background: #08111f;
+  --foreground: #edf2fa;
+  --surface: #0f1a2d;
+  --surface-subtle: #15233b;
+  --muted: #9ca8bd;
+  --border: #22324e;
+  --brand: #8fb4ff;
+  --brand-strong: #cddcff;
+  --brand-soft: #16284a;
+  --accent: #fb923c;
+  --accent-foreground: #1b0c02;
+  --sunrise-1: #fb923c;
+  --sunrise-2: #f97316;
+  --sunrise-3: #fbbf24;
+  --info: #8ab8f5;
+  --info-soft: #132c4d;
+  --success: #6fd3a2;
+  --success-soft: #11332a;
+  --warning: #f2c063;
+  --warning-soft: #3a2b10;
+  --danger: #f59a92;
+  --danger-soft: #3f1d1d;
 }
 
 @theme inline {
@@ -70,6 +77,8 @@
   --color-danger-soft: var(--danger-soft);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-reading), Georgia, serif;
+  --color-sunrise: var(--sunrise-1);
   --shadow-card: 0 1px 2px rgba(15, 35, 48, 0.04), 0 8px 24px rgba(15, 35, 48, 0.04);
   --shadow-panel: 0 18px 48px rgba(15, 35, 48, 0.16);
   --shadow-soft: 0 1px 2px rgba(15, 35, 48, 0.05), 0 8px 24px rgba(15, 35, 48, 0.05);
@@ -354,4 +363,145 @@ a {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ---------- Orizon Dawn additions ---------- */
+
+.dawn-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--sunrise-3) 55%, transparent) 0%, transparent 55%),
+    radial-gradient(90% 80% at 85% 10%, color-mix(in srgb, var(--sunrise-1) 70%, transparent) 0%, transparent 60%),
+    linear-gradient(135deg, #0f2447 0%, #16305a 55%, #2a3f73 100%);
+  color: #f8fafc;
+}
+
+.dawn-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto -10% -60% -10%;
+  height: 80%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.08), transparent);
+  pointer-events: none;
+}
+
+.dawn-text {
+  background: linear-gradient(90deg, var(--sunrise-1), var(--sunrise-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dawn-bar {
+  background: linear-gradient(90deg, var(--sunrise-1), var(--sunrise-2), var(--sunrise-3));
+}
+
+.reading {
+  font-family: var(--font-reading), Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--foreground);
+}
+
+@media (min-width: 768px) {
+  .reading {
+    font-size: 1.125rem;
+  }
+}
+
+.reading p + p {
+  margin-top: 0.85em;
+}
+
+.chip {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: 0.375rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  padding: 0.35rem 0.85rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.chip:hover {
+  color: var(--foreground);
+  border-color: color-mix(in srgb, var(--brand) 30%, var(--border));
+}
+
+.chip[aria-pressed="true"],
+.chip[data-active="true"] {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--surface);
+}
+
+.dark .chip[aria-pressed="true"],
+.dark .chip[data-active="true"] {
+  color: #08111f;
+}
+
+.kbd {
+  display: inline-flex;
+  min-width: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 0.375rem;
+  background: var(--surface-subtle);
+  padding: 0 0.35rem;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.skeleton {
+  border-radius: 0.5rem;
+  background: linear-gradient(90deg, var(--surface-subtle) 25%, color-mix(in srgb, var(--surface-subtle) 60%, var(--surface)) 50%, var(--surface-subtle) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease infinite;
+}
+
+@keyframes skeleton-shimmer {
+  to { background-position: -200% 0; }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rise-in {
+  animation: rise-in 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.flip-card {
+  perspective: 1200px;
+}
+
+.flip-card__inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.flip-card__inner[data-flipped="true"] {
+  transform: rotateY(180deg);
+}
+
+.flip-card__face {
+  backface-visibility: hidden;
+}
+
+.flip-card__back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
 }

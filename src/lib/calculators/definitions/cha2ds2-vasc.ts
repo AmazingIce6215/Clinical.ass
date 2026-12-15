@@ -48,7 +48,7 @@ export const cha2ds2Vasc: CalculatorDefinition = {
     const pts = (v: unknown) => Number(Boolean(v));
     const score = pts(values.chf) + pts(values.htn) + pts(values.age_75) * 2
       + pts(values.diabetes) + pts(values.stroke) * 2 + pts(values.vascular)
-      + pts(values.age_65) + pts(values.female);
+      + (values.age_75 ? 0 : pts(values.age_65)) + pts(values.female);  // age bands are exclusive
 
     let severity: CalculatorResult["severity"] = "low";
     let label = "Lower score band";

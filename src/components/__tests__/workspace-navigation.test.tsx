@@ -54,31 +54,30 @@ describe("workspace entry and navigation", () => {
     mockPathname = "/teaching";
 
     render(
-      <AppShell title="Teaching bank">
+      <AppShell title="Case vignettes">
         <h1>Teaching workspace</h1>
       </AppShell>,
     );
 
-    expect(screen.getAllByRole("link", { name: "Teaching bank" }).some((link) => link.getAttribute("aria-current") === "page")).toBe(true);
-    expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toHaveTextContent("OverviewTeaching bank");
+    expect(screen.getAllByRole("link", { name: /Case vignettes/ }).some((link) => link.getAttribute("aria-current") === "page")).toBe(true);
+    expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toHaveTextContent(/Today.*Case vignettes/);
     expect(screen.getByRole("link", { name: "Skip to main content" })).toHaveAttribute("href", "#main-content");
   });
 
   test("renders a useful dashboard without decorative canvas content", () => {
     const { container } = render(<DashboardPage />);
 
-    expect(screen.getByRole("heading", { name: "Your clinical toolkit" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Core encounter tools" })).toBeInTheDocument();
-    expect(screen.getByText("Educational use only", { selector: "p" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Let's get you exam-ready." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Your next best steps" })).toBeInTheDocument();
     expect(container.querySelector("canvas")).toBeNull();
   });
 
-  test("presents the core clinical tools without apologetic product copy", () => {
+  test("landing page leads with the promise and the five pillars", () => {
     render(<HomePage />);
 
-    expect(screen.getByRole("heading", { name: "Think clearly. See more. Present with confidence." })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Clinical reasoning" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Image diagnosis" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Learn it. Practise it. Use it on the ward." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Before, during and after the ward round." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Honest by design." })).toBeInTheDocument();
     expect(screen.queryByText(/independent modules/i)).not.toBeInTheDocument();
   });
 });

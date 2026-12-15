@@ -1,18 +1,21 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
+import { Source_Serif_4 } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AuthProvider } from "@/context/auth-context";
 import "./globals.css";
 
+const reading = Source_Serif_4({ subsets: ["latin"], variable: "--font-reading", display: "swap" });
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://clinicalass.vercel.app"),
   title: {
-    default: "Orizon — Clinical tools for medical students",
+    default: "Orizon — Learn it, practise it, use it on the ward",
     template: "%s | Orizon",
   },
   description:
-    "AI-assisted clinical reasoning, image diagnosis, case reporting, OSCE practice, and evidence-aware calculators for medical students.",
+    "The free study and ward companion for medical students and ERPM candidates: a cited library, an ERPM question bank, a rounds companion with an AI that shows its sources, OSCE practice and 100+ calculators.",
   manifest: "/manifest.json",
   applicationName: "Orizon",
   category: "education",
@@ -39,8 +42,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f7f9" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b141b" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f5f0" },
+    { media: "(prefers-color-scheme: dark)", color: "#08111f" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -56,7 +59,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${GeistSans.variable} ${GeistMono.variable} h-full antialiased`}
+      className={`${GeistSans.variable} ${GeistMono.variable} ${reading.variable} h-full antialiased`}
     >
       <body className={`${GeistSans.className} min-h-dvh bg-background text-foreground`}>
         <ThemeProvider>

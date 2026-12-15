@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Eye, EyeOff, ShieldCheck, UserRoundCheck } from "lucide-react";
+import { Eye, EyeOff, Mail, ShieldCheck, UserRoundCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button, Notice } from "@/components/ui/primitives";
 import { useAuth } from "@/context/auth-context";
-import { normalizeAuthResult } from "@/lib/auth";
+import { isGoogleAuthEnabled, normalizeAuthResult, sendMagicLink, signInWithGoogle } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 
 type AuthMode = "signin" | "signup" | "reset";
@@ -106,7 +106,7 @@ export function SignInPanel() {
           </h1>
           <p className="mt-2 text-sm leading-6 text-muted">
             {mode === "signup"
-              ? "An account stores your profile and session. Saved cases and learning statistics currently remain on this device."
+              ? "An account keeps your profile and, once cloud sync is on, your progress across devices. Rounds cards always stay on this device."
               : mode === "reset"
                 ? "We will request a password-reset email for a hosted account. Device-local accounts cannot receive reset email."
                 : "Continue to your clinical tools, saved work, and device-local progress."}
@@ -153,6 +153,42 @@ export function SignInPanel() {
           {loading ? "Please wait…" : mode === "signin" ? "Sign in" : mode === "signup" ? "Create account" : "Send reset link"}
         </Button>
       </form>
+
+      {mode !== "reset" ? (
+        <div className="mt-4 space-y-2">
+          <div className="flex items-center gap-3 text-xs text-muted"><span className="h-px flex-1 bg-border" />or<span className="h-px flex-1 bg-border" /></div>
+          <button
+            type="button"
+            disabled={loading}
+            onClick={async () => {
+              setError(null);
+              setSuccess(null);
+              setLoading(true);
+              const r = await sendMagicLink(email, next);
+              setLoading(false);
+              if (r.error) setError(r.error);
+              else setSuccess("We emailed you a sign-in link. Open it on this device to continue.");
+            }}
+            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[10px] border border-border bg-surface text-sm font-semibold text-foreground hover:bg-surface-subtle disabled:opacity-50"
+          >
+            <Mail aria-hidden="true" className="h-4 w-4" /> Email me a sign-in link
+          </button>
+          {isGoogleAuthEnabled() ? (
+            <button
+              type="button"
+              disabled={loading}
+              onClick={async () => {
+                setError(null);
+                const r = await signInWithGoogle(next);
+                if (r.error) setError(r.error);
+              }}
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[10px] border border-border bg-surface text-sm font-semibold text-foreground hover:bg-surface-subtle disabled:opacity-50"
+            >
+              Continue with Google
+            </button>
+          ) : null}
+        </div>
+      ) : null}
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm">
         {mode === "reset" ? (

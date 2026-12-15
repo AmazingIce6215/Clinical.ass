@@ -430,7 +430,7 @@ function ClinicalResults({
         <SecondaryButton onClick={onSave} disabled={saved}>
           {saved ? "Saved to library" : "Save to library"}
         </SecondaryButton>
-        <ButtonLink href="/library">Library</ButtonLink>
+        <ButtonLink href="/library/saved">Saved cases</ButtonLink>
         <ButtonLink href="/dashboard">Dashboard</ButtonLink>
       </div>
     </div>
@@ -486,7 +486,7 @@ function ClassicResults({
         <SecondaryButton onClick={onSave} disabled={saved}>
           {saved ? "Saved to library" : "Save to library"}
         </SecondaryButton>
-        <ButtonLink href="/library">Library</ButtonLink>
+        <ButtonLink href="/library/saved">Saved cases</ButtonLink>
         <ButtonLink href="/dashboard">Dashboard</ButtonLink>
       </div>
     </div>

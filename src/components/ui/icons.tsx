@@ -1,20 +1,29 @@
 import {
   Activity,
+  BedDouble,
+  BookOpenText,
   Calculator,
   ChartNoAxesCombined,
   ClipboardCheck,
+  Drama,
+  GalleryVerticalEnd,
   GraduationCap,
   Images,
   Library,
   Presentation,
   Stethoscope,
+  Sunrise,
+  Timer,
   type LucideIcon,
 } from "lucide-react";
 import type { ModuleIconName } from "@/lib/modules";
 
 const icons: Record<ModuleIconName, LucideIcon> = {
   activity: Activity,
+  bed: BedDouble,
+  book: BookOpenText,
   calculator: Calculator,
+  cards: GalleryVerticalEnd,
   chart: ChartNoAxesCombined,
   clipboard: ClipboardCheck,
   graduation: GraduationCap,
@@ -22,6 +31,9 @@ const icons: Record<ModuleIconName, LucideIcon> = {
   library: Library,
   presentation: Presentation,
   stethoscope: Stethoscope,
+  sun: Sunrise,
+  theater: Drama,
+  timer: Timer,
 };
 
 export function ModuleIcon({

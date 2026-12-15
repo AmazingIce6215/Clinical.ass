@@ -132,7 +132,7 @@ export default function TeachingPage() {
                 </h2>
               </div>
               <Link
-                href="/library?mode=teaching"
+                href="/library/saved?mode=teaching"
                 className="inline-flex min-h-11 items-center gap-2 rounded-[10px] px-3 text-sm font-semibold text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 View library
@@ -143,7 +143,7 @@ export default function TeachingPage() {
               {saved.slice(0, 3).map((savedCase) => (
                 <Link
                   key={savedCase.id}
-                  href={`/library?id=${savedCase.id}`}
+                  href={`/library/saved?id=${savedCase.id}`}
                   className="group block rounded-[14px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <Surface className="h-full p-4 transition-colors group-hover:border-accent/35 group-hover:bg-surface-subtle">

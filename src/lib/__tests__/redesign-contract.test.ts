@@ -1,40 +1,23 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { getModuleByPath, moduleGroups, modules } from "@/lib/modules";
+import { getModuleByPath, getTabByPath, modules, modulesForTab, tabs } from "@/lib/modules";
 
 const root = process.cwd();
 
 describe("Orizon redesign contract", () => {
-  test("uses the central module registry for every workspace section", () => {
-    expect(moduleGroups.map((group) => group.label)).toEqual([
-      "Tools",
-      "Practice",
-      "Workspace",
-      "Progress",
-    ]);
-    expect(modules.map((module) => module.id)).toEqual(
+  test("uses five tabs and a central module registry", () => {
+    expect(tabs.map((tab) => tab.label)).toEqual(["Today", "Library", "Practice", "Rounds", "Simulate"]);
+    expect(modules.map((entry) => entry.id)).toEqual(
       expect.arrayContaining([
-        "clinical",
-        "classic",
-        "teaching",
-        "osce",
-        "image-diagnosis",
-        "calculators",
-        "library",
-        "stats",
+        "clinical", "classic", "teaching", "osce", "image-diagnosis", "calculators",
+        "library", "stats", "practice", "mock", "review", "rounds",
       ]),
     );
-    expect(modules.filter((module) => module.group === "tools").map((module) => module.id)).toEqual([
-      "clinical",
-      "image-diagnosis",
-      "classic",
-      "calculators",
-    ]);
-    expect(modules.filter((module) => module.featured).map((module) => module.id)).toEqual([
-      "clinical",
-      "image-diagnosis",
-    ]);
+    for (const entry of modules) expect(tabs.some((tab) => tab.id === entry.tab)).toBe(true);
+    expect(modulesForTab("simulate").map((entry) => entry.id)).toEqual(["simulate", "osce", "image-diagnosis"]);
     expect(getModuleByPath("/calculators/heart-score")?.id).toBe("calculators");
+    expect(getModuleByPath("/library/dengue")?.id).toBe("library");
+    expect(getTabByPath("/practice/mock")?.id).toBe("practice");
   });
 
   test("standardizes display branding while retaining compatibility identifiers", () => {
