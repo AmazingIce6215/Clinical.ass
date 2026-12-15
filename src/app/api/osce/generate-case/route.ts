@@ -2,10 +2,13 @@ import { NextResponse } from "next/server";
 import { AI_MODELS, aiJsonCompletion } from "@/lib/groq";
 import { buildCaseGenerationPrompt } from "@/lib/osce/prompts";
 import type { OsceCase, Difficulty } from "@/lib/osce/state";
+import { guardRequest } from "@/lib/api-guard";
 
 export const maxDuration = 30;
 
 export async function POST(request: Request) {
+  const blocked = guardRequest(request, "ai-heavy", "osce/generate-case");
+  if (blocked) return blocked;
   try {
     const body = (await request.json()) as {
       difficulty?: Difficulty;

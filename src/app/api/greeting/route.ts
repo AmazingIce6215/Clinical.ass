@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getGroqClient, AI_MODELS } from "@/lib/groq";
+import { guardRequest } from "@/lib/api-guard";
 
 const greetingBank: Record<string, string[]> = {
   LATE_NIGHT: [
@@ -154,6 +155,8 @@ async function fetchAiGreeting(name: string, timePeriod: string): Promise<string
 }
 
 export async function GET(request: Request) {
+  const blocked = guardRequest(request, "ai", "greeting");
+  if (blocked) return blocked;
   const url = new URL(request.url);
   const nameParam = url.searchParams.get("name")?.trim() || "STUDENT";
   const name = nameParam || "STUDENT";

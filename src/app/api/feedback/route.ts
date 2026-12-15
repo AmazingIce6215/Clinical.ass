@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { guardRequest } from "@/lib/api-guard";
 
 export async function POST(request: Request) {
+  const blocked = guardRequest(request, "email", "feedback");
+  if (blocked) return blocked;
   try {
     const { message } = await request.json();
 

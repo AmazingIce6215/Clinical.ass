@@ -1,5 +1,5 @@
 import type { CalculatorDefinition } from "../types";
-import { scoreResult, sumBooleanFields } from "../helpers";
+import { scoreResult } from "../helpers";
 
 export const ottawaAnkle: CalculatorDefinition = {
   slug: "ottawa-ankle",

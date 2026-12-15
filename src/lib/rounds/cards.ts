@@ -84,13 +84,13 @@ export function sanitiseDraft<T extends Partial<CardDraft>>(draft: T): { draft: 
   for (const field of TEXT_FIELDS) {
     const value = out[field];
     if (typeof value !== "string") continue;
-    const r = redact(value);
+    const r = redact(value, { capitalisedPairs: false });
     (out as Record<string, unknown>)[field] = r.text;
     findings.push(...r.findings.map((f) => ({ ...f, field })));
   }
   if (out.tasks) {
     out.tasks = out.tasks.map((t) => {
-      const r = redact(t.text);
+      const r = redact(t.text, { capitalisedPairs: false });
       findings.push(...r.findings.map((f) => ({ ...f, field: "tasks" })));
       return { ...t, text: r.text };
     });

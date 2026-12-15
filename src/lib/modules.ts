@@ -58,7 +58,6 @@ export const modules: ModuleDefinition[] = [
   { id: "practice", href: "/practice", label: "Question bank", shortLabel: "Qbank", description: "Cited True/False and single best answer questions.", tab: "practice", icon: "graduation" },
   { id: "mock", href: "/practice/mock", label: "Mock papers", shortLabel: "Mocks", description: "Timed ERPM Part I papers.", tab: "practice", icon: "timer" },
   { id: "review", href: "/practice/review", label: "Flashcards", shortLabel: "Cards", description: "Spaced repetition from your mistakes.", tab: "practice", icon: "cards" },
-  { id: "teaching", href: "/teaching", label: "Case vignettes", shortLabel: "Vignettes", description: "AI-drafted teaching cases (not yet reviewed).", tab: "practice", icon: "presentation" },
 
   { id: "rounds", href: "/rounds", label: "Patient cards", shortLabel: "Rounds", description: "De-identified cards, presentations and pre-round checks.", tab: "rounds", icon: "bed" },
   { id: "clinical", href: "/clinical", label: "Case workup", shortLabel: "Workup", description: "Structured reasoning from findings to differential.", tab: "rounds", icon: "stethoscope" },
@@ -67,6 +66,7 @@ export const modules: ModuleDefinition[] = [
   { id: "simulate", href: "/simulate", label: "Simulation hub", shortLabel: "Simulate", description: "Choose a station or case.", tab: "simulate", icon: "theater" },
   { id: "osce", href: "/osce", label: "OSCE stations", shortLabel: "OSCE", description: "Timed AI patient with voice and examiner feedback.", tab: "simulate", icon: "activity" },
   { id: "image-diagnosis", href: "/image-diagnosis", label: "Image diagnosis", shortLabel: "Images", description: "Review a de-identified clinical image.", tab: "simulate", icon: "image" },
+  { id: "teaching", href: "/teaching", label: "AI practice (not checked)", shortLabel: "AI practice", description: "AI-written cases with no source check. Not part of the cited question bank.", tab: "simulate", icon: "presentation" },
 ];
 
 export function getModuleByPath(pathname: string): ModuleDefinition | undefined {

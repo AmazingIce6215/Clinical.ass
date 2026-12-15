@@ -4,6 +4,7 @@ import {
   validateImagePayload,
   type ImageValidationError,
 } from "./validation";
+import { guardRequest } from "@/lib/api-guard";
 
 export const maxDuration = 30;
 export const runtime = "nodejs";
@@ -24,25 +25,21 @@ Return concise Markdown with these headings when applicable:
 Use neutral clinical language. Do not provide patient-specific prescribing or treatment instructions. If the image is not a clinical image, is too limited to interpret, or lacks enough context, say so clearly.`;
 
 type ProviderResponse = {
-  candidates?: Array<{
-    content?: { parts?: Array<{ text?: string }> };
-  }>;
+  choices?: Array<{ message?: { content?: string | null } }>;
   error?: { message?: string };
 };
 
-function normalizeModel(value: string) {
-  return value.trim().replace(/^models\//, "");
-}
-
+/**
+ * Images go to Groq, which keeps no inference data by default (and none at
+ * all with Zero Data Retention on). They are never sent to a free tier that
+ * may use inputs for training.
+ */
 function getModelCandidates() {
-  const envModel = process.env.GEMINI_VISION_MODEL?.trim();
-  const candidates = [
-    envModel ? normalizeModel(envModel) : null,
-    "gemini-2.5-flash-lite",
-    "gemini-2.0-flash-lite",
-  ].filter((value): value is string => Boolean(value));
-
-  return [...new Set(candidates)];
+  const fromEnv = (process.env.GROQ_VISION_MODELS || process.env.GROQ_VISION_MODEL || "")
+    .split(",")
+    .map((m) => m.trim())
+    .filter(Boolean);
+  return [...new Set([...fromEnv, "qwen/qwen3.8-27b"])];
 }
 
 function jsonResponse(body: { text?: string; error?: string }, status = 200) {
@@ -76,38 +73,38 @@ async function callImageAnalysisProvider(params: {
   imageBase64: string;
   mimeType: string;
 }) {
-  const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${params.model}:generateContent`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": params.apiKey,
-      },
-      body: JSON.stringify({
-        contents: [
-          {
-            role: "user",
-            parts: [
-              {
-                inline_data: {
-                  mime_type: params.mimeType,
-                  data: params.imageBase64,
-                },
-              },
-              { text: IMAGE_ANALYSIS_PROMPT },
-            ],
-          },
-        ],
-      }),
+  const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${params.apiKey}`,
     },
-  );
+    body: JSON.stringify({
+      model: params.model,
+      temperature: 0.2,
+      max_completion_tokens: 1200,
+      messages: [
+        {
+          role: "user",
+          content: [
+            { type: "text", text: IMAGE_ANALYSIS_PROMPT },
+            {
+              type: "image_url",
+              image_url: { url: `data:${params.mimeType};base64,${params.imageBase64}` },
+            },
+          ],
+        },
+      ],
+    }),
+  });
 
   const responseText = await response.text();
   return { response, responseText };
 }
 
 export async function POST(request: Request) {
+  const blocked = guardRequest(request, "ai-heavy", "image-analysis");
+  if (blocked) return blocked;
   const contentLength = Number(request.headers.get("content-length") ?? "0");
   if (Number.isFinite(contentLength) && contentLength > MAX_REQUEST_BYTES) {
     return validationErrorResponse("image_too_large");
@@ -125,8 +122,7 @@ export async function POST(request: Request) {
     return validationErrorResponse(validation.error);
   }
 
-  const apiKey =
-    (process.env.GEMINI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY)?.trim();
+  const apiKey = process.env.GROQ_API_KEY?.trim();
   if (!apiKey) {
     console.error("Image analysis service is not configured.");
     return jsonResponse(
@@ -162,11 +158,7 @@ export async function POST(request: Request) {
         continue;
       }
 
-      const text =
-        data.candidates?.[0]?.content?.parts
-          ?.map((part) => part.text || "")
-          .join("")
-          .trim() || "";
+      const text = data.choices?.[0]?.message?.content?.trim() || "";
 
       if (text) {
         return jsonResponse({ text });

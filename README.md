@@ -17,7 +17,7 @@ Every article, question and answer shows its source and has a **Report an error*
 
 ### Privacy and AI
 
-Rounds and Ask content is only sent to Groq (no retention of inference data by default; turn on Zero Data Retention in the Groq console). It is never sent to Gemini's free tier, whose terms allow human review.
+All AI requests, including images, go to Groq only (no retention of inference data by default; turn on Zero Data Retention in the Groq console under Data Controls). Gemini is no longer used. Every AI and email route is rate limited per IP and refuses requests from other websites; free-text routes are scrubbed for names, dates and numbers on the server.
 
 ## Quick start
 

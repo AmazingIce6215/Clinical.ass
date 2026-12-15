@@ -66,13 +66,13 @@ export default function TeachingPage() {
   return (
     <AppShell
       backHref="/dashboard"
-      title="Teaching bank"
-      subtitle="Generated case questions with formative explanations"
+      title="AI practice (not checked)"
+      subtitle="AI-written case questions. No source check, unlike the question bank."
     >
       <div className="mx-auto w-full max-w-6xl space-y-8">
         <PageHeader
           eyebrow="Case-based practice"
-          title="Teaching bank"
+          title="AI practice (not checked)"
           description="Choose a clinical subject, set the level, and work through a short question set with an explanation for every option."
           actions={
             totalAttempted > 0 ? (
@@ -87,9 +87,10 @@ export default function TeachingPage() {
           }
         />
 
-        <Notice title="Generated educational content" tone="info">
-          Cases, answer options, and explanations are generated for practice. They may be incomplete
-          or incorrect and should be checked against current clinical guidance.
+        <Notice title="Not checked against a source" tone="warning">
+          An AI writes these cases, options and explanations as you start. Nobody has checked them
+          and they cite nothing, so they can be wrong. For exam revision, use the{" "}
+          <Link href="/practice" className="font-semibold underline">cited question bank</Link>.
         </Notice>
 
         <section aria-labelledby="teaching-summary-heading">

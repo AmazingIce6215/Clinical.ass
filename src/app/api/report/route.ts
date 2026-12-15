@@ -1,12 +1,15 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { redact } from "@/lib/rounds/deidentify";
+import { guardRequest } from "@/lib/api-guard";
 
 /**
  * "Report an error" on any article, question or AI answer. Sends the report
  * to the editor's inbox when email is configured; otherwise logs it.
  */
 export async function POST(request: Request) {
+  const blocked = guardRequest(request, "email", "report");
+  if (blocked) return blocked;
   let body: Record<string, unknown>;
   try {
     body = await request.json();
@@ -14,7 +17,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
   const target = typeof body.target === "string" ? body.target.slice(0, 200) : "";
-  const message = typeof body.message === "string" ? redact(body.message.slice(0, 2000)).text : "";
+  const message = typeof body.message === "string" ? redact(body.message.slice(0, 2000), { capitalisedPairs: false }).text : "";
   if (!target || message.trim().length < 5) {
     return NextResponse.json({ error: "Tell us what looks wrong." }, { status: 400 });
   }

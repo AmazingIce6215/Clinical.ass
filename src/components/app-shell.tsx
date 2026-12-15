@@ -14,6 +14,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useEffect, useMemo, type ButtonHTMLAttributes, type ReactNode } from "react";
+import { useSyncStatus, type SyncStatus } from "@/lib/learner/sync";
 import { cn } from "@/lib/utils";
 import { getModuleByPath, getTabByPath, modulesForTab, tabs } from "@/lib/modules";
 import { CommandPalette, openSearch } from "@/components/command-palette";
@@ -64,6 +65,29 @@ function NavLink({
   );
 }
 
+const SYNC_TEXT: Record<SyncStatus, string> = {
+  local: "Saved on this device",
+  syncing: "Syncing…",
+  synced: "Synced",
+  unavailable: "Not synced, saved on this device",
+};
+
+function SyncLine() {
+  const { status } = useSyncStatus();
+  return (
+    <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted" role="status">
+      <span
+        aria-hidden="true"
+        className={cn(
+          "h-1.5 w-1.5 shrink-0 rounded-full",
+          status === "synced" ? "bg-accent" : status === "syncing" ? "bg-brand" : status === "unavailable" ? "bg-warning" : "bg-border",
+        )}
+      />
+      <span className="truncate">{SYNC_TEXT[status]}</span>
+    </span>
+  );
+}
+
 function AccountMenu({ compact = false }: { compact?: boolean }) {
   const { session, logout } = useAuth();
   const displayName = session?.firstName?.trim() || "Guest learner";
@@ -90,9 +114,7 @@ function AccountMenu({ compact = false }: { compact?: boolean }) {
           <>
             <span className="min-w-0 flex-1 text-left">
               <span className="block truncate text-sm font-semibold text-foreground">{displayName}</span>
-              <span className="block truncate text-[11px] text-muted">
-                {session?.email || "Device-only session"}
-              </span>
+              <SyncLine />
             </span>
             <ChevronDown aria-hidden="true" className="h-4 w-4 text-muted transition-transform group-open:rotate-180" />
           </>
@@ -104,6 +126,10 @@ function AccountMenu({ compact = false }: { compact?: boolean }) {
           compact ? "top-[calc(100%+0.5rem)]" : "bottom-[calc(100%+0.5rem)]",
         )}
       >
+        <p className="px-2.5 pb-1.5 pt-1 text-xs text-muted">
+          {session?.email ? <span className="block truncate">{session.email}</span> : null}
+          <SyncLine />
+        </p>
         <Link href="/settings" className="menu-item">
           <Settings aria-hidden="true" className="h-4 w-4" /> Settings
         </Link>
@@ -349,7 +375,7 @@ export function AppShell({
           <AskPanel />
           <AskButton />
           <footer className="mt-10 border-t border-border pt-4 text-xs leading-5 text-muted">
-            Orizon is educational support for supervised clinical learning. Every article and answer cites its source. It is not a substitute for clinical judgement, your team, or local protocols.
+            Orizon is educational support for supervised clinical learning. Articles and question bank answers cite their source. AI practice cases are marked as not checked. It is not a substitute for clinical judgement, your team, or local protocols.
           </footer>
         </div>
       </div>

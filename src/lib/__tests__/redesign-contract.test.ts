@@ -14,7 +14,7 @@ describe("Orizon redesign contract", () => {
       ]),
     );
     for (const entry of modules) expect(tabs.some((tab) => tab.id === entry.tab)).toBe(true);
-    expect(modulesForTab("simulate").map((entry) => entry.id)).toEqual(["simulate", "osce", "image-diagnosis"]);
+    expect(modulesForTab("simulate").map((entry) => entry.id)).toEqual(["simulate", "osce", "image-diagnosis", "teaching"]);
     expect(getModuleByPath("/calculators/heart-score")?.id).toBe("calculators");
     expect(getModuleByPath("/library/dengue")?.id).toBe("library");
     expect(getTabByPath("/practice/mock")?.id).toBe("practice");

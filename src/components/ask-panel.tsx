@@ -65,10 +65,10 @@ export function AskPanel() {
   const [result, setResult] = useState<AskResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const identifiers = findIdentifiers(question);
+  const identifiers = findIdentifiers(question, { capitalisedPairs: false });
 
   const ask = async (q: string, ctx: string) => {
-    if (q.trim().length < 3 || findIdentifiers(q).length) return;
+    if (q.trim().length < 3 || findIdentifiers(q, { capitalisedPairs: false }).length) return;
     setLoading(true);
     setError(null);
     setResult(null);

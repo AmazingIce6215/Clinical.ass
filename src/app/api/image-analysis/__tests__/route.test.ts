@@ -15,14 +15,14 @@ function createRequest(body: unknown) {
 
 const fetchMock = jest.fn();
 
-describe("POST /api/gemini-vision", () => {
-  const originalApiKey = process.env.GEMINI_API_KEY;
-  const originalModel = process.env.GEMINI_VISION_MODEL;
+describe("POST /api/image-analysis", () => {
+  const originalApiKey = process.env.GROQ_API_KEY;
+  const originalModel = process.env.GROQ_VISION_MODEL;
 
   beforeEach(() => {
     fetchMock.mockReset();
-    process.env.GEMINI_API_KEY = "test-key";
-    delete process.env.GEMINI_VISION_MODEL;
+    process.env.GROQ_API_KEY = "test-key";
+    delete process.env.GROQ_VISION_MODEL;
     Object.defineProperty(global, "fetch", {
       configurable: true,
       writable: true,
@@ -32,15 +32,15 @@ describe("POST /api/gemini-vision", () => {
 
   afterAll(() => {
     if (originalApiKey === undefined) {
-      delete process.env.GEMINI_API_KEY;
+      delete process.env.GROQ_API_KEY;
     } else {
-      process.env.GEMINI_API_KEY = originalApiKey;
+      process.env.GROQ_API_KEY = originalApiKey;
     }
 
     if (originalModel === undefined) {
-      delete process.env.GEMINI_VISION_MODEL;
+      delete process.env.GROQ_VISION_MODEL;
     } else {
-      process.env.GEMINI_VISION_MODEL = originalModel;
+      process.env.GROQ_VISION_MODEL = originalModel;
     }
   });
 
@@ -50,7 +50,7 @@ describe("POST /api/gemini-vision", () => {
       status: 200,
       text: async () =>
         JSON.stringify({
-          candidates: [{ content: { parts: [{ text: "Educational interpretation" }] } }],
+          choices: [{ message: { content: "Educational interpretation" } }],
         }),
     });
 
@@ -62,11 +62,14 @@ describe("POST /api/gemini-vision", () => {
       }),
     );
 
-    const [, request] = fetchMock.mock.calls[0] as [string, RequestInit];
+    const [url, request] = fetchMock.mock.calls[0] as [string, RequestInit];
     const providerBody = JSON.parse(String(request.body)) as {
-      contents: Array<{ parts: Array<{ text?: string }> }>;
+      messages: Array<{ content: Array<{ type: string; text?: string }> }>;
     };
-    const serverPrompt = providerBody.contents[0].parts[1].text;
+    const serverPrompt = providerBody.messages[0].content[0].text;
+
+    expect(url).toContain("api.groq.com");
+    expect(url).not.toContain("googleapis");
 
     expect(serverPrompt).toMatch(/educational clinical image interpretation assistant/i);
     expect(serverPrompt).toMatch(/never present the output as a confirmed diagnosis/i);

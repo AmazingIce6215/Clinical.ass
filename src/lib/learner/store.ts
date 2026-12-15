@@ -35,6 +35,10 @@ export interface LearnerState {
   activeDays: string[];
   examDate?: string;
   displayName?: string;
+  /** When each bookmark was added, so a later delete on another device wins. */
+  bookmarkedAt?: Record<string, number>;
+  /** Tombstones ("card:<id>", "bookmark:<slug>") so deletions survive a sync merge. */
+  deleted?: Record<string, number>;
 }
 
 const KEY = "orizon:learner:v1";
@@ -159,19 +163,25 @@ export function gradeFlashcard(id: string, grade: Grade, now = Date.now()) {
   }));
 }
 
-export function removeFlashcard(id: string) {
-  update((s) => ({ ...s, flashcards: s.flashcards.filter((c) => c.id !== id) }));
+export function removeFlashcard(id: string, now = Date.now()) {
+  update((s) => ({
+    ...s,
+    flashcards: s.flashcards.filter((c) => c.id !== id),
+    deleted: { ...s.deleted, [`card:${id}`]: now },
+  }));
 }
 
 export function markArticleRead(slug: string, now = Date.now()) {
   update((s) => ({ ...s, readArticles: { ...s.readArticles, [slug]: now }, activeDays: markActive(s, now) }));
 }
 
-export function toggleBookmark(slug: string) {
-  update((s) => ({
-    ...s,
-    bookmarks: s.bookmarks.includes(slug) ? s.bookmarks.filter((b) => b !== slug) : [...s.bookmarks, slug],
-  }));
+export function toggleBookmark(slug: string, now = Date.now()) {
+  update((s) => {
+    if (s.bookmarks.includes(slug)) {
+      return { ...s, bookmarks: s.bookmarks.filter((b) => b !== slug), deleted: { ...s.deleted, [`bookmark:${slug}`]: now } };
+    }
+    return { ...s, bookmarks: [...s.bookmarks, slug], bookmarkedAt: { ...s.bookmarkedAt, [slug]: now } };
+  });
 }
 
 export function setExamDate(date: string | undefined) {

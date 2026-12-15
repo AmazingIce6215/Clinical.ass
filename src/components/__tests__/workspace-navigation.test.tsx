@@ -54,13 +54,13 @@ describe("workspace entry and navigation", () => {
     mockPathname = "/teaching";
 
     render(
-      <AppShell title="Case vignettes">
+      <AppShell title="AI practice (not checked)">
         <h1>Teaching workspace</h1>
       </AppShell>,
     );
 
-    expect(screen.getAllByRole("link", { name: /Case vignettes/ }).some((link) => link.getAttribute("aria-current") === "page")).toBe(true);
-    expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toHaveTextContent(/Today.*Case vignettes/);
+    expect(screen.getAllByRole("link", { name: /AI practice/ }).some((link) => link.getAttribute("aria-current") === "page")).toBe(true);
+    expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toHaveTextContent(/Today.*AI practice/);
     expect(screen.getByRole("link", { name: "Skip to main content" })).toHaveAttribute("href", "#main-content");
   });
 

@@ -69,7 +69,7 @@ export default function RoundsPage() {
         <div className="flex items-start gap-3 rounded-[12px] border border-brand/15 bg-brand-soft/60 p-4 text-sm leading-6 text-foreground">
           <LockKeyhole aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-brand-strong" />
           <p>
-            <strong>Privacy by design.</strong> There are no name or number fields. Your device removes NIC, phone, BHT and clinic numbers, dates and names before saving, cards stay on this device, and each card deletes itself after {DEFAULT_TTL_HOURS} hours. Use a ward label like “Bed 7”.
+            <strong>Privacy by design.</strong> There are no name or number fields. Your device tries to catch NIC, phone, BHT and clinic numbers, dates and names before saving (it can miss some, so check), cards stay on this device, and each card deletes itself after {DEFAULT_TTL_HOURS} hours. Use a ward label like “Bed 7”.
           </p>
         </div>
 
@@ -145,6 +145,7 @@ function ExpiresIn({ at }: { at: number }) {
 
 function CardForm({ initial = emptyDraft, onSave, onCancel, submitLabel = "Save card" }: { initial?: CardDraft; onSave: (d: CardDraft) => void; onCancel: () => void; submitLabel?: string }) {
   const [draft, setDraft] = useState<CardDraft>(initial);
+  const [confirmed, setConfirmed] = useState(false);
   const findings = useMemo(() => {
     const out: Record<string, string[]> = {};
     for (const key of ["label", ...FIELDS.map((f) => f.key)] as const) {
@@ -164,7 +165,7 @@ function CardForm({ initial = emptyDraft, onSave, onCancel, submitLabel = "Save 
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        if (!draft.problem.trim()) return;
+        if (!draft.problem.trim() || !confirmed) return;
         onSave(draft);
       }}
       className="surface-card space-y-4"
@@ -207,16 +208,29 @@ function CardForm({ initial = emptyDraft, onSave, onCancel, submitLabel = "Save 
 
       {flagged ? (
         <div className="flex flex-col gap-2 rounded-[12px] border border-warning/30 bg-warning-soft p-3 text-sm text-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>This looks like it contains patient identifiers. They&apos;ll be removed when you save.</p>
+          <p>Some words look like a name, place, date or number. Numbers and dates are removed when you save. Check the rest yourself.</p>
           <button type="button" onClick={() => setDraft(sanitiseDraft(draft).draft)} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-[10px] bg-warning px-3 text-xs font-semibold text-white dark:text-black">
             <Wand2 aria-hidden="true" className="h-3.5 w-3.5" /> Remove them now
           </button>
         </div>
       ) : null}
 
+      <label className="flex items-start gap-3 rounded-[12px] border border-border bg-surface-subtle p-3 text-sm leading-6 text-foreground">
+        <input
+          type="checkbox"
+          checked={confirmed}
+          onChange={(e) => setConfirmed(e.target.checked)}
+          className="mt-1 h-4 w-4 shrink-0 accent-[var(--accent)]"
+        />
+        <span>
+          I have left out names, relatives, hometowns, dates and hospital numbers.
+          <span className="block text-xs text-muted">The filter tries to catch these, but it can miss things. You are the last check.</span>
+        </span>
+      </label>
+
       <div className="flex justify-end gap-2">
         <button type="button" onClick={onCancel} className="min-h-11 rounded-[10px] border border-border px-4 text-sm font-semibold">Cancel</button>
-        <button type="submit" disabled={!draft.problem.trim()} className="min-h-11 rounded-[10px] bg-accent px-5 text-sm font-semibold text-accent-foreground disabled:opacity-40">{submitLabel}</button>
+        <button type="submit" disabled={!draft.problem.trim() || !confirmed} className="min-h-11 rounded-[10px] bg-accent px-5 text-sm font-semibold text-accent-foreground disabled:opacity-40">{submitLabel}</button>
       </div>
     </form>
   );

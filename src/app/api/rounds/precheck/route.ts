@@ -3,6 +3,7 @@ import { containsIdentifiers } from "@/lib/rounds/deidentify";
 import { cardText, localPrecheck, type PrecheckInput } from "@/lib/rounds/precheck";
 import { relevantArticles } from "@/lib/search";
 import { aiAvailable, articleContext, citationsFor, groundedJson, GROUNDING_RULES } from "@/lib/ai/grounded";
+import { guardRequest } from "@/lib/api-guard";
 
 export const runtime = "nodejs";
 
@@ -17,6 +18,8 @@ function str(v: unknown, max = 800): string {
 }
 
 export async function POST(request: Request) {
+  const blocked = guardRequest(request, "ai", "rounds/precheck");
+  if (blocked) return blocked;
   let raw: Record<string, unknown>;
   try {
     raw = await request.json();

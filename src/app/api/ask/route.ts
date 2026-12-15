@@ -3,6 +3,7 @@ import { relevantArticles } from "@/lib/search";
 import { findIdentifiers, IDENTIFIER_LABEL } from "@/lib/rounds/deidentify";
 import { aiAvailable, articleContext, citationsFor, groundedJson, GROUNDING_RULES } from "@/lib/ai/grounded";
 import { detectEmergencies } from "@/lib/rounds/precheck";
+import { guardRequest } from "@/lib/api-guard";
 
 export const runtime = "nodejs";
 
@@ -14,6 +15,8 @@ interface AskAiResponse {
 }
 
 export async function POST(request: Request) {
+  const blocked = guardRequest(request, "ai", "ask");
+  if (blocked) return blocked;
   let body: { question?: unknown; context?: unknown };
   try {
     body = await request.json();
@@ -24,7 +27,7 @@ export async function POST(request: Request) {
   const context = typeof body.context === "string" ? body.context.trim().slice(0, 200) : "";
   if (question.length < 3) return NextResponse.json({ error: "Ask a longer question." }, { status: 400 });
 
-  const ids = findIdentifiers(question);
+  const ids = findIdentifiers(question, { capitalisedPairs: false });
   if (ids.length) {
     return NextResponse.json(
       { error: "Remove patient identifiers first.", identifiers: ids.map((f) => IDENTIFIER_LABEL[f.type]) },
