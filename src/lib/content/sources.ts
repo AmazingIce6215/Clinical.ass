@@ -134,6 +134,14 @@ const list: Source[] = [
   { id: "who-growth-standards", publisher: "World Health Organization", title: "WHO Child Growth Standards", url: "https://www.who.int/tools/child-growth-standards" },
   { id: "who-sam-2023", publisher: "World Health Organization", title: "WHO guideline on the prevention and management of wasting and nutritional oedema (acute malnutrition) in infants and children under 5 years", year: 2023, url: "https://www.who.int/publications/i/item/9789240082830" },
   { id: "aha-chd-screening-2009", publisher: "Circulation", title: "Mahle WT, et al. Role of pulse oximetry in examining newborns for congenital heart disease (AHA/AAP scientific statement)", year: 2009, url: "https://doi.org/10.1161/CIRCULATIONAHA.109.192576" },
+  { id: "herniasurge-2018", publisher: "Hernia", title: "HerniaSurge Group. International guidelines for groin hernia management", year: 2018, url: "https://doi.org/10.1007/s10029-017-1668-x" },
+  { id: "wses-ppu-2020", publisher: "World Journal of Emergency Surgery", title: "Tarasconi A, et al. Perforated and bleeding peptic ulcer: WSES guidelines", year: 2020, url: "https://doi.org/10.1186/s13017-019-0283-9" },
+  { id: "nice-ng151", publisher: "NICE", title: "Colorectal cancer (NG151)", url: "https://www.nice.org.uk/guidance/ng151" },
+  { id: "wses-abdominal-trauma", publisher: "World Journal of Emergency Surgery", title: "Coccolini F, et al. Splenic trauma: WSES classification and guidelines for adult and pediatric patients", year: 2017, url: "https://doi.org/10.1186/s13017-017-0151-4" },
+  { id: "nice-ng38", publisher: "NICE", title: "Fractures (non-complex): assessment and management (NG38)", url: "https://www.nice.org.uk/guidance/ng38" },
+  { id: "boast-open-2017", publisher: "British Orthopaedic Association", title: "BOAST: Open fractures", year: 2017, url: "https://www.boa.ac.uk/standards-guidance/boasts.html" },
+  { id: "boast-compartment-2016", publisher: "British Orthopaedic Association", title: "BOAST: Diagnosis and management of compartment syndrome of the limbs", year: 2016, url: "https://www.boa.ac.uk/standards-guidance/boasts.html" },
+  { id: "nice-cg97", publisher: "NICE", title: "Lower urinary tract symptoms in men: management (CG97)", url: "https://www.nice.org.uk/guidance/cg97" },
 ];
 
 export const SOURCES: Record<string, Source> = Object.fromEntries(list.map((s) => [s.id, s]));
