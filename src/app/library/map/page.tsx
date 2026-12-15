@@ -47,7 +47,8 @@ export default function TopicMapPage() {
           <h1 className="mt-1 text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl">All of medicine, one map.</h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-muted sm:text-base">
             Every topic we plan to cover, by specialty, most examined first. <span className="hl">{stats.written} of {stats.total}</span> are
-            written with a cited guideline; the rest are mapped and on the way. ERPM core topics come first: {stats.coreWritten} of {stats.core} done.
+            written with a cited guideline; the rest are mapped and on the way. ERPM core topics come first: {stats.coreWritten} of {stats.core} done.{" "}
+            <Link href="/library/graph" className="font-semibold text-brand hover:underline">See them as a connected globe</Link>.
           </p>
           <div className="mt-4 max-w-md">
             <div className="h-2 overflow-hidden rounded-full bg-surface-subtle" role="img" aria-label={`${pct}% of topics written`}>

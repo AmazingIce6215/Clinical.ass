@@ -42,6 +42,10 @@ export default function LibraryPage() {
               {ARTICLES.length} topics written so far, each with a nutshell, red flags, what the consultant will ask, and the public guideline it is based on.{" "}
               <Link href="/library/map" className="font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4">
                 See all {MAP_STATS.total} topics on the map
+              </Link>{" "}
+              or{" "}
+              <Link href="/library/graph" className="font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4">
+                explore how they connect
               </Link>
               .
             </p>
