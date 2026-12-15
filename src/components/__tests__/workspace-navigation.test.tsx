@@ -38,16 +38,16 @@ describe("workspace entry and navigation", () => {
     jest.clearAllMocks();
   });
 
-  test("creates a guest session before opening the dashboard", async () => {
+  test("a first visit goes straight to five questions as a guest", async () => {
     const user = userEvent.setup();
     mockSession = null;
 
     render(<LandingActions />);
-    await user.click(screen.getByRole("button", { name: "Try as guest" }));
+    await user.click(screen.getByRole("button", { name: "Start the 5 questions" }));
 
     expect(mockGoAnonymous).toHaveBeenCalledTimes(1);
-    expect(mockPush).toHaveBeenCalledWith("/dashboard");
-    expect(screen.getByRole("link", { name: "Sign in or create account" })).toHaveAttribute("href", "/sign-in");
+    expect(mockPush).toHaveBeenCalledWith("/practice/session?count=5&first=1");
+    expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/sign-in");
   });
 
   test("marks the current module and provides workspace breadcrumbs", () => {
@@ -64,20 +64,23 @@ describe("workspace entry and navigation", () => {
     expect(screen.getByRole("link", { name: "Skip to main content" })).toHaveAttribute("href", "#main-content");
   });
 
-  test("renders a useful dashboard without decorative canvas content", () => {
+  test("a first visit to the home page shows one thing to do", () => {
     const { container } = render(<DashboardPage />);
 
-    expect(screen.getByRole("heading", { level: 1, name: "Let's get you exam-ready." })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Your next best steps" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Start with five questions." })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Start the 5 questions" })).toHaveAttribute("href", "/practice/session?count=5&first=1");
+    expect(screen.queryByText("Weakest topics")).not.toBeInTheDocument();
     expect(container.querySelector("canvas")).toBeNull();
   });
 
-  test("landing page leads with the promise and the five pillars", () => {
+  test("landing page offers a real question to answer straight away", async () => {
+    const user = userEvent.setup();
     render(<HomePage />);
 
-    expect(screen.getByRole("heading", { level: 1, name: "Learn it. Practise it. Use it on the ward." })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Before, during and after the ward round." })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Honest by design." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Five ERPM questions. No sign-up." })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Fluid overload in the recovery phase/ }));
+    expect(screen.getByText("Correct.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Now try 5 more" })).toBeInTheDocument();
     expect(screen.queryByText(/independent modules/i)).not.toBeInTheDocument();
   });
 });

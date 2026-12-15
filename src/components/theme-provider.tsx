@@ -14,7 +14,7 @@ function NativeStatusBar() {
         const isDark = resolvedTheme === "dark";
         await StatusBar.setStyle({ style: isDark ? Style.Dark : Style.Light });
         await StatusBar.setBackgroundColor({
-          color: isDark ? "#08111f" : "#f7f5f0",
+          color: isDark ? "#0c1614" : "#f4f7f6",
         });
       } catch {
         // Not running in Capacitor — ignore

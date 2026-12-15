@@ -1,17 +1,19 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { Source_Serif_4 } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Source_Serif_4 } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AuthProvider } from "@/context/auth-context";
 import "./globals.css";
 
 const reading = Source_Serif_4({ subsets: ["latin"], variable: "--font-reading", display: "swap" });
+// Designed for legibility: easy to read at the end of a long shift.
+const ui = Atkinson_Hyperlegible_Next({ subsets: ["latin"], variable: "--font-ui", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://clinicalass.vercel.app"),
   title: {
-    default: "Orizon — Learn it, practise it, use it on the ward",
+    default: "Orizon — ERPM practice questions for medical students",
     template: "%s | Orizon",
   },
   description:
@@ -42,8 +44,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f5f0" },
-    { media: "(prefers-color-scheme: dark)", color: "#08111f" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f7f6" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c1614" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -59,7 +61,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${GeistSans.variable} ${GeistMono.variable} ${reading.variable} h-full antialiased`}
+      className={`${GeistSans.variable} ${GeistMono.variable} ${reading.variable} ${ui.variable} h-full antialiased`}
     >
       <body className={`${GeistSans.className} min-h-dvh bg-background text-foreground`}>
         <ThemeProvider>

@@ -4,55 +4,60 @@
 
 :root {
   color-scheme: light;
-  /* Orizon "Dawn": deep navy ink, warm paper, a sunrise accent. */
-  --background: #f7f5f0;
-  --foreground: #0f1c2e;
+  /* Orizon "Ward": hospital-white paper, ward-green actions, ballpoint-blue links,
+     examiner's red pen for wrong answers and a highlighter for what matters. */
+  --background: #f4f7f6;
+  --foreground: #18222f;
   --surface: #ffffff;
-  --surface-subtle: #f1eee7;
-  --muted: #59647a;
-  --border: #e4dfd4;
-  --brand: #16305a;
-  --brand-strong: #0f2447;
-  --brand-soft: #e7edf7;
-  --accent: #c2410c;
+  --surface-subtle: #eaf0ee;
+  --muted: #55636e;
+  --border: #d9e2df;
+  --brand: #2b4aa8;
+  --brand-strong: #1f3a8a;
+  --brand-soft: #e6ecfa;
+  --accent: #0e6b5a;
   --accent-foreground: #ffffff;
-  --sunrise-1: #f97316;
-  --sunrise-2: #fb923c;
-  --sunrise-3: #fbbf24;
-  --info: #1d4f91;
-  --info-soft: #e8f0fb;
-  --success: #166a45;
-  --success-soft: #e5f4ec;
+  --sunrise-1: #0e6b5a;
+  --sunrise-2: #138a73;
+  --sunrise-3: #fce97a;
+  --highlight: #fce97a;
+  --ink-panel: #12332e;
+  --info: #2b4aa8;
+  --info-soft: #e6ecfa;
+  --success: #0e6b5a;
+  --success-soft: #e1f0eb;
   --warning: #8a5300;
   --warning-soft: #fff3d6;
-  --danger: #b42318;
-  --danger-soft: #fdecea;
+  --danger: #c2263b;
+  --danger-soft: #fbe9ec;
 }
 
 .dark {
   color-scheme: dark;
-  --background: #08111f;
-  --foreground: #edf2fa;
-  --surface: #0f1a2d;
-  --surface-subtle: #15233b;
-  --muted: #9ca8bd;
-  --border: #22324e;
-  --brand: #8fb4ff;
-  --brand-strong: #cddcff;
-  --brand-soft: #16284a;
-  --accent: #fb923c;
-  --accent-foreground: #1b0c02;
-  --sunrise-1: #fb923c;
-  --sunrise-2: #f97316;
-  --sunrise-3: #fbbf24;
-  --info: #8ab8f5;
-  --info-soft: #132c4d;
-  --success: #6fd3a2;
+  --background: #0c1614;
+  --foreground: #e7efec;
+  --surface: #13201e;
+  --surface-subtle: #1a2a27;
+  --muted: #9aaba7;
+  --border: #26393a;
+  --brand: #9db3f5;
+  --brand-strong: #c9d5fa;
+  --brand-soft: #1b2640;
+  --accent: #4fc2a3;
+  --accent-foreground: #04201a;
+  --sunrise-1: #4fc2a3;
+  --sunrise-2: #6fd3b5;
+  --sunrise-3: #f5df6a;
+  --highlight: #5c5220;
+  --ink-panel: #0f2622;
+  --info: #9db3f5;
+  --info-soft: #1b2640;
+  --success: #6fd3b5;
   --success-soft: #11332a;
   --warning: #f2c063;
   --warning-soft: #3a2b10;
-  --danger: #f59a92;
-  --danger-soft: #3f1d1d;
+  --danger: #f08a94;
+  --danger-soft: #3f1d22;
 }
 
 @theme inline {
@@ -75,7 +80,7 @@
   --color-warning-soft: var(--warning-soft);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-ui);
   --font-mono: var(--font-geist-mono);
   --font-serif: var(--font-reading), Georgia, serif;
   --color-sunrise: var(--sunrise-1);
@@ -100,7 +105,7 @@ body {
   overflow-x: hidden;
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-ui), system-ui, sans-serif;
   text-rendering: optimizeLegibility;
 }
 
@@ -371,31 +376,22 @@ a {
   position: relative;
   overflow: hidden;
   border-radius: 1.25rem;
-  background:
-    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--sunrise-3) 55%, transparent) 0%, transparent 55%),
-    radial-gradient(90% 80% at 85% 10%, color-mix(in srgb, var(--sunrise-1) 70%, transparent) 0%, transparent 60%),
-    linear-gradient(135deg, #0f2447 0%, #16305a 55%, #2a3f73 100%);
-  color: #f8fafc;
-}
-
-.dawn-hero::after {
-  content: "";
-  position: absolute;
-  inset: auto -10% -60% -10%;
-  height: 80%;
-  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.08), transparent);
-  pointer-events: none;
+  background: var(--ink-panel);
+  color: #f4f7f6;
 }
 
 .dawn-text {
-  background: linear-gradient(90deg, var(--sunrise-1), var(--sunrise-3));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: inherit;
+}
+
+/* A highlighter stroke, as on a well-read guideline. */
+.hl {
+  background: linear-gradient(transparent 55%, var(--highlight) 55%, var(--highlight) 92%, transparent 92%);
+  padding: 0 0.1em;
 }
 
 .dawn-bar {
-  background: linear-gradient(90deg, var(--sunrise-1), var(--sunrise-2), var(--sunrise-3));
+  background: var(--accent);
 }
 
 .reading {
@@ -444,7 +440,7 @@ a {
 
 .dark .chip[aria-pressed="true"],
 .dark .chip[data-active="true"] {
-  color: #08111f;
+  color: #0c1614;
 }
 
 .kbd {

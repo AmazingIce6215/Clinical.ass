@@ -23,12 +23,15 @@ export function SessionRunner({
   title,
   minutes,
   paper,
+  firstRun = false,
 }: {
   questions: Question[];
   mode: RunnerMode;
   title: string;
   minutes?: number;
   paper?: ErpmPaper;
+  /** A first-time visitor's taster session: keep the results simple and point them home. */
+  firstRun?: boolean;
 }) {
   const [index, setIndex] = useState(0);
   const [responses, setResponses] = useState<Record<string, QuestionResponse>>(() =>
@@ -120,7 +123,7 @@ export function SessionRunner({
   }
 
   if (finished) {
-    return <Results questions={questions} responses={responses} result={result} mode={mode} paper={paper} title={title} />;
+    return <Results questions={questions} responses={responses} result={result} mode={mode} paper={paper} title={title} firstRun={firstRun} />;
   }
 
   const answeredCount = questions.filter((x) => isAnswered(x, responses[x.id])).length;
@@ -214,6 +217,7 @@ function Results({
   mode,
   paper,
   title,
+  firstRun,
 }: {
   questions: Question[];
   responses: Record<string, QuestionResponse>;
@@ -221,6 +225,7 @@ function Results({
   mode: RunnerMode;
   paper?: ErpmPaper;
   title: string;
+  firstRun?: boolean;
 }) {
   const [reviewing, setReviewing] = useState<number | null>(null);
   const missed = questions.filter((q) => !scoreQuestion(q, responses[q.id]).fullyCorrect);
@@ -247,17 +252,36 @@ function Results({
         <div className="relative z-10">
           {result.passed ? <Trophy aria-hidden="true" className="mx-auto h-10 w-10 text-amber-300" /> : <PartyPopper aria-hidden="true" className="mx-auto h-10 w-10 text-amber-300" />}
           <p className="mt-3 text-sm text-white/70">{title}</p>
-          <p className="mt-1 font-mono text-5xl font-semibold tabular-nums">{result.percent}%</p>
+          <p className="mt-1 text-5xl font-bold tabular-nums">{Math.round(result.percent)}%</p>
           <p className="mt-2 text-white/80">
             {result.marks} of {result.maxMarks} marks ·{" "}
             {mode === "exam" && paper
               ? result.passed ? `Above the ${ERPM_PASS_PERCENT}% pass mark for ${PAPER_LABEL[paper].split(" · ")[0]}` : `Below the ${ERPM_PASS_PERCENT}% pass mark. Keep going.`
-              : result.percent >= 70 ? "Strong work." : "Every miss is now a flashcard."}
+              : firstRun ? "Here is how you did." : result.percent >= 70 ? "Strong work." : "Every miss is now a flashcard."}
           </p>
         </div>
       </section>
 
-      <div className="surface-card">
+      {firstRun ? (
+        <div className="surface-card text-center">
+          <p className="text-lg font-semibold text-foreground">That&apos;s the idea.</p>
+          <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted">
+            {missed.length
+              ? `The ${missed.length} you missed ${missed.length === 1 ? "is" : "are"} saved as flashcards, so they come back tomorrow. Your home page keeps track of what to do next.`
+              : "Your home page keeps track of what to do next, and anything you miss later comes back as a flashcard."}
+          </p>
+          <div className="mt-5 flex flex-col justify-center gap-2 sm:flex-row">
+            <Link href="/dashboard" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-accent px-5 text-sm font-semibold text-accent-foreground">
+              Go to my home page
+            </Link>
+            <button type="button" onClick={() => window.location.reload()} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] border border-border bg-surface px-5 text-sm font-semibold text-foreground">
+              <RotateCcw aria-hidden="true" className="h-4 w-4" /> 5 more questions
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      <div className={cn("surface-card", firstRun && "hidden")}>
         <p className="text-sm font-semibold text-foreground">By subject</p>
         <ul className="mt-3 space-y-3">
           {(Object.entries(result.bySubject) as Array<[Subject, { marks: number; maxMarks: number }]>).map(([s, v]) => {
@@ -286,7 +310,7 @@ function Results({
         </div>
       </div>
 
-      <div className="flex flex-col gap-2 sm:flex-row">
+      <div className={cn("flex flex-col gap-2 sm:flex-row", firstRun && "hidden")}>
         {missed.length ? (
           <Link href="/practice/review" className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-[10px] bg-accent px-4 text-sm font-semibold text-accent-foreground">
             Review {missed.length} new flashcard{missed.length === 1 ? "" : "s"}

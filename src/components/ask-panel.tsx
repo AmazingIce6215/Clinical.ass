@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearner } from "@/lib/learner/store";
 import Link from "next/link";
 import { AlertTriangle, BookOpenText, Loader2, Send, Sparkles, X } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -44,6 +45,9 @@ function renderWithCitations(text: string, citations: Citation[]) {
 }
 
 export function AskButton() {
+  const learner = useLearner();
+  // Keep the first visit calm: the button appears once someone has started practising.
+  if (!learner.answers.length) return null;
   return (
     <button
       type="button"

@@ -18,7 +18,7 @@ function SessionContent() {
       const paper = Number(params.get("paper")) as ErpmPaper;
       if ([1, 2, 3].includes(paper)) {
         const mock = buildMockPaper(QUESTIONS, paper, seed);
-        return { questions: mock.questions, title: `${PAPER_LABEL[paper]}${mock.isMini ? ` (mini, ${mock.questions.length} Qs)` : ""}`, mode: "exam" as const, minutes: mock.minutes, paper };
+        return { questions: mock.questions, title: `${PAPER_LABEL[paper]}${mock.isMini ? ` (mini, ${mock.questions.length} Qs)` : ""}`, mode: "exam" as const, minutes: mock.minutes, paper, firstRun: false };
       }
     }
 
@@ -42,18 +42,21 @@ function SessionContent() {
       const seen = new Set(getLearner().answers.map((a) => a.questionId));
       bank = bank.filter((q) => !seen.has(q.id));
     }
+    // A first visit has just answered the sample on the landing page; don't repeat it.
+    if (params.get("first") === "1") bank = bank.filter((q) => q.id !== "med-dengue-03");
     const questions = buildSession(bank, {
       subjects,
       kinds: kind === "sba" || kind === "tf" ? [kind] : undefined,
       count: topic || article ? undefined : count,
       seed,
     });
-    return { questions, title, mode: "tutor" as const, minutes: undefined, paper: undefined };
+    const firstRun = params.get("first") === "1";
+    return { questions, title: firstRun ? "Your first 5 questions" : title, mode: "tutor" as const, minutes: undefined, paper: undefined, firstRun };
   }, [params, seed]);
 
   return (
     <AppShell backHref="/practice" title={config.title} subtitle={config.mode === "exam" ? "Mock paper · exam conditions" : "Tutor mode · instant feedback"}>
-      <SessionRunner key={seed} questions={config.questions} mode={config.mode} title={config.title} minutes={config.minutes} paper={config.paper} />
+      <SessionRunner key={seed} questions={config.questions} mode={config.mode} title={config.title} minutes={config.minutes} paper={config.paper} firstRun={config.firstRun} />
     </AppShell>
   );
 }

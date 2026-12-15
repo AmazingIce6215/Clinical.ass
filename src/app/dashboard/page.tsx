@@ -45,6 +45,29 @@ export default function DashboardPage() {
   if (nextRead) steps.push({ href: `/library/${nextRead.slug}`, title: `Read: ${nextRead.title}`, detail: `${SUBJECT_LABEL[nextRead.subject]} · ${nextRead.nutshell.length} nutshell points`, Icon: BookOpenText, tone: "bg-surface-subtle text-brand-strong" });
   if (!due.length) steps.push({ href: "/practice/mock", title: "Sit a mock paper", detail: "Timed Part I paper with the real subject mix.", Icon: Timer, tone: "bg-surface-subtle text-brand-strong" });
 
+  // Reveal the app gradually: a first visit sees one thing to do.
+  if (now && answered === 0 && !cards.length) {
+    return (
+      <AppShell>
+        <div className="mx-auto max-w-xl py-6 sm:py-12">
+          <p className="text-muted">{greeting(hour)}{name ? `, ${name}` : ""}.</p>
+          <h1 className="mt-2 text-4xl font-bold tracking-[-0.03em] text-foreground">Start with five questions.</h1>
+          <p className="mt-4 text-lg leading-8 text-muted">
+            It takes about ten minutes. You&apos;ll see why each answer is right, and anything you miss comes back tomorrow as a flashcard.
+          </p>
+          <Link href="/practice/session?count=5&first=1" className="mt-8 inline-flex min-h-14 items-center justify-center rounded-[6px] bg-accent px-7 text-base font-bold text-accent-foreground hover:bg-[color-mix(in_srgb,var(--accent)_88%,black)]">
+            Start the 5 questions
+          </Link>
+          <p className="mt-10 border-t border-border pt-6 text-sm leading-6 text-muted">
+            Prefer to read first? Open the <Link href="/library/dengue" className="font-semibold text-brand underline underline-offset-4">dengue article</Link>, the most examined topic, or browse the <Link href="/library" className="font-semibold text-brand underline underline-offset-4">library</Link>.
+          </p>
+        </div>
+      </AppShell>
+    );
+  }
+
+  const settledIn = answered >= 10;
+
   return (
     <AppShell>
       <div className="space-y-6">
@@ -56,11 +79,12 @@ export default function DashboardPage() {
                 {due.length ? "A few cards, then something new." : answered ? "Ready for today's round?" : "Let's get you exam-ready."}
               </h1>
               <p className="mt-2 max-w-xl text-sm leading-6 text-white/75 sm:text-base">
-                Learn it in the library, practise it in the question bank, and use it on the ward. Every answer shows its source.
+                {settledIn ? "Learn it in the library, practise it in the question bank, and use it on the ward." : `You've answered ${answered} question${answered === 1 ? "" : "s"}. A few more and Orizon will start showing your weak spots.`}
               </p>
               <button
                 type="button"
                 onClick={() => openSearch()}
+                hidden={!settledIn}
                 className="mt-5 flex min-h-12 w-full max-w-md items-center gap-3 rounded-[12px] bg-white/12 px-4 text-left text-sm text-white/80 ring-1 ring-white/20 backdrop-blur transition hover:bg-white/18"
               >
                 <Sparkles aria-hidden="true" className="h-4 w-4 text-amber-300" />
@@ -77,14 +101,14 @@ export default function DashboardPage() {
           </div>
         </section>
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className={settledIn ? "grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]" : "max-w-2xl"}>
           <section aria-labelledby="next-heading" className="space-y-3">
             <div className="flex items-end justify-between">
               <h2 id="next-heading" className="text-lg font-semibold tracking-[-0.02em] text-foreground">Your next best steps</h2>
               <Link href="/stats" className="text-sm font-medium text-muted hover:text-foreground">Progress</Link>
             </div>
             <ol className="space-y-2.5">
-              {steps.slice(0, 4).map((s, i) => (
+              {steps.slice(0, settledIn ? 4 : 2).map((s, i) => (
                 <li key={s.href} className="rise-in" style={{ animationDelay: `${i * 60}ms` }}>
                   <Link href={s.href} className="surface-card surface-card--interactive flex items-center gap-4 !p-4">
                     <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-[12px] ${s.tone}`}>
@@ -100,7 +124,7 @@ export default function DashboardPage() {
               ))}
             </ol>
 
-            <div className="grid gap-3 pt-3 sm:grid-cols-2">
+            <div className={settledIn ? "grid gap-3 pt-3 sm:grid-cols-2" : "hidden"}>
               <Link href="/rounds" className="surface-card surface-card--interactive">
                 <BedDouble aria-hidden="true" className="h-5 w-5 text-brand-strong" />
                 <p className="mt-3 font-semibold text-foreground">Rounds</p>
@@ -116,7 +140,7 @@ export default function DashboardPage() {
             </div>
           </section>
 
-          <aside className="space-y-4">
+          <aside className={settledIn ? "space-y-4" : "hidden"}>
             <div className="surface-card">
               <div className="flex items-center justify-between">
                 <p className="flex items-center gap-2 text-sm font-semibold text-foreground"><CalendarDays aria-hidden="true" className="h-4 w-4 text-brand-strong" /> ERPM countdown</p>
@@ -181,9 +205,9 @@ export default function DashboardPage() {
 
 function Stat({ label, value, icon }: { label: string; value: number; icon?: React.ReactNode }) {
   return (
-    <div className="rounded-[14px] bg-white/10 p-3 ring-1 ring-white/15 backdrop-blur">
-      <p className="flex items-center gap-1.5 font-mono text-2xl font-semibold tabular-nums">{icon}{value}</p>
-      <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.08em] text-white/65">{label}</p>
+    <div className="rounded-[8px] bg-white/8 p-3 ring-1 ring-white/15">
+      <p className="flex items-center gap-1.5 text-2xl font-bold tabular-nums">{icon}{value}</p>
+      <p className="mt-1 text-sm text-white/70">{label}</p>
     </div>
   );
 }
