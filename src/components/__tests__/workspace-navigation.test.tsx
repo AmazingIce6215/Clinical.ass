@@ -64,12 +64,13 @@ describe("workspace entry and navigation", () => {
     expect(screen.getByRole("link", { name: "Skip to main content" })).toHaveAttribute("href", "#main-content");
   });
 
-  test("a first visit to the home page shows one thing to do", () => {
+  test("a first visit sees the full overview with a clear first step", () => {
     const { container } = render(<DashboardPage />);
 
-    expect(screen.getByRole("heading", { level: 1, name: "Start with five questions." })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Start the 5 questions" })).toHaveAttribute("href", "/practice/session?count=5&first=1");
-    expect(screen.queryByText("Weakest topics")).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Start 5 questions" })).toHaveAttribute("href", "/practice/session?count=5&first=1");
+    expect(screen.getByRole("heading", { name: "Your last two weeks" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Your syllabus" })).toBeInTheDocument();
+    expect(screen.getByText("Your answers will show up here, one bar a day.")).toBeInTheDocument();
     expect(container.querySelector("canvas")).toBeNull();
   });
 

@@ -40,29 +40,9 @@ export default function DashboardPage() {
   if (nextRead) steps.push({ href: `/library/${nextRead.slug}`, title: `Read: ${nextRead.title}`, detail: `${SUBJECT_LABEL[nextRead.subject]} · ${nextRead.nutshell.length} nutshell points`, Icon: BookOpenText, tone: "bg-surface-subtle text-brand-strong" });
   if (!due.length) steps.push({ href: "/practice/mock", title: "Sit a mock paper", detail: "Timed Part I paper with the real subject mix.", Icon: Timer, tone: "bg-surface-subtle text-brand-strong" });
 
-  // Reveal the app gradually: a first visit sees one thing to do.
-  if (now && answered === 0 && !cards.length) {
-    return (
-      <AppShell>
-        <div className="mx-auto max-w-xl py-6 sm:py-12">
-          <p className="text-muted">{greeting(hour)}{name ? `, ${name}` : ""}.</p>
-          <h1 className="mt-2 text-4xl font-bold tracking-[-0.03em] text-foreground">Start with five questions.</h1>
-          <p className="mt-4 text-lg leading-8 text-muted">
-            It takes about ten minutes. You&apos;ll see why each answer is right, and anything you miss comes back tomorrow as a flashcard.
-          </p>
-          <Link href="/practice/session?count=5&first=1" className="mt-8 inline-flex min-h-14 items-center justify-center rounded-[6px] bg-accent px-7 text-base font-bold text-accent-foreground hover:bg-[color-mix(in_srgb,var(--accent)_88%,black)]">
-            Start the 5 questions
-          </Link>
-          <p className="mt-10 border-t border-border pt-6 text-sm leading-6 text-muted">
-            Prefer to read first? Open the <Link href="/library/dengue" className="font-semibold text-brand underline underline-offset-4">dengue article</Link>, the most examined topic, or browse the <Link href="/library" className="font-semibold text-brand underline underline-offset-4">library</Link>.
-          </p>
-        </div>
-      </AppShell>
-    );
-  }
-
-  const settledIn = answered >= 10;
-  const plan = due.length
+  const plan = !answered
+    ? { text: "Start with five questions. Anything you miss comes back tomorrow as a flashcard.", href: "/practice/session?count=5&first=1", cta: "Start 5 questions" }
+    : due.length
     ? { text: `Review ${due.length} flashcard${due.length === 1 ? "" : "s"}, then try something new.`, href: "/practice/review", cta: "Start with your flashcards" }
     : weak[0]
       ? { text: `Shore up ${weak[0].topic}, where you're at ${weak[0].percent}%.`, href: `/practice/session?topic=${encodeURIComponent(weak[0].topic)}`, cta: `Practise ${weak[0].topic}` }
@@ -111,12 +91,10 @@ export default function DashboardPage() {
           </ol>
         </section>
 
-        {settledIn ? (
-          <p className="text-sm text-muted">
+        <p className="text-sm text-muted">
             On the ward today? Add a patient in <Link href="/rounds" className="font-semibold text-brand underline underline-offset-4">Rounds</Link>{cards.length ? ` (${cards.length} card${cards.length === 1 ? "" : "s"} saved)` : ""}, or{" "}
             <button type="button" onClick={() => askOrizon()} className="font-semibold text-brand underline underline-offset-4">ask Orizon</button> a question.
           </p>
-        ) : null}
       </div>
     </AppShell>
   );

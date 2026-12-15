@@ -57,6 +57,9 @@ export function StudyChart({ learner, now }: { learner: LearnerState; now: numbe
         </div>
         <div className="min-w-0 flex-1">
           <div className="chart-paper relative flex h-34 items-end border-b border-foreground/30" style={{ height: "8.5rem" }} onMouseLeave={() => setHover(null)}>
+            {total === 0 ? (
+              <p className="absolute inset-0 grid place-items-center px-4 text-center text-sm text-muted">Your answers will show up here, one bar a day.</p>
+            ) : null}
             {days.map((d, i) => {
               const h = (d.answered / max) * 100;
               const today = i === days.length - 1;
