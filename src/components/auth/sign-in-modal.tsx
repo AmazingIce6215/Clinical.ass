@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Eye, EyeOff, Mail, ShieldCheck, UserRoundCheck } from "lucide-react";
+import { Eye, EyeOff, Mail, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button, Notice } from "@/components/ui/primitives";
 import { useAuth } from "@/context/auth-context";
 import { isGoogleAuthEnabled, normalizeAuthResult, sendMagicLink, signInWithGoogle } from "@/lib/auth";
-import { cn } from "@/lib/utils";
 
 type AuthMode = "signin" | "signup" | "reset";
 
@@ -95,30 +94,27 @@ export function SignInPanel() {
 
   return (
     <div className="rounded-[16px] border border-border bg-surface p-5 shadow-panel sm:p-7">
-      <div className="flex items-start gap-4">
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[10px] bg-brand-soft text-brand-strong">
-          <UserRoundCheck aria-hidden="true" className="h-5 w-5" />
-        </span>
-        <div>
-          <p className="section-label">Secure access</p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-[-0.035em] text-foreground">
-            {mode === "signin" ? "Sign in to Orizon" : mode === "signup" ? "Create your account" : "Reset your password"}
-          </h1>
-          <p className="mt-2 text-sm leading-6 text-muted">
-            {mode === "signup"
-              ? "An account keeps your profile and, once cloud sync is on, your progress across devices. Rounds cards always stay on this device."
-              : mode === "reset"
-                ? "We will request a password-reset email for a hosted account. Device-local accounts cannot receive reset email."
-                : "Continue to your clinical tools, saved work, and device-local progress."}
-          </p>
-        </div>
-      </div>
-
+      <h1 className="text-2xl font-semibold tracking-[-0.035em] text-foreground">
+        {mode === "signin" ? "Sign in to Orizon" : mode === "signup" ? "Create your account" : "Reset your password"}
+      </h1>
+      <p className="mt-2 text-sm leading-6 text-muted">
+        {mode === "signup"
+          ? "An account keeps your profile and, once cloud sync is on, your progress across devices. Rounds cards always stay on this device."
+          : mode === "reset"
+            ? "We will request a password-reset email for a hosted account. Device-local accounts cannot receive reset email."
+            : "Pick up where you left off: your questions, saved articles and progress."}
+      </p>
       {mode !== "reset" ? (
-        <div className="mt-6 grid grid-cols-2 rounded-[10px] border border-border bg-surface-subtle p-1" role="group" aria-label="Authentication mode">
-          <button type="button" onClick={() => chooseMode("signin")} aria-pressed={mode === "signin"} className={cn("min-h-10 rounded-[8px] text-sm font-semibold", mode === "signin" ? "bg-surface text-foreground shadow-card" : "text-muted")}>Sign in</button>
-          <button type="button" onClick={() => chooseMode("signup")} aria-pressed={mode === "signup"} className={cn("min-h-10 rounded-[8px] text-sm font-semibold", mode === "signup" ? "bg-surface text-foreground shadow-card" : "text-muted")}>Create account</button>
-        </div>
+        <p className="mt-3 text-sm text-muted">
+          {mode === "signin" ? "New here? " : "Already have an account? "}
+          <button
+            type="button"
+            onClick={() => chooseMode(mode === "signin" ? "signup" : "signin")}
+            className="font-semibold text-brand-strong underline decoration-accent decoration-2 underline-offset-4"
+          >
+            {mode === "signin" ? "Create an account" : "Sign in instead"}
+          </button>
+        </p>
       ) : null}
 
       <form onSubmit={handleSubmit} className="mt-6 space-y-4">

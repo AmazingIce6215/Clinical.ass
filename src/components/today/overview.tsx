@@ -126,6 +126,13 @@ export function ExamCard({ learner, now }: { learner: LearnerState; now: number 
   const left = daysUntil(learner.examDate, now);
   const seen = new Set(learner.answers.map((a) => a.questionId)).size;
   const pct = Math.round((seen / QUESTIONS.length) * 100);
+  const seenIds = new Set(learner.answers.map((a) => a.questionId));
+  const byPaper = ([1, 2, 3] as ErpmPaper[]).map((paper) => {
+    const qs = QUESTIONS.filter((q) => SUBJECT_PAPER[q.subject] === paper);
+    return { paper, total: qs.length, seen: qs.filter((q) => seenIds.has(q.id)).length };
+  });
+  const remaining = QUESTIONS.length - seen;
+  const perDay = left !== null && left > 0 ? Math.ceil(remaining / left) : null;
 
   return (
     <section className="flex flex-col rounded-[14px] bg-[var(--ink-panel)] p-5 text-[#f4f7f6] sm:p-6" aria-labelledby="exam-h">
@@ -149,7 +156,20 @@ export function ExamCard({ learner, now }: { learner: LearnerState; now: number 
           />
         </label>
       )}
-      <div className="mt-auto pt-6">
+      {perDay !== null && !editing ? (
+        <p className="mt-3 text-sm leading-6 text-white/75">
+          {remaining === 0 ? "You have seen the whole bank. Keep your flashcards going." : `About ${perDay} new ${perDay === 1 ? "question" : "questions"} a day covers the rest of the bank before then.`}
+        </p>
+      ) : null}
+      <dl className="mt-5 grid grid-cols-3 gap-2 border-t border-white/15 pt-4 text-sm">
+        {byPaper.map((p) => (
+          <div key={p.paper}>
+            <dt className="text-white/65">Paper {"I".repeat(p.paper)}</dt>
+            <dd className="mt-0.5 tabular-nums text-white">{p.seen}<span className="text-white/55"> / {p.total}</span></dd>
+          </div>
+        ))}
+      </dl>
+      <div className="mt-auto pt-5">
         <div className="flex justify-between text-sm text-white/75">
           <span>Question bank</span>
           <span className="tabular-nums">{seen} of {QUESTIONS.length}</span>
