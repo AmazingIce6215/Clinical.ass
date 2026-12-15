@@ -12,6 +12,7 @@ import { coreEArticles } from "./articles/core-e";
 import { coreFArticles } from "./articles/core-f";
 import { coreGArticles } from "./articles/core-g";
 import { moreHArticles } from "./articles/more-h";
+import { moreIArticles } from "./articles/more-i";
 import { paper1Questions } from "./questions/paper1";
 import { paper1MoreQuestions } from "./questions/paper1-more";
 import { paper2Questions } from "./questions/paper2";
@@ -26,13 +27,14 @@ import { coreEQuestions } from "./questions/core-e";
 import { coreFQuestions } from "./questions/core-f";
 import { coreGQuestions } from "./questions/core-g";
 import { moreHQuestions } from "./questions/more-h";
+import { moreIQuestions } from "./questions/more-i";
 import { SUBJECT_PAPER, type Article, type ErpmPaper, type Question, type Subject } from "./types";
 
 export * from "./types";
 export { SOURCES, getSource, formatSource } from "./sources";
 
-export const ARTICLES: Article[] = [...paper1Articles, ...paper1MoreArticles, ...paper2Articles, ...paper2MoreArticles, ...paper3Articles, ...paper3MoreArticles, ...coreAArticles, ...coreBArticles, ...coreCArticles, ...coreDArticles, ...coreEArticles, ...coreFArticles, ...coreGArticles, ...moreHArticles];
-export const QUESTIONS: Question[] = [...paper1Questions, ...paper1MoreQuestions, ...paper2Questions, ...paper2MoreQuestions, ...paper3Questions, ...paper3MoreQuestions, ...coreAQuestions, ...coreBQuestions, ...coreCQuestions, ...coreDQuestions, ...coreEQuestions, ...coreFQuestions, ...coreGQuestions, ...moreHQuestions];
+export const ARTICLES: Article[] = [...paper1Articles, ...paper1MoreArticles, ...paper2Articles, ...paper2MoreArticles, ...paper3Articles, ...paper3MoreArticles, ...coreAArticles, ...coreBArticles, ...coreCArticles, ...coreDArticles, ...coreEArticles, ...coreFArticles, ...coreGArticles, ...moreHArticles, ...moreIArticles];
+export const QUESTIONS: Question[] = [...paper1Questions, ...paper1MoreQuestions, ...paper2Questions, ...paper2MoreQuestions, ...paper3Questions, ...paper3MoreQuestions, ...coreAQuestions, ...coreBQuestions, ...coreCQuestions, ...coreDQuestions, ...coreEQuestions, ...coreFQuestions, ...coreGQuestions, ...moreHQuestions, ...moreIQuestions];
 
 const articleBySlug = new Map(ARTICLES.map((a) => [a.slug, a]));
 const questionById = new Map(QUESTIONS.map((q) => [q.id, q]));
