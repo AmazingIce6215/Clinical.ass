@@ -114,6 +114,17 @@ const list: Source[] = [
   { id: "nice-cg150", publisher: "NICE", title: "Headaches in over 12s: diagnosis and management (CG150)", url: "https://www.nice.org.uk/guidance/cg150" },
   { id: "ean-pns-gbs-2023", publisher: "European Journal of Neurology", title: "van Doorn PA, et al. EAN/PNS guideline on diagnosis and treatment of Guillain-Barré syndrome", year: 2023, url: "https://doi.org/10.1111/ene.16073" },
   { id: "absl-encephalitis-2012", publisher: "Journal of Infection", title: "Solomon T, et al. Management of suspected viral encephalitis in adults: ABN and BIA national guidelines", year: 2012, url: "https://doi.org/10.1016/j.jinf.2011.11.013" },
+  { id: "nice-ng100", publisher: "NICE", title: "Rheumatoid arthritis in adults: management (NG100)", url: "https://www.nice.org.uk/guidance/ng100" },
+  { id: "eular-sle-2023", publisher: "Annals of the Rheumatic Diseases", title: "Fanouriakis A, et al. EULAR recommendations for the management of systemic lupus erythematosus: 2023 update", year: 2024, url: "https://doi.org/10.1136/ard-2023-224762" },
+  { id: "bsr-septic-2006", publisher: "Rheumatology (Oxford)", title: "Coakley G, et al. BSR & BHPR, BOA, RCGP and BSAC guidelines for management of the hot swollen joint in adults", year: 2006, url: "https://doi.org/10.1093/rheumatology/kel163a" },
+  { id: "nice-ng219", publisher: "NICE", title: "Gout: diagnosis and management (NG219)", url: "https://www.nice.org.uk/guidance/ng219" },
+  { id: "bad-sjsten-2016", publisher: "British Journal of Dermatology", title: "Creamer D, et al. U.K. guidelines for the management of Stevens-Johnson syndrome/toxic epidermal necrolysis in adults", year: 2016, url: "https://doi.org/10.1111/bjd.14530" },
+  { id: "nice-cg57", publisher: "NICE", title: "Atopic eczema in under 12s: diagnosis and management (CG57)", url: "https://www.nice.org.uk/guidance/cg57" },
+  { id: "nice-cg153", publisher: "NICE", title: "Psoriasis: assessment and management (CG153)", url: "https://www.nice.org.uk/guidance/cg153" },
+  { id: "resus-anaphylaxis-2021", publisher: "Resuscitation Council UK", title: "Emergency treatment of anaphylaxis: guidelines for healthcare providers", year: 2021, url: "https://www.resus.org.uk/library/additional-guidance/guidance-anaphylaxis/emergency-treatment" },
+  { id: "bts-oxygen-2017", publisher: "Thorax", title: "O'Driscoll BR, et al. BTS guideline for oxygen use in adults in healthcare and emergency settings", year: 2017, url: "https://doi.org/10.1136/thoraxjnl-2016-209729" },
+  { id: "nice-cg95", publisher: "NICE", title: "Recent-onset chest pain of suspected cardiac origin: assessment and diagnosis (CG95)", url: "https://www.nice.org.uk/guidance/cg95" },
+  { id: "esc-acs-2023", publisher: "European Heart Journal", title: "Byrne RA, et al. 2023 ESC Guidelines for the management of acute coronary syndromes", year: 2023, url: "https://doi.org/10.1093/eurheartj/ehad191" },
 ];
 
 export const SOURCES: Record<string, Source> = Object.fromEntries(list.map((s) => [s.id, s]));
