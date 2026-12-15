@@ -100,7 +100,7 @@ export const paper2Questions: Question[] = [
     stem: "A 60 kg woman has partial and full thickness burns to the whole front of her trunk and the whole of her right arm, sustained 2 hours ago. Using the Parkland formula, how much crystalloid should she receive in the next 6 hours?",
     options: ["About 3,240 mL", "About 4,860 mL", "About 6,480 mL", "About 9,720 mL", "About 1,620 mL"],
     answerIndex: 0,
-    explanation: "TBSA = 18% (front of trunk) + 9% (arm) = 27%. Parkland = 4 × 60 × 27 = 6,480 mL in 24 hours. Half (3,240 mL) goes in the first 8 hours from the time of the burn. Two hours have passed, so all 3,240 mL should be given over the next 6 hours.",
+    explanation: "TBSA = 18% (front of trunk) + 9% (arm) = 27%. Parkland = 4 × 60 × 27 = 6,480 mL in 24 hours. Half (3,240 mL) goes in the first 8 hours from the time of the burn. Two hours have passed, so all 3,240 mL should be given over the next 6 hours. Note: ATLS (10th edition) now starts adults at 2 mL/kg/%TBSA (half of this), then adjusts to urine output; check which formula your exam and hospital use.",
   },
   {
     id: "surg-burn-02",

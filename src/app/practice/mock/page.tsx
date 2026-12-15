@@ -16,7 +16,7 @@ export default function MockPage() {
           <p className="section-label">ERPM Part I · new format</p>
           <h1 className="mt-1 text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl">Sit a paper.</h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-muted sm:text-base">
-            Each real paper has {ERPM_PAPER_LENGTH} questions mixing True/False and single best answer, with a pass mark of {ERPM_PASS_PERCENT}%. Mocks run under exam conditions: no feedback until you submit.
+            Each real paper has {ERPM_PAPER_LENGTH} questions mixing True/False and single best answer, with a pass mark of {ERPM_PASS_PERCENT}%. Mocks run under exam conditions: no feedback until you submit. The pass mark and timing can change between sittings, so check your sitting&apos;s notice on the <a href="https://www.slmc.gov.lk" target="_blank" rel="noreferrer" className="underline">SLMC website</a>.
           </p>
         </header>
 
