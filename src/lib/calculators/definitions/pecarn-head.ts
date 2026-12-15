@@ -3,7 +3,7 @@ import { scoreResult } from "../helpers";
 
 export const pecarnHead: CalculatorDefinition = {
   slug: "pecarn-head",
-  title: "PECARN Pediatric Head Injury (≥2 years)",
+  title: "PECARN paediatric head injury rule (≥2 years)",
   shortName: "PECARN ≥2y",
   description:
     "Decision rule for CT after minor blunt head trauma in children aged 2 years and older.",

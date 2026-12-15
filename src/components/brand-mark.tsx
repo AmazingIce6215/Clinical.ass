@@ -50,7 +50,7 @@ export function BrandMark({
             <span className="block text-[15px] font-semibold tracking-[-0.02em] text-foreground">
               Orizon
             </span>
-            <span className="block text-[11px] text-muted">Clinical toolkit for students</span>
+            <span className="block text-[11px] text-muted">ERPM prep and ward toolkit</span>
           </span>
         ) : (
           <span className="text-base font-semibold tracking-[-0.025em] text-foreground">Orizon</span>

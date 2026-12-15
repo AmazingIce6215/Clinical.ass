@@ -69,6 +69,13 @@ describe("known values for core scores", () => {
     expect(c.calculate({ ...none, age_75: false, age_65: true }).score).toBe(1);
   });
 
+  test("CHA₂DS₂-VASc also reports CHA₂DS₂-VA, which drops the point for sex", () => {
+    const c = calc("cha2ds2-vasc");
+    const r = c.calculate({ chf: false, htn: true, age_75: false, diabetes: false, stroke: false, vascular: false, age_65: false, female: true });
+    expect(r.score).toBe(2);
+    expect(r.interpretation).toMatch(/CHA₂DS₂-VA \(ESC 2024, without sex\) 1\/8: oral anticoagulation should be considered/);
+  });
+
   test("GCS sums eye, verbal and motor", () => {
     const c = calc("gcs");
     expect(c.calculate({ eye: "4", verbal: "5", motor: "6" }).score).toBe(15);

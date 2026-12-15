@@ -48,11 +48,25 @@ export function AskButton() {
     <button
       type="button"
       onClick={() => askOrizon()}
-      className="fixed bottom-24 right-4 z-30 inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-4 text-sm font-semibold text-accent-foreground shadow-panel transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 lg:bottom-6 lg:right-6"
+      className="fixed bottom-24 right-4 z-30 inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-4 text-sm font-semibold text-accent-foreground shadow-panel transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 lg:hidden"
       aria-label="Ask Orizon"
     >
       <Sparkles aria-hidden="true" className="h-4 w-4" />
       <span className="hidden sm:inline">Ask Orizon</span>
+    </button>
+  );
+}
+
+/** On laptops the Ask entry lives in the sidebar, so nothing floats over the page. */
+export function AskSidebarButton() {
+  return (
+    <button
+      type="button"
+      onClick={() => askOrizon()}
+      className="mt-2 flex min-h-11 w-full items-center gap-3 rounded-[10px] px-3 text-sm font-semibold text-accent transition-colors hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+    >
+      <Sparkles aria-hidden="true" className="h-4 w-4" />
+      Ask Orizon
     </button>
   );
 }

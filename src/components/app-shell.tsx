@@ -18,7 +18,7 @@ import { useSyncStatus, type SyncStatus } from "@/lib/learner/sync";
 import { cn } from "@/lib/utils";
 import { getModuleByPath, getTabByPath, modulesForTab, tabs } from "@/lib/modules";
 import { CommandPalette, openSearch } from "@/components/command-palette";
-import { AskPanel, AskButton } from "@/components/ask-panel";
+import { AskPanel, AskButton, AskSidebarButton } from "@/components/ask-panel";
 import { ModuleIcon } from "@/components/ui/icons";
 import { BrandMark } from "@/components/brand-mark";
 import { useAuth } from "@/context/auth-context";
@@ -88,8 +88,41 @@ function SyncLine() {
   );
 }
 
+/** Pages anyone can read without signing in (and search engines can index). */
+export function isPublicPath(pathname: string) {
+  return /^\/(library|calculators)(\/|$)/.test(pathname);
+}
+
+function SignInLink({ compact }: { compact: boolean }) {
+  const pathname = usePathname();
+  return (
+    <Link
+      href={`/sign-in?next=${encodeURIComponent(pathname || "/dashboard")}`}
+      className={cn(
+        "flex min-h-11 items-center justify-center rounded-[10px] bg-accent text-sm font-semibold text-accent-foreground hover:opacity-90",
+        compact ? "px-3" : "w-full px-4",
+      )}
+    >
+      {compact ? "Sign in" : "Sign in to save progress"}
+    </Link>
+  );
+}
+
 function AccountMenu({ compact = false }: { compact?: boolean }) {
   const { session, logout } = useAuth();
+  if (!session) return <SignInLink compact={compact} />;
+  return <AccountMenuInner compact={compact} session={session} logout={logout} />;
+}
+
+function AccountMenuInner({
+  compact,
+  session,
+  logout,
+}: {
+  compact: boolean;
+  session: NonNullable<ReturnType<typeof useAuth>["session"]>;
+  logout: ReturnType<typeof useAuth>["logout"];
+}) {
   const displayName = session?.firstName?.trim() || "Guest learner";
   const initial = displayName.charAt(0).toUpperCase();
 
@@ -156,6 +189,7 @@ function DesktopSidebar({ pathname }: { pathname: string }) {
       </div>
       <div className="px-3">
         <SearchTrigger />
+        <AskSidebarButton />
       </div>
       <nav className="mt-4 flex-1 overflow-y-auto px-3 pb-4" aria-label="Workspace navigation">
         {tabs.map((tab) => {
@@ -312,13 +346,15 @@ export function AppShell({
   const { session, ready } = useAuth();
   const activeModule = useMemo(() => getModuleByPath(pathname), [pathname]);
 
+  const isPublic = isPublicPath(pathname);
+
   useEffect(() => {
-    if (!ready || session) return;
+    if (isPublic || !ready || session) return;
     const next = pathname.startsWith("/") ? pathname : "/dashboard";
     router.replace(`/sign-in?next=${encodeURIComponent(next)}`);
-  }, [pathname, ready, router, session]);
+  }, [isPublic, pathname, ready, router, session]);
 
-  if (!ready || !session) return <WorkspaceLoading />;
+  if (!isPublic && (!ready || !session)) return <WorkspaceLoading />;
 
   const shellTitle = title || activeModule?.label || "Workspace";
   const showBack = Boolean(backHref || onBack);

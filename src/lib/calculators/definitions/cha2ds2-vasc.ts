@@ -50,6 +50,9 @@ export const cha2ds2Vasc: CalculatorDefinition = {
       + pts(values.diabetes) + pts(values.stroke) * 2 + pts(values.vascular)
       + (values.age_75 ? 0 : pts(values.age_65)) + pts(values.female);  // age bands are exclusive
 
+    // ESC 2024 uses CHA₂DS₂-VA: the same score without the point for female sex.
+    const va = score - pts(values.female);
+
     let severity: CalculatorResult["severity"] = "low";
     let label = "Lower score band";
     if (score >= 5) { severity = "high"; label = "Higher score band"; }
@@ -60,7 +63,13 @@ export const cha2ds2Vasc: CalculatorDefinition = {
       maxScore: 9,
       severity,
       label,
-      interpretation: `CHA₂DS₂-VASc score ${score}/9 — ${label}.`,
+      interpretation: `CHA₂DS₂-VASc score ${score}/9 — ${label}. CHA₂DS₂-VA (ESC 2024, without sex) ${va}/8: ${
+        va >= 2
+          ? "oral anticoagulation is recommended unless contraindicated."
+          : va === 1
+            ? "oral anticoagulation should be considered."
+            : "anticoagulation is not indicated for stroke prevention on this score alone."
+      }`,
       clinicalSignificance:
         "Thromboembolic risk generally rises as the score increases. Current guidelines interpret sex as a risk modifier and apply treatment thresholds within a broader review of bleeding risk, contraindications, and patient preferences.",
       recommendations:
@@ -80,6 +89,7 @@ export const cha2ds2Vasc: CalculatorDefinition = {
         { label: "Vascular disease", value: values.vascular ? "+1" : "0" },
         { label: "Age 65–74", value: values.age_65 ? "+1" : "0" },
         { label: "Female sex", value: values.female ? "+1" : "0" },
+        { label: "CHA₂DS₂-VA (ESC 2024)", value: `${va}/8` },
       ],
     };
   },

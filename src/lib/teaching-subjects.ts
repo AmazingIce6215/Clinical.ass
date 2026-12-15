@@ -20,7 +20,7 @@ export type TeachingSubjectIconName =
 export const teachingSubjects: TeachingSubject[] = [
   {
     id: "pediatrics",
-    name: "Pediatrics",
+    name: "Paediatrics",
     description: "Childhood infections, growth, development, and acute care",
     icon: "baby",
   },
@@ -38,8 +38,8 @@ export const teachingSubjects: TeachingSubject[] = [
   },
   {
     id: "obgyn",
-    name: "Obstetrics & Gynecology",
-    description: "Pregnancy, labour, and gynaecologic presentations",
+    name: "Obstetrics and Gynaecology",
+    description: "Pregnancy, labour, and gynaecological presentations",
     icon: "person-standing",
   },
   {
