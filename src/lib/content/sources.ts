@@ -152,6 +152,9 @@ const list: Source[] = [
   { id: "nice-ng88", publisher: "NICE", title: "Heavy menstrual bleeding: assessment and management (NG88)", url: "https://www.nice.org.uk/guidance/ng88" },
   { id: "rcog-gtg62", publisher: "Royal College of Obstetricians and Gynaecologists", title: "Management of suspected ovarian masses in premenopausal women (Green-top Guideline No. 62)", url: "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" },
   { id: "rcog-gtg34", publisher: "Royal College of Obstetricians and Gynaecologists", title: "The management of ovarian cysts in postmenopausal women (Green-top Guideline No. 34)", url: "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" },
+  { id: "nice-cg113", publisher: "NICE", title: "Generalised anxiety disorder and panic disorder in adults: management (CG113)", url: "https://www.nice.org.uk/guidance/cg113" },
+  { id: "sl-fhb", publisher: "Family Health Bureau, Ministry of Health, Sri Lanka", title: "Maternal and child health programme: guidelines and publications", url: "https://fhb.health.gov.lk/" },
+  { id: "sl-epid-surveillance", publisher: "Epidemiology Unit, Ministry of Health, Sri Lanka", title: "Surveillance and notification of communicable diseases", url: "https://www.epid.gov.lk/" },
 ];
 
 export const SOURCES: Record<string, Source> = Object.fromEntries(list.map((s) => [s.id, s]));
