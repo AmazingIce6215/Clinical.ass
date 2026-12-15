@@ -155,6 +155,20 @@ const list: Source[] = [
   { id: "nice-cg113", publisher: "NICE", title: "Generalised anxiety disorder and panic disorder in adults: management (CG113)", url: "https://www.nice.org.uk/guidance/cg113" },
   { id: "sl-fhb", publisher: "Family Health Bureau, Ministry of Health, Sri Lanka", title: "Maternal and child health programme: guidelines and publications", url: "https://fhb.health.gov.lk/" },
   { id: "sl-epid-surveillance", publisher: "Epidemiology Unit, Ministry of Health, Sri Lanka", title: "Surveillance and notification of communicable diseases", url: "https://www.epid.gov.lk/" },
+  { id: "resus-als-2021", publisher: "Resuscitation Council UK", title: "Adult advanced life support guidelines", year: 2021, url: "https://www.resus.org.uk/library/2021-resuscitation-guidelines/adult-advanced-life-support-guidelines" },
+  { id: "esc-svt-2019", publisher: "European Heart Journal", title: "Brugada J, et al. 2019 ESC Guidelines for the management of patients with supraventricular tachycardia", year: 2020, url: "https://doi.org/10.1093/eurheartj/ehz467" },
+  { id: "nice-cg126", publisher: "NICE", title: "Stable angina: management (CG126)", url: "https://www.nice.org.uk/guidance/cg126" },
+  { id: "bsg-ibd-2019", publisher: "Gut", title: "Lamb CA, et al. British Society of Gastroenterology consensus guidelines on the management of inflammatory bowel disease in adults", year: 2019, url: "https://doi.org/10.1136/gutjnl-2019-318484" },
+  { id: "nice-ng109", publisher: "NICE", title: "Urinary tract infection (lower): antimicrobial prescribing (NG109)", url: "https://www.nice.org.uk/guidance/ng109" },
+  { id: "nice-ng111", publisher: "NICE", title: "Pyelonephritis (acute): antimicrobial prescribing (NG111)", url: "https://www.nice.org.uk/guidance/ng111" },
+  { id: "sfe-adrenal-crisis-2016", publisher: "Endocrine Connections", title: "Arlt W, et al. Society for Endocrinology emergency guidance: emergency management of acute adrenal insufficiency (adrenal crisis) in adult patients", year: 2016, url: "https://doi.org/10.1530/EC-16-0054" },
+  { id: "nice-ng24", publisher: "NICE", title: "Blood transfusion (NG24)", url: "https://www.nice.org.uk/guidance/ng24" },
+  { id: "gawarammana-paraquat-2011", publisher: "British Journal of Clinical Pharmacology", title: "Gawarammana IB, Buckley NA. Medical management of paraquat ingestion", year: 2011, url: "https://doi.org/10.1111/j.1365-2125.2011.04026.x" },
+  { id: "mgfa-2020", publisher: "Neurology", title: "Narayanaswami P, et al. International consensus guidance for management of myasthenia gravis: 2020 update", year: 2021, url: "https://doi.org/10.1212/WNL.0000000000011124" },
+  { id: "nice-ng228", publisher: "NICE", title: "Subarachnoid haemorrhage caused by a ruptured aneurysm: diagnosis and management (NG228)", url: "https://www.nice.org.uk/guidance/ng228" },
+  { id: "nice-ng234", publisher: "NICE", title: "Spinal metastases and metastatic spinal cord compression (NG234)", url: "https://www.nice.org.uk/guidance/ng234" },
+  { id: "nice-ng141", publisher: "NICE", title: "Cellulitis and erysipelas: antimicrobial prescribing (NG141)", url: "https://www.nice.org.uk/guidance/ng141" },
+  { id: "nice-cks-scabies", publisher: "NICE Clinical Knowledge Summaries", title: "Scabies", url: "https://cks.nice.org.uk/topics/scabies/" },
 ];
 
 export const SOURCES: Record<string, Source> = Object.fromEntries(list.map((s) => [s.id, s]));
