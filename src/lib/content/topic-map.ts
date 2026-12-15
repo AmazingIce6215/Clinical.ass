@@ -108,7 +108,7 @@ const MAP: MapSpecialtySource[] = [
     label: "Neurology",
     subject: "medicine",
     topics: [
-      "*Acute stroke and TIA|acute-stroke", "*Epilepsy and status epilepticus", "*Headache", "*Guillain-Barré syndrome", "*Meningitis and encephalitis",
+      "*Acute stroke and TIA|acute-stroke", "*Epilepsy and status epilepticus", "*Headache", "*Guillain-Barré syndrome|guillain-barre-syndrome", "*Meningitis and encephalitis",
       "Myasthenia gravis", "Parkinson's disease", "Multiple sclerosis", "Peripheral neuropathy", "Dementia", "Spinal cord compression",
       "Subarachnoid haemorrhage", "Motor neurone disease", "Coma: approach", "Vertigo",
     ],
