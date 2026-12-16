@@ -199,7 +199,7 @@ const MAP: MapSpecialtySource[] = [
     subject: "surgery",
     topics: [
       "*Acute limb ischaemia", "*Renal colic", "*Testicular torsion and the acute scrotum|testicular-torsion", "*Urinary retention and BPH",
-      "Peripheral arterial disease", "Abdominal aortic aneurysm", "Varicose veins", "Diabetic foot surgery", "Prostate cancer",
+      "Peripheral arterial disease", "Abdominal aortic aneurysm", "Varicose veins", "Diabetic foot surgery|diabetic-foot", "Prostate cancer",
       "Bladder cancer", "Renal cell carcinoma", "Haematuria", "Hydrocele and varicocele", "Undescended testis", "Hypospadias",
       "Phimosis", "Paediatric surgical emergencies", "Pyloric stenosis",
     ],
@@ -217,7 +217,7 @@ const MAP: MapSpecialtySource[] = [
     id: "anaesthesia",
     label: "Anaesthesia",
     subject: "surgery",
-    topics: ["Pre-operative assessment", "Airway management", "Local anaesthetic toxicity", "Post-operative nausea and vomiting", "Malignant hyperthermia", "Analgesia ladder"],
+    topics: ["Pre-operative assessment|peri-operative-care", "Airway management", "Local anaesthetic toxicity", "Post-operative nausea and vomiting", "Malignant hyperthermia", "Analgesia ladder|pain-management"],
   },
   {
     id: "obstetrics",

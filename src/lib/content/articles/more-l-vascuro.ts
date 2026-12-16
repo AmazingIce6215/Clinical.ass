@@ -1,0 +1,287 @@
+import type { Article, ArticleSection } from "../types";
+
+const checked = { status: "author-checked", checkedAt: "2026-12-16", by: "Orizon editorial" } as const;
+
+type Brief = Omit<Article, "calculators" | "review"> & { calculators?: string[] };
+const a = (b: Brief): Article => ({ calculators: [], review: checked, ...b });
+const s = (id: string, heading: string, body: string[]): ArticleSection => ({ id, heading, body });
+
+/** Vascular surgery and urology, written in full. */
+export const moreLVascUroArticles: Article[] = [
+  a({
+    slug: "peripheral-arterial-disease",
+    title: "Peripheral arterial disease",
+    subject: "surgery",
+    aliases: ["PAD", "intermittent claudication", "critical limb ischaemia", "chronic limb-threatening ischaemia", "ABPI", "Fontaine classification"],
+    summary: "Atherosclerotic narrowing of the arteries to the legs. It ranges from no symptoms to intermittent claudication (calf pain on walking relieved by rest) and chronic limb-threatening ischaemia (rest pain, ulcers, gangrene). Diagnose with the ankle-brachial pressure index. Everyone needs cardiovascular risk reduction; supervised exercise helps claudication; revascularisation saves limbs.",
+    nutshell: [
+      "Claudication: reproducible muscle pain on walking, relieved within minutes by rest.",
+      "Chronic limb-threatening ischaemia: rest pain (worse at night, relieved by hanging the leg down), ulcers or gangrene for over 2 weeks.",
+      "ABPI: 0.9 or less is diagnostic; under 0.5 severe; over 1.3 suggests calcified vessels (diabetes, CKD).",
+      "All patients: stop smoking, statin, antiplatelet (clopidogrel), control diabetes and BP, supervised exercise.",
+      "Revascularisation (angioplasty, stenting, bypass) for limiting claudication despite exercise, or for limb-threatening ischaemia.",
+    ],
+    redFlags: ["The 6 Ps (pain, pallor, pulselessness, paraesthesia, perishingly cold, paralysis): acute limb ischaemia.", "Spreading infection or wet gangrene in a diabetic foot.", "Rest pain."],
+    consultantAsks: ["How do you measure ABPI?", "What is Buerger's test?", "How is intermittent claudication managed?"],
+    sourceIds: ["nice-cg147", "esc-pad-2024", "esvs-ali-2020"],
+    sections: [
+      s("epidemiology", "Epidemiology and risk factors", ["- Affects about 1 in 5 people over 60; often coexists with coronary and cerebrovascular disease (high risk of MI and stroke).", "- Risk factors: smoking (strongest), diabetes, hypertension, dyslipidaemia, CKD, age, male sex, family history.", "- Thromboangiitis obliterans (Buerger's disease): young male smokers, distal vessels, beedi and tobacco use in South Asia."]),
+      s("clinical-features", "Clinical features", ["- Fontaine stages: I asymptomatic; II claudication; III rest pain; IV ulceration or gangrene. Rutherford categories are also used.", "- Site of claudication suggests level: calf (femoropopliteal), thigh and buttock (aortoiliac; Leriche syndrome with impotence and absent femoral pulses).", "- Examination: weak or absent pulses, cool pale skin, hair loss, shiny skin, thickened nails, slow capillary refill, arterial ulcers (punched out, painful, on toes, heels and pressure points), dependent rubor.", "- Buerger's test: pallor on elevating the leg (Buerger's angle under 20° indicates severe ischaemia) and reactive hyperaemia when dependent.", "- Differentials: spinal stenosis (neurogenic claudication: pain relieved by sitting or bending forward), venous claudication, arthritis."]),
+      s("investigations", "Investigations", ["- ABPI with handheld Doppler: highest ankle pressure divided by highest brachial pressure; toe pressures or toe-brachial index if vessels incompressible.", "- Duplex ultrasound first-line imaging for anatomy.", "- CT angiography or MR angiography before revascularisation.", "- Cardiovascular risk: lipids, HbA1c, kidney function, ECG, BP."]),
+      s("management", "Management", ["- Risk factor modification: smoking cessation (most important), high-intensity statin, clopidogrel 75 mg (or aspirin), low-dose rivaroxaban 2.5 mg twice daily with aspirin in selected high-risk patients, BP and diabetes control, foot care.", "- Claudication: supervised exercise programme (2 hours a week for 3 months: walk to near-maximal pain); naftidrofuryl if exercise not effective and patient does not want revascularisation; angioplasty or stenting for aortoiliac or significant lifestyle-limiting disease.", "- Chronic limb-threatening ischaemia: urgent vascular referral, analgesia, revascularisation by endovascular angioplasty and stenting or surgical bypass (autologous vein preferred), wound care and treatment of infection; amputation when revascularisation is not possible or the limb is unsalvageable.", "- Acute limb ischaemia: heparin, urgent embolectomy, thrombolysis or bypass; fasciotomy for compartment syndrome after reperfusion."]),
+      s("prognosis", "Prognosis", ["About a quarter of people with claudication deteriorate, and 1 to 2% need amputation over 5 years, but cardiovascular death is the main threat: 5-year mortality is about 30%. Chronic limb-threatening ischaemia carries about 25% amputation risk and 25% mortality at 1 year."]),
+    ],
+  }),
+
+  a({
+    slug: "varicose-veins",
+    title: "Varicose veins",
+    subject: "surgery",
+    aliases: ["chronic venous insufficiency", "venous ulcer", "CEAP classification", "endovenous ablation", "saphenofemoral junction"],
+    summary: "Dilated, tortuous superficial veins due to incompetent valves, usually in the great or small saphenous system. Common in women, after pregnancy and in people who stand for long periods. Symptoms include aching, heaviness and itching; complications include skin changes, ulcers, bleeding and thrombophlebitis. Duplex ultrasound guides treatment; endothermal ablation is first line for symptomatic veins.",
+    nutshell: [
+      "Risk factors: female sex, pregnancy, obesity, prolonged standing, age, family history, previous DVT.",
+      "Classify with CEAP: C1 telangiectasia, C2 varicose veins, C3 oedema, C4 skin changes, C5 healed ulcer, C6 active ulcer.",
+      "Venous ulcers: gaiter area (medial malleolus), shallow, painless or mildly painful, with haemosiderin staining and lipodermatosclerosis.",
+      "Check ABPI before compression (exclude arterial disease).",
+      "Treatment: endothermal ablation, then sclerotherapy, then surgery; compression for ulcers and when intervention unsuitable.",
+    ],
+    redFlags: ["Bleeding from a varicose vein: elevate and apply direct pressure.", "Superficial thrombophlebitis near the saphenofemoral junction: risk of DVT extension.", "Ulcer that fails to heal or looks atypical: biopsy for malignancy (Marjolin's)."],
+    consultantAsks: ["How do you examine varicose veins?", "What are the indications for referral?", "How is a venous ulcer treated?"],
+    sourceIds: ["nice-cg168"],
+    sections: [
+      s("pathophysiology", "Pathophysiology", ["- Valve incompetence (primary weakness or secondary to DVT) causes reflux and raised venous pressure (venous hypertension).", "- Common sites of reflux: saphenofemoral junction (great saphenous vein, medial leg), saphenopopliteal junction (small saphenous vein, posterior calf), perforators.", "- Venous hypertension leads to oedema, leakage of red cells (haemosiderin), fibrosis (lipodermatosclerosis) and ulceration."]),
+      s("clinical-features", "Clinical features", ["- Visible dilated veins, aching, heaviness, swelling and itching, worse at the end of the day and relieved by elevation.", "- Skin changes: varicose eczema, haemosiderin pigmentation, lipodermatosclerosis ('inverted champagne bottle' leg), atrophie blanche.", "- Venous ulcers above the medial malleolus.", "- Examination standing; palpate for saphena varix (cough impulse in the groin), tap test; Trendelenburg and tourniquet tests are largely replaced by handheld Doppler and duplex."]),
+      s("investigations", "Investigations", ["- Duplex ultrasound: maps reflux and excludes deep venous obstruction.", "- ABPI before compression therapy.", "- Consider pelvic vein imaging if varicosities in vulva or atypical distribution."]),
+      s("management", "Management (NICE CG168)", ["- Advice: weight loss, exercise, leg elevation, avoid prolonged standing.", "- Refer to a vascular service if symptomatic varicose veins, skin changes, superficial thrombophlebitis, active or healed ulcer, or bleeding.", "- Interventional treatment in order: endothermal ablation (radiofrequency or laser) of incompetent truncal veins; ultrasound-guided foam sclerotherapy; open surgery (high saphenous ligation, stripping, avulsions); non-thermal options (cyanoacrylate glue).", "- Compression stockings: for symptom relief when intervention unsuitable, and after intervention; not as first-line treatment for symptomatic varicose veins if intervention is suitable.", "- Venous ulcers: multilayer compression bandaging (after normal ABPI), leg elevation, wound care, early endovenous ablation of superficial reflux (speeds healing and reduces recurrence), treat infection if present, pentoxifylline as adjunct."]),
+      s("complications", "Complications", ["- Superficial thrombophlebitis (treat with NSAIDs, compression; anticoagulate if within 3 cm of junction or over 5 cm long), DVT, bleeding, chronic venous insufficiency, ulceration, recurrence after treatment; post-procedure nerve injury (saphenous, sural), skin staining."]),
+    ],
+  }),
+
+  a({
+    slug: "prostate-cancer",
+    title: "Prostate cancer",
+    subject: "surgery",
+    aliases: ["prostatic adenocarcinoma", "PSA", "Gleason score", "radical prostatectomy", "androgen deprivation therapy", "CAPRA"],
+    summary: "The most common cancer in men in many countries, often slow-growing. It may be asymptomatic (found by PSA testing) or present with urinary symptoms, bone pain or cord compression. Diagnosis uses PSA, multiparametric MRI and biopsy; grading uses Gleason and ISUP grade groups. Options include active surveillance, radical prostatectomy, radiotherapy and hormone therapy.",
+    nutshell: [
+      "Risk factors: age, family history, African ancestry, BRCA2 mutations.",
+      "Most early cancers cause no symptoms; LUTS are more often from benign enlargement.",
+      "DRE: hard, irregular, nodular prostate; PSA raised (interpret by age, volume and drugs like finasteride).",
+      "Investigate with multiparametric MRI before biopsy (transperineal preferred).",
+      "Low-risk: active surveillance; localised higher risk: surgery or radiotherapy with hormone therapy; metastatic: androgen deprivation plus additional agents.",
+    ],
+    redFlags: ["Back pain with neurological symptoms: metastatic spinal cord compression.", "Bone pain, weight loss, raised ALP.", "Urinary retention or bilateral hydronephrosis."],
+    consultantAsks: ["How is prostate cancer diagnosed?", "What is the Gleason score?", "What are the side effects of androgen deprivation therapy?"],
+    sourceIds: ["nice-ng131", "nice-ng12", "nice-ng234"],
+    sections: [
+      s("pathology", "Pathology", ["- Adenocarcinoma arising mostly in the peripheral zone (palpable on DRE); benign prostatic hyperplasia arises in the transition zone.", "- Gleason score: sum of the two most common patterns (3 to 5 each); ISUP grade group 1 (Gleason 6) to 5 (Gleason 9 to 10).", "- Spread: local (seminal vesicles, bladder neck), lymph nodes (pelvic), blood to bone (sclerotic metastases in spine and pelvis)."]),
+      s("clinical-features", "Clinical features", ["- Early: often asymptomatic.", "- Local: lower urinary tract symptoms, haematuria, haematospermia, erectile dysfunction.", "- Metastatic: bone pain, pathological fractures, cord compression, anaemia, weight loss, lymphoedema, renal failure from ureteric obstruction.", "- DRE: hard, irregular gland, loss of median sulcus."]),
+      s("investigations", "Investigations", ["- PSA (age-specific thresholds; can rise with BPH, UTI, prostatitis, recent ejaculation or catheterisation).", "- Multiparametric MRI (PI-RADS score) to decide on biopsy and target lesions.", "- Transperineal (lower infection risk) or transrectal ultrasound-guided biopsy.", "- Staging: CT, bone scan, or PSMA PET-CT for high-risk disease.", "- Risk stratification (for example Cambridge Prognostic Groups) using PSA, grade group and stage."]),
+      s("management", "Management", ["- Low risk: active surveillance (regular PSA, MRI, rebiopsy) to avoid overtreatment; watchful waiting for frail men.", "- Intermediate and high risk localised: radical prostatectomy (open, laparoscopic or robotic) or external beam radiotherapy with androgen deprivation therapy (ADT) for 6 months to 3 years; brachytherapy for selected patients.", "- Side effects: prostatectomy (urinary incontinence, erectile dysfunction), radiotherapy (proctitis, cystitis, erectile dysfunction, secondary cancers).", "- Metastatic hormone-sensitive: ADT (LHRH agonists such as goserelin with initial anti-androgen cover for tumour flare, LHRH antagonists, or orchidectomy) plus docetaxel and/or androgen receptor pathway inhibitors (abiraterone, enzalutamide, apalutamide).", "- Castration-resistant: further hormonal agents, docetaxel or cabazitaxel, PARP inhibitors for BRCA mutations, radium-223, lutetium-PSMA.", "- ADT side effects: hot flushes, loss of libido, erectile dysfunction, fatigue, gynaecomastia, osteoporosis, metabolic syndrome, cardiovascular risk; give bone protection and lifestyle advice.", "- Palliative radiotherapy for bone pain; MSCC pathway."]),
+      s("screening", "Screening", ["Population PSA screening is debated: it reduces prostate cancer deaths modestly but leads to overdiagnosis and overtreatment. Most guidelines advise informed, shared decision-making for men who ask, especially those at higher risk. MRI-first pathways reduce unnecessary biopsies."]),
+    ],
+  }),
+
+  a({
+    slug: "bladder-cancer",
+    title: "Bladder cancer",
+    subject: "surgery",
+    aliases: ["urothelial carcinoma", "transitional cell carcinoma", "TURBT", "BCG for bladder cancer", "painless haematuria"],
+    summary: "Most bladder cancers are urothelial (transitional cell) carcinomas, strongly linked to smoking and occupational chemical exposure. The classic presentation is painless visible haematuria. Diagnosis is by flexible cystoscopy, then transurethral resection (TURBT) for staging. Non-muscle-invasive disease is treated with TURBT and intravesical therapy; muscle-invasive disease with radical cystectomy or chemoradiotherapy.",
+    nutshell: [
+      "Painless visible haematuria in anyone 45 or over: urgent cystoscopy and CT urogram.",
+      "Risk factors: smoking, aromatic amines (dyes, rubber, leather), cyclophosphamide, pelvic radiation, Schistosoma haematobium (squamous cell).",
+      "Non-muscle invasive (Ta, T1, CIS): TURBT, then intravesical mitomycin or BCG; frequent surveillance cystoscopies.",
+      "Muscle-invasive (T2 or more): neoadjuvant cisplatin chemotherapy then radical cystectomy with urinary diversion, or trimodal bladder-preserving therapy.",
+      "High recurrence rate needs long-term follow-up.",
+    ],
+    redFlags: ["Clot retention.", "Hydronephrosis (muscle-invasive disease).", "Persistent haematuria after treatment."],
+    consultantAsks: ["What are the risk factors?", "How is bladder cancer staged?", "What is intravesical BCG?"],
+    sourceIds: ["nice-ng2", "nice-ng12"],
+    sections: [
+      s("pathology", "Pathology", ["- Urothelial carcinoma (about 90%); squamous cell carcinoma (chronic irritation: schistosomiasis, long-term catheters, stones); adenocarcinoma (urachal remnant).", "- About 75% are non-muscle-invasive at diagnosis: Ta (mucosa), T1 (lamina propria), carcinoma in situ (flat, high grade, aggressive).", "- Muscle-invasive: T2 (detrusor), T3 (perivesical fat), T4 (adjacent organs).", "- Field change: the whole urothelium (renal pelvis, ureters, urethra) is at risk."]),
+      s("clinical-features", "Clinical features", ["- Painless visible haematuria (most common), non-visible haematuria.", "- Irritative LUTS (frequency, urgency, dysuria) with carcinoma in situ; recurrent UTIs.", "- Advanced: pelvic pain, loin pain (ureteric obstruction), leg oedema, weight loss, bone pain."]),
+      s("investigations", "Investigations", ["- Urinalysis and urine culture; urine cytology.", "- Flexible cystoscopy under local anaesthetic (key test).", "- CT urogram to image the upper tracts.", "- TURBT under anaesthesia: diagnosis, grade and stage (including detrusor muscle in the sample), and treatment for non-invasive tumours.", "- CT chest, abdomen and pelvis for muscle-invasive disease; MRI pelvis for local staging."]),
+      s("management", "Management", ["- Non-muscle-invasive: complete TURBT; single post-operative intravesical mitomycin C instillation for low-risk tumours; intermediate risk: course of intravesical chemotherapy; high risk and CIS: intravesical BCG induction and maintenance for 1 to 3 years (side effects: cystitis, fever, BCG sepsis); radical cystectomy for BCG-unresponsive high-risk disease.", "- Muscle-invasive: neoadjuvant cisplatin-based chemotherapy then radical cystectomy (men: with prostate; women: often with uterus and anterior vaginal wall) with ileal conduit or neobladder; or trimodal therapy (maximal TURBT plus chemoradiotherapy) for bladder preservation.", "- Metastatic: platinum chemotherapy, immunotherapy (pembrolizumab, avelumab maintenance), enfortumab vedotin.", "- Smoking cessation reduces recurrence."]),
+      s("follow-up", "Follow-up", ["- Regular surveillance cystoscopies (for example at 3 months, then at intervals depending on risk) because recurrence occurs in up to 50 to 70% of non-muscle-invasive tumours.", "- Upper tract imaging periodically in high-risk disease.", "- Stoma care and metabolic monitoring after urinary diversion (B12 deficiency, metabolic acidosis, stones)."]),
+    ],
+  }),
+
+  a({
+    slug: "renal-cell-carcinoma",
+    title: "Renal cell carcinoma",
+    subject: "surgery",
+    aliases: ["kidney cancer", "RCC", "clear cell carcinoma", "von Hippel-Lindau", "nephrectomy", "renal mass"],
+    summary: "The most common kidney cancer in adults, arising from the proximal tubule. Many are found incidentally on imaging. The classic triad of haematuria, loin pain and a flank mass is uncommon and suggests advanced disease. Paraneoplastic syndromes (polycythaemia, hypercalcaemia, hypertension) are characteristic. Treatment is surgical (partial or radical nephrectomy) for localised disease and targeted or immunotherapy for metastatic disease.",
+    nutshell: [
+      "Risk factors: smoking, obesity, hypertension, end-stage kidney disease (acquired cystic disease), von Hippel-Lindau syndrome.",
+      "Classic triad (late): haematuria, loin pain, palpable mass.",
+      "Paraneoplastic: polycythaemia (erythropoietin), hypercalcaemia (PTHrP), hypertension (renin), Stauffer syndrome (cholestasis without liver metastases).",
+      "Left-sided varicocele that does not empty on lying down: left renal vein invasion.",
+      "Diagnosis by contrast CT; small masses: partial nephrectomy, ablation or surveillance.",
+    ],
+    redFlags: ["Tumour thrombus in renal vein or IVC (leg oedema, varicocele).", "Cannonball lung metastases.", "Bone metastases (lytic)."],
+    consultantAsks: ["What are the paraneoplastic features of RCC?", "How is a renal mass investigated?", "What is the management of metastatic RCC?"],
+    sourceIds: ["eau-rcc-2024", "nice-ng12"],
+    sections: [
+      s("pathology", "Pathology", ["- Clear cell (about 75%, VHL gene loss on chromosome 3p), papillary (10 to 15%), chromophobe (5%), collecting duct and others.", "- Spread: direct (perinephric fat, renal vein, IVC up to the right atrium), lymphatic, blood (lungs as 'cannonball' metastases, bone, liver, brain).", "- Benign renal masses: oncocytoma, angiomyolipoma (fat on CT; tuberous sclerosis; risk of bleeding when over 4 cm)."]),
+      s("clinical-features", "Clinical features", ["- Incidental finding on ultrasound or CT (over half).", "- Haematuria, loin pain, palpable mass, weight loss, fever, night sweats.", "- Varicocele (left), leg oedema from IVC involvement.", "- Paraneoplastic syndromes: polycythaemia, anaemia, hypercalcaemia, hypertension, raised ESR, Cushing's syndrome, amyloidosis."]),
+      s("investigations", "Investigations", ["- Contrast-enhanced CT abdomen (enhancing solid mass) and chest for staging; MRI if contrast contraindicated or to assess venous thrombus.", "- Bosniak classification for cystic lesions.", "- FBC, calcium, kidney and liver function, LDH (prognosis).", "- Renal mass biopsy if the result will change management (small masses before ablation, metastatic disease).", "- Bone scan or brain imaging if symptoms."]),
+      s("management", "Management", ["- Small renal masses (under 4 cm, T1a): partial nephrectomy (nephron-sparing), thermal ablation in frail patients, or active surveillance.", "- Localised larger tumours: radical nephrectomy (laparoscopic or robotic), with IVC thrombectomy if needed; adjuvant pembrolizumab for high-risk clear cell RCC.", "- Metastatic: combination immunotherapy (nivolumab plus ipilimumab) or immunotherapy with a VEGF tyrosine kinase inhibitor (pembrolizumab plus axitinib, nivolumab plus cabozantinib); cytoreductive nephrectomy or metastasectomy in selected patients.", "- RCC is resistant to conventional chemotherapy and radiotherapy (radiotherapy used for palliation of bone and brain metastases)."]),
+      s("prognosis", "Prognosis", ["Five-year survival is over 90% for small localised tumours, but about 10 to 15% for metastatic disease historically; immunotherapy has substantially improved outcomes. Patients with VHL need lifelong surveillance for bilateral and multiple tumours."]),
+    ],
+  }),
+
+  a({
+    slug: "haematuria",
+    title: "Haematuria",
+    subject: "surgery",
+    aliases: ["blood in urine", "visible haematuria", "non-visible haematuria", "microscopic haematuria", "gross haematuria"],
+    summary: "Blood in the urine, either visible (macroscopic) or non-visible (dipstick or microscopy). Causes range from infection and stones to cancers of the bladder, kidney and prostate, and glomerular disease. Visible haematuria in adults needs urgent urological investigation with cystoscopy and imaging. Glomerular features (proteinuria, hypertension, red cell casts, dysmorphic cells) point to nephrology instead.",
+    nutshell: [
+      "Confirm true haematuria: exclude menstruation, beetroot, rifampicin (red urine), myoglobinuria (dipstick positive, no red cells).",
+      "Visible haematuria at 45 or over, or persistent unexplained non-visible haematuria at 60 or over with dysuria or raised white cells: urgent urology referral (NICE).",
+      "Investigations: urine culture, eGFR, ACR, cystoscopy, CT urogram or ultrasound.",
+      "Glomerular haematuria: proteinuria, raised BP, red cell casts, low eGFR: refer to nephrology.",
+      "Painful haematuria with loin-to-groin pain: ureteric stone.",
+    ],
+    redFlags: ["Clot retention: three-way catheter and bladder irrigation.", "Haematuria with AKI and proteinuria: rapidly progressive glomerulonephritis.", "Haematuria with weight loss or mass."],
+    consultantAsks: ["What are the causes of haematuria?", "How do you investigate painless visible haematuria?", "How do you distinguish glomerular from non-glomerular haematuria?"],
+    sourceIds: ["nice-ng12", "nice-ng2", "eau-urolithiasis"],
+    sections: [
+      s("causes", "Causes", ["- Kidney: renal cell carcinoma, glomerulonephritis (IgA nephropathy, post-streptococcal, Alport), polycystic kidney disease, papillary necrosis (sickle cell, analgesics, diabetes), trauma, renal infarction.", "- Ureter: stones, urothelial cancer.", "- Bladder: cancer, cystitis (infective, radiation, cyclophosphamide), stones, schistosomiasis, catheter trauma.", "- Prostate and urethra: benign prostatic hyperplasia, prostate cancer, prostatitis, urethritis, trauma.", "- Systemic: anticoagulation (still investigate: it unmasks underlying lesions), bleeding disorders, vigorous exercise.", "- Pseudo-haematuria: menstrual blood, food dyes, drugs (rifampicin, nitrofurantoin), myoglobin and haemoglobin (rhabdomyolysis, haemolysis)."]),
+      s("assessment", "Assessment", ["- History: visible or not, timing in stream (initial: urethral; terminal: bladder neck or prostate; total: bladder or above), pain, LUTS, fever, clots, weight loss, smoking and occupational exposure, anticoagulants, recent sore throat (glomerulonephritis), family history, travel (schistosomiasis), trauma.", "- Examination: BP, abdominal and loin masses, DRE in men, oedema.", "- Urine: dipstick (blood and protein), microscopy (red cells, casts, dysmorphic red cells), culture; ACR or PCR.", "- Bloods: FBC, kidney function, clotting if anticoagulated, PSA after counselling."]),
+      s("investigations", "Investigations", ["- Cystoscopy (flexible) for bladder.", "- Imaging of upper tracts: CT urogram (visible haematuria, high-risk) or ultrasound (lower risk, young patients).", "- Non-contrast CT KUB for suspected stones.", "- Nephrology work-up for glomerular haematuria: immunology (ANCA, anti-GBM, complement, ANA), serum protein electrophoresis, hepatitis and HIV serology, renal biopsy."]),
+      s("management", "Management", ["- Treat the cause: antibiotics for infection (then repeat urinalysis: persistent haematuria still needs investigation), stone management, cancer pathways, nephrology management for glomerulonephritis.", "- Clot retention: large three-way catheter, bladder washout and continuous irrigation, correct coagulopathy, cystoscopy and diathermy if persistent.", "- Severe bleeding: transfusion, tranexamic acid (caution with upper tract bleeding), embolisation or surgery.", "- Non-visible haematuria with negative investigations in young people: monitor BP, kidney function and proteinuria annually."]),
+      s("referral", "Referral criteria (NICE NG12)", ["- Suspected cancer pathway: age 45 or over with unexplained visible haematuria without UTI, or visible haematuria that persists or recurs after successful UTI treatment; age 60 or over with unexplained non-visible haematuria and dysuria or raised white cell count.", "- Consider non-urgent referral for bladder cancer at 60 or over with recurrent or persistent unexplained UTI."]),
+    ],
+  }),
+
+  a({
+    slug: "hydrocele-and-varicocele",
+    title: "Hydrocele and varicocele",
+    subject: "surgery",
+    aliases: ["scrotal swelling", "hydrocele", "varicocele", "epididymal cyst", "bag of worms", "scrotal lump"],
+    summary: "Hydrocele is fluid around the testis in the tunica vaginalis: smooth, painless, transilluminates, and you cannot feel the testis separately. Varicocele is dilated pampiniform plexus veins, usually left-sided ('bag of worms'), linked to subfertility. Ultrasound confirms the diagnosis and excludes testicular tumour. In Sri Lanka, filarial hydroceles are an important cause in endemic coastal areas.",
+    nutshell: [
+      "Approach to scrotal lumps: can you get above it (if not, inguinoscrotal hernia)? Is it separate from the testis? Does it transilluminate?",
+      "Hydrocele: transilluminates, testis not palpable separately; ultrasound to exclude underlying tumour or infection.",
+      "Communicating hydrocele in infants usually resolves by 1 to 2 years.",
+      "Varicocele: 'bag of worms', left-sided, worse on standing, reduces lying down.",
+      "Sudden-onset right-sided or non-reducing varicocele in an older man: look for renal tumour or retroperitoneal mass.",
+    ],
+    redFlags: ["Hard testicular lump: testicular cancer until proven otherwise.", "Acute painful scrotum: testicular torsion (surgical emergency).", "New varicocele that does not empty on lying: renal or retroperitoneal mass."],
+    consultantAsks: ["How do you examine a scrotal swelling?", "What is the difference between primary and secondary hydrocele?", "Why does varicocele cause subfertility?"],
+    sourceIds: ["eau-paed-urology", "eau-srh-2024", "who-lf"],
+    sections: [
+      s("examination", "Examining a scrotal swelling", ["- Inspect standing and lying; check both sides.", "- Can you get above the swelling? If not, it is an inguinoscrotal hernia.", "- Is the testis separately palpable? Is the lump cystic (transilluminates) or solid?", "- Classification: separate from testis and cystic: epididymal cyst; separate and solid: epididymitis or rarely tumour; testis not separate and cystic: hydrocele; testis not separate and solid: testicular tumour, orchitis, haematocele.", "- Ultrasound scrotum is the investigation of choice."]),
+      s("hydrocele", "Hydrocele", ["- Primary (idiopathic): adults, slowly enlarging, painless.", "- Secondary: underlying testicular tumour, epididymo-orchitis, torsion, trauma, filariasis (Wuchereria bancrofti, endemic in southern and western coastal Sri Lanka), post-hernia repair.", "- Congenital (communicating): patent processus vaginalis in infants; fluctuates in size; most resolve by 1 to 2 years; surgery (herniotomy) if persisting or hernia present.", "- Adult treatment: observation if asymptomatic; surgery (Jaboulay's procedure or Lord's plication) for large or symptomatic hydroceles; aspiration and sclerotherapy (high recurrence) for unfit patients.", "- Filarial hydrocele: surgery plus mass drug administration programmes (DEC and albendazole) at community level."]),
+      s("varicocele", "Varicocele", ["- Dilated veins of the pampiniform plexus; affects about 15% of men; left side in 90% (left testicular vein drains at right angle into the left renal vein, and valves may be absent).", "- Features: dragging ache, 'bag of worms' on palpation above the testis, more obvious standing and with Valsalva, reduced testicular size.", "- Associated with subfertility (raised scrotal temperature) and testicular atrophy in adolescents.", "- Investigations: scrotal Doppler ultrasound; semen analysis if fertility concerns; renal ultrasound if right-sided, sudden onset, or does not reduce supine.", "- Management: scrotal support and analgesia; intervention (microsurgical subinguinal varicocelectomy or radiological embolisation) for pain, testicular atrophy in adolescents, or infertility with abnormal semen parameters."]),
+      s("other-lumps", "Other scrotal lumps", ["- Epididymal cyst: smooth, separate, above and behind the testis, transilluminates; common, benign.", "- Epididymo-orchitis: tender swelling, fever, dysuria; chlamydia or gonorrhoea in young men, E. coli in older men, mumps orchitis.", "- Testicular cancer: painless hard lump, 15 to 45 years; seminoma and non-seminomatous germ cell tumours; markers AFP, beta-hCG, LDH; radical inguinal orchidectomy; excellent prognosis.", "- Sebaceous cysts of scrotal skin."]),
+      s("torsion", "Do not miss testicular torsion", ["- Sudden severe testicular pain, often with nausea and vomiting, in adolescents; high-riding, horizontally lying testis, absent cremasteric reflex.", "- Emergency scrotal exploration and bilateral fixation (orchidopexy) within 6 hours to save the testis; do not delay for ultrasound if clinically likely.", "- Torsion of the appendix testis: 'blue dot' sign, conservative management."]),
+    ],
+  }),
+
+  a({
+    slug: "undescended-testis",
+    title: "Undescended testis",
+    subject: "paediatrics",
+    aliases: ["cryptorchidism", "orchidopexy", "retractile testis", "impalpable testis"],
+    summary: "A testis that is not in the scrotum and cannot be brought there. It affects about 3% of term boys at birth and about 1% by 6 months; spontaneous descent rarely occurs after 6 months. Surgery (orchidopexy) between 6 and 18 months improves fertility, lowers cancer risk and allows self-examination. Bilateral impalpable testes in a newborn need urgent assessment for disorders of sex development.",
+    nutshell: [
+      "Risk factors: prematurity, low birth weight, family history.",
+      "Distinguish retractile testis (can be brought down and stays) from undescended (cannot) and ectopic.",
+      "Refer by 3 to 6 months if not descended; orchidopexy ideally by 12 to 18 months.",
+      "Impalpable testis: laparoscopy (ultrasound is not reliable).",
+      "Bilateral impalpable testes or with hypospadias: urgent endocrine and genetic assessment (congenital adrenal hyperplasia in a virilised girl).",
+    ],
+    redFlags: ["Bilateral impalpable testes in a newborn.", "Undescended testis with hypospadias or ambiguous genitalia.", "Acute groin pain in a boy with undescended testis (torsion)."],
+    consultantAsks: ["Why treat undescended testis?", "When should orchidopexy be done?", "How do you differentiate a retractile testis?"],
+    sourceIds: ["eau-paed-urology"],
+    sections: [
+      s("embryology", "Embryology and classification", ["- Testes descend from the posterior abdominal wall to the scrotum, guided by the gubernaculum, in two phases (transabdominal, then inguinoscrotal under androgen control) by about 35 weeks.", "- Types: palpable undescended (in the inguinal canal or high scrotum), impalpable (intra-abdominal, absent or atrophic 'vanishing testis'), ectopic (perineal, femoral, suprapubic), retractile (active cremaster reflex, normal), ascending testis (descended at birth but later rises)."]),
+      s("assessment", "Assessment", ["- Examine warm and relaxed, supine and squatting; milk from the internal ring down towards the scrotum.", "- Retractile testis can be brought fully into the scrotum and stays after the cremaster fatigues; needs yearly review until puberty (risk of ascent).", "- Check penis (hypospadias, micropenis) and for associated hernia.", "- Impalpable testis: diagnostic laparoscopy is the gold standard; imaging is not routinely helpful.", "- Bilateral impalpable: karyotype, 17-hydroxyprogesterone, electrolytes, LH, FSH, testosterone, AMH or inhibin B."]),
+      s("management", "Management", ["- Refer to a paediatric surgeon or urologist by 6 months.", "- Orchidopexy between 6 and 12 months (completed by 18 months): inguinal approach for palpable testes with ligation of patent processus vaginalis and fixation in a dartos pouch; laparoscopic one- or two-stage (Fowler-Stephens) for intra-abdominal testes.", "- Orchidectomy for atrophic testis after puberty (cancer risk); testicular prosthesis later if wanted.", "- Hormonal therapy (hCG, GnRH) is not recommended for descent."]),
+      s("complications", "Why treat: complications", ["- Subfertility (germ cell loss starts in the first year; worse if bilateral).", "- Testicular cancer risk increased about 2 to 8 times (lower if orchidopexy before puberty); teach self-examination.", "- Torsion, trauma (inguinal testis against pubic bone), associated inguinal hernia.", "- Psychological effects of an empty scrotum."]),
+      s("follow-up", "Follow-up", ["- Check testicular position and size after surgery.", "- Teach testicular self-examination from adolescence.", "- Counsel about fertility; semen analysis in adulthood if bilateral."]),
+    ],
+  }),
+
+  a({
+    slug: "hypospadias",
+    title: "Hypospadias",
+    subject: "paediatrics",
+    aliases: ["urethral meatus abnormality", "chordee", "hypospadias repair", "dorsal hood foreskin"],
+    summary: "A congenital abnormality in which the urethral opening is on the underside of the penis rather than at the tip, often with a hooded foreskin and ventral curvature (chordee). It affects about 1 in 250 to 300 boys. Circumcision must be avoided because the foreskin is used in repair, usually between 6 and 18 months.",
+    nutshell: [
+      "Triad: ventral (proximal) meatus, dorsal hooded foreskin, ventral curvature (chordee).",
+      "Classified by meatal position: distal (glanular, coronal) most common, mid-shaft, proximal (penoscrotal, perineal).",
+      "Do not circumcise.",
+      "Proximal hypospadias with undescended testes: investigate for disorders of sex development.",
+      "Surgery usually at 6 to 18 months (for example tubularised incised plate repair).",
+    ],
+    redFlags: ["Hypospadias with bilateral undescended or impalpable testes: possible DSD (for example congenital adrenal hyperplasia).", "Severe proximal hypospadias or micropenis."],
+    consultantAsks: ["What are the features of hypospadias?", "Why avoid circumcision?", "When is surgery done?"],
+    sourceIds: ["eau-paed-urology"],
+    sections: [
+      s("embryology", "Embryology and causes", ["- Incomplete fusion of the urethral folds during weeks 8 to 14 under androgen control.", "- Risk factors: family history, low birth weight, IVF, maternal progestogen or endocrine disruptor exposure, placental insufficiency.", "- Associations: undescended testis, inguinal hernia, disorders of sex development."]),
+      s("clinical-features", "Clinical features", ["- Meatus on ventral surface anywhere from glans to perineum.", "- Dorsal hooded foreskin with deficient ventral foreskin.", "- Chordee (ventral curvature), more obvious on erection.", "- Spraying or deflected urinary stream; later difficulty with sexual function if severe and untreated.", "- Examine testes and look for other genital anomalies."]),
+      s("investigations", "Investigations", ["- Usually none for isolated distal hypospadias.", "- Karyotype and endocrine tests for proximal hypospadias with undescended testes, micropenis or ambiguous genitalia.", "- Renal ultrasound only if other anomalies."]),
+      s("management", "Management", ["- Refer to a paediatric urologist; advise parents not to have the baby circumcised.", "- Surgery between 6 and 18 months: straighten the penis (orthoplasty), reconstruct the urethra (urethroplasty, for example Snodgrass tubularised incised plate), meatoplasty and glanuloplasty, foreskin reconstruction or circumcision.", "- Very mild glanular forms may not need surgery.", "- Pre-operative testosterone sometimes used to increase penile size in proximal cases."]),
+      s("complications", "Complications of repair", ["- Urethrocutaneous fistula (most common), meatal stenosis, urethral stricture, wound dehiscence, residual chordee, urethral diverticulum, cosmetic dissatisfaction.", "- Proximal repairs have higher complication rates and may need staged procedures.", "- Long-term follow-up into adolescence."]),
+    ],
+  }),
+
+  a({
+    slug: "phimosis",
+    title: "Phimosis",
+    subject: "paediatrics",
+    aliases: ["tight foreskin", "paraphimosis", "balanitis", "balanitis xerotica obliterans", "circumcision"],
+    summary: "Inability to retract the foreskin. In young boys a non-retractile foreskin is normal (physiological phimosis) and resolves with age. Pathological phimosis results from scarring, most often from balanitis xerotica obliterans (lichen sclerosus). Paraphimosis, a retracted foreskin that cannot be returned, is an emergency.",
+    nutshell: [
+      "Physiological phimosis: normal in infants; most foreskins retract by adolescence; do not forcibly retract.",
+      "Ballooning during urination in a young boy without other problems is usually normal.",
+      "Pathological: white scarred ring (BXO), recurrent balanoposthitis, urinary retention or obstruction.",
+      "Topical steroid (for example 0.05% betamethasone) for 4 to 8 weeks helps many cases.",
+      "Paraphimosis: reduce urgently (analgesia, compression, manual reduction); dorsal slit if fails.",
+    ],
+    redFlags: ["Paraphimosis (swollen glans, retracted foreskin).", "Urinary retention.", "Scarred white foreskin (BXO): needs circumcision."],
+    consultantAsks: ["What is the difference between physiological and pathological phimosis?", "How do you manage paraphimosis?", "What are the indications for circumcision?"],
+    sourceIds: ["eau-paed-urology"],
+    sections: [
+      s("physiological", "Physiological phimosis", ["- At birth the inner foreskin is adherent to the glans; separation occurs gradually with erections and keratin (smegma) accumulation.", "- About 50% retract by age 10 and over 95% by age 16 to 17.", "- Advise parents to clean only the outside and not force retraction (causes tears and scarring)."]),
+      s("pathological", "Pathological phimosis", ["- Balanitis xerotica obliterans (genital lichen sclerosus): white, sclerotic, non-retractile foreskin, typically 8 to 11 years; may involve the meatus (stenosis).", "- Scarring from forced retraction or recurrent balanoposthitis.", "- Adults: diabetes (recurrent candidal balanitis), lichen sclerosus, penile cancer (rare)."]),
+      s("balanitis", "Balanitis and balanoposthitis", ["- Inflammation of the glans (balanitis) and foreskin (posthitis): redness, swelling, discharge, pain.", "- Causes: poor hygiene, irritants, candida (check glucose in adults), bacterial infection, dermatoses.", "- Treatment: hygiene, saline bathing, topical antifungal or antibiotic as indicated; recurrent episodes may justify circumcision."]),
+      s("management", "Management", ["- Topical corticosteroid applied to the narrow ring twice daily with gentle retraction for 4 to 8 weeks: successful in most physiological and mild cases.", "- Circumcision indications: BXO, recurrent balanoposthitis, recurrent paraphimosis, urinary obstruction, failed steroid treatment with symptoms; religious or cultural reasons (common among Muslim families in Sri Lanka) with informed consent.", "- Preputioplasty as foreskin-preserving alternative in selected cases.", "- Complications of circumcision: bleeding, infection, meatal stenosis, cosmetic issues; contraindicated in hypospadias."]),
+      s("paraphimosis", "Paraphimosis", ["- Retracted foreskin forms a constricting band behind the glans causing venous congestion and oedema; risk of ischaemia.", "- Common after catheterisation or examination when the foreskin is not returned.", "- Management: analgesia (local block), reduce swelling (firm compression, ice, granulated sugar, puncture technique), then push the glans back while pulling the foreskin forward; dorsal slit under anaesthesia if this fails; later circumcision if recurrent.", "- Prevention: always replace the foreskin after examination or catheterisation."]),
+    ],
+  }),
+
+  a({
+    slug: "paediatric-surgical-emergencies",
+    title: "Paediatric surgical emergencies",
+    subject: "paediatrics",
+    aliases: ["acute abdomen in children", "intussusception", "malrotation", "appendicitis in children", "incarcerated inguinal hernia", "testicular torsion in children", "necrotising enterocolitis"],
+    summary: "Children with surgical emergencies often present atypically. Key conditions by age: neonates (malrotation with volvulus, atresias, necrotising enterocolitis, Hirschsprung disease), infants (pyloric stenosis, intussusception, incarcerated hernia), and older children (appendicitis, testicular torsion). Bilious vomiting, a tense tender abdomen, blood per rectum and an acute scrotum need urgent surgical review.",
+    nutshell: [
+      "Bilious vomiting in any infant: malrotation with volvulus until proven otherwise.",
+      "Intussusception: 3 months to 2 years, episodic screaming with pallor, vomiting, red currant jelly stool, sausage mass; ultrasound target sign; air enema reduction.",
+      "Appendicitis in children perforates early; young children present atypically.",
+      "Incarcerated inguinal hernia: reduce if possible then repair within days; strangulation needs emergency surgery.",
+      "Acute scrotum: torsion until proven otherwise; explore within 6 hours.",
+    ],
+    redFlags: ["Bilious vomiting.", "Shock, peritonitis, abdominal distension.", "Blood per rectum with vomiting or lethargy."],
+    consultantAsks: ["What are the causes of an acute abdomen in a toddler?", "How does intussusception present?", "Why is bilious vomiting an emergency?"],
+    sourceIds: ["eau-paed-urology", "nice-cks-vomiting-children", "nice-ng29"],
+    sections: [
+      s("neonates", "Neonatal emergencies", ["- Oesophageal atresia with tracheo-oesophageal fistula: excessive drooling, choking on feeds, inability to pass an NG tube (coils on X-ray); polyhydramnios; VACTERL association.", "- Duodenal atresia: bilious vomiting in the first day, 'double bubble' on X-ray; Down syndrome association.", "- Malrotation with midgut volvulus: bilious vomiting, any age but mostly first month; emergency Ladd's procedure.", "- Jejunal or ileal atresia, meconium ileus (cystic fibrosis).", "- Hirschsprung disease: failure to pass meconium within 48 hours, distension; rectal suction biopsy (absent ganglion cells); risk of enterocolitis.", "- Necrotising enterocolitis: preterm, distension, bloody stools, pneumatosis intestinalis on X-ray; NPO, antibiotics, surgery for perforation.", "- Anorectal malformations, gastroschisis and exomphalos, congenital diaphragmatic hernia."]),
+      s("infants", "Infants and toddlers", ["- Pyloric stenosis (2 to 8 weeks): see vomiting in infants.", "- Intussusception: ileocolic, viral lymphoid hyperplasia as lead point in infants (pathological lead points such as Meckel's, polyp or lymphoma in older children); air or contrast enema reduction under imaging (successful in about 80%; contraindicated in peritonitis or perforation); surgery if fails.", "- Incarcerated inguinal hernia: commonest in the first year and in premature babies; irreducible tender groin swelling with vomiting; gentle taxis with analgesia, then repair within 24 to 48 hours; emergency surgery if strangulated.", "- Meckel's diverticulum: painless rectal bleeding, intussusception, diverticulitis; 'rule of 2s'."]),
+      s("older", "Older children", ["- Acute appendicitis: periumbilical pain migrating to the right iliac fossa, anorexia, vomiting, fever; under 5s perforate in up to 80%; scoring (Paediatric Appendicitis Score, Alvarado); ultrasound first; laparoscopic appendicectomy; antibiotics-only option in selected uncomplicated cases.", "- Mesenteric adenitis: after viral infection, mimics appendicitis.", "- Testicular torsion: peak at puberty; emergency exploration.", "- Ovarian torsion in girls: sudden lower abdominal pain, vomiting; ultrasound; laparoscopic detorsion.", "- Trauma (including non-accidental), foreign body ingestion (button batteries, magnets), bowel obstruction from adhesions, HSP with intussusception, DKA and lower lobe pneumonia as medical mimics."]),
+      s("assessment", "Assessment", ["- History: age-appropriate; colour of vomit, stools, pain pattern, urinary symptoms, testicular pain (boys may report abdominal pain).", "- Examination: hydration and perfusion, abdominal distension, tenderness, guarding, hernial orifices, genitalia, rectal exam rarely.", "- Investigations: blood gas, glucose, FBC, CRP, electrolytes, urine dipstick, pregnancy test in adolescent girls, ultrasound (first line imaging), abdominal X-ray for obstruction, contrast study for malrotation."]),
+      s("management", "Principles of management", ["- Resuscitate with weight-based fluid boluses (10 to 20 mL/kg), correct glucose and electrolytes.", "- Nil by mouth, NG tube on free drainage for obstruction or bilious vomiting.", "- Analgesia (does not mask diagnosis).", "- Antibiotics for peritonitis or perforation.", "- Early involvement of paediatric surgeons and anaesthetists; transfer to a paediatric surgical centre (in Sri Lanka, Lady Ridgeway Hospital and teaching hospitals) when needed."]),
+    ],
+  }),
+];
+
+export const moreLVascUroDeep: Record<string, ArticleSection[]> = Object.fromEntries(moreLVascUroArticles.map((x) => [x.slug, x.sections]));
