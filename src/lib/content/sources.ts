@@ -289,6 +289,17 @@ const list: Source[] = [
   { id: "nice-ng14", publisher: "NICE", title: "Melanoma: assessment and management (NG14)", url: "https://www.nice.org.uk/guidance/ng14" },
   { id: "nice-cks-vitiligo", publisher: "NICE Clinical Knowledge Summaries", title: "Vitiligo", url: "https://cks.nice.org.uk/topics/vitiligo/" },
   { id: "nice-cks-pemphigoid", publisher: "NICE Clinical Knowledge Summaries", title: "Bullous pemphigoid", url: "https://cks.nice.org.uk/topics/bullous-pemphigoid/" },
+  { id: "nice-cg174", publisher: "NICE", title: "Intravenous fluid therapy in adults in hospital (CG174)", url: "https://www.nice.org.uk/guidance/cg174" },
+  { id: "ardsnet-2000", publisher: "New England Journal of Medicine (ARDS Network)", title: "Ventilation with lower tidal volumes as compared with traditional tidal volumes for acute lung injury and ARDS", year: 2000, url: "https://doi.org/10.1056/NEJM200005043421801" },
+  { id: "erc-special-2021", publisher: "Resuscitation (Lott C, et al.; European Resuscitation Council)", title: "European Resuscitation Council guidelines 2021: cardiac arrest in special circumstances", year: 2021, url: "https://doi.org/10.1016/j.resuscitation.2021.02.011" },
+  { id: "who-drowning", publisher: "World Health Organization", title: "Drowning: fact sheet", url: "https://www.who.int/news-room/fact-sheets/detail/drowning" },
+  { id: "epstein-heatstroke-2019", publisher: "New England Journal of Medicine (Epstein Y, Yanovich R)", title: "Heatstroke", year: 2019, url: "https://doi.org/10.1056/NEJMra1810762" },
+  { id: "who-cancer-pain-2018", publisher: "World Health Organization", title: "WHO guidelines for the pharmacological and radiotherapeutic management of cancer pain in adults and adolescents", year: 2018, url: "https://www.who.int/publications/i/item/9789241550390" },
+  { id: "world-falls-2022", publisher: "Age and Ageing (Montero-Odasso M, et al.)", title: "World guidelines for falls prevention and management for older adults: a global initiative", year: 2022, url: "https://doi.org/10.1093/ageing/afac205" },
+  { id: "clegg-frailty-2013", publisher: "The Lancet (Clegg A, et al.)", title: "Frailty in elderly people", year: 2013, url: "https://doi.org/10.1016/S0140-6736(12)62167-9" },
+  { id: "stopp-start-2023", publisher: "European Geriatric Medicine (O'Mahony D, et al.)", title: "STOPP/START criteria for potentially inappropriate medications/potential prescribing omissions in older people: version 3", year: 2023, url: "https://doi.org/10.1007/s41999-023-00777-y" },
+  { id: "nice-ng31", publisher: "NICE", title: "Care of dying adults in the last days of life (NG31)", url: "https://www.nice.org.uk/guidance/ng31" },
+  { id: "nice-cg179", publisher: "NICE", title: "Pressure ulcers: prevention and management (CG179)", url: "https://www.nice.org.uk/guidance/cg179" },
 ];
 
 export const SOURCES: Record<string, Source> = Object.fromEntries(list.map((s) => [s.id, s]));
