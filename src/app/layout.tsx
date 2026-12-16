@@ -4,6 +4,7 @@ import { GeistMono } from "geist/font/mono";
 import { Atkinson_Hyperlegible_Next, Source_Serif_4 } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AuthProvider } from "@/context/auth-context";
+import { OfflineSupport } from "@/components/offline-support";
 import "./globals.css";
 
 const reading = Source_Serif_4({ subsets: ["latin"], variable: "--font-reading", display: "swap" });
@@ -67,6 +68,7 @@ export default function RootLayout({
         <ThemeProvider>
           <AuthProvider>
             {children}
+            <OfflineSupport />
           </AuthProvider>
         </ThemeProvider>
       </body>
