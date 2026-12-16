@@ -167,5 +167,20 @@
         "height": 900
       }
     ]
+  },
+  "infective-endocarditis": {
+    "clinical-features": [
+      {
+        "src": "/figures/janeway-lesion.jpg",
+        "alt": "Painless red-purple macules on the palm",
+        "caption": "Janeway lesions: painless haemorrhagic macules on the palm in a man with staphylococcal endocarditis.",
+        "credit": "Warfieldian",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Janeway_lesion.JPG",
+        "width": 900,
+        "height": 675,
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
   }
 }
