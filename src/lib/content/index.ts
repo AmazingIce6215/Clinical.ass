@@ -33,6 +33,8 @@ import { moreJQuestions } from "./questions/more-j";
 import { moreKQuestions } from "./questions/more-k";
 import { moreLQ1 } from "./questions/more-l-q1";
 import { moreLQ2 } from "./questions/more-l-q2";
+import { moreLQ3 } from "./questions/more-l-q3";
+import { moreLQ4 } from "./questions/more-l-q4";
 import { moreKArticles } from "./articles/more-k";
 import { moreLForensicArticles } from "./articles/more-l-forensic";
 import { moreLCommunityArticles } from "./articles/more-l-community";
@@ -68,7 +70,7 @@ export const ARTICLES: Article[] = BASE_ARTICLES.map((a) => {
   return deep ? { ...a, sections: deep } : a;
 });
 
-export const QUESTIONS: Question[] = [...paper1Questions, ...paper1MoreQuestions, ...paper2Questions, ...paper2MoreQuestions, ...paper3Questions, ...paper3MoreQuestions, ...coreAQuestions, ...coreBQuestions, ...coreCQuestions, ...coreDQuestions, ...coreEQuestions, ...coreFQuestions, ...coreGQuestions, ...moreHQuestions, ...moreIQuestions, ...moreJQuestions, ...moreKQuestions, ...moreLQ1, ...moreLQ2];
+export const QUESTIONS: Question[] = [...paper1Questions, ...paper1MoreQuestions, ...paper2Questions, ...paper2MoreQuestions, ...paper3Questions, ...paper3MoreQuestions, ...coreAQuestions, ...coreBQuestions, ...coreCQuestions, ...coreDQuestions, ...coreEQuestions, ...coreFQuestions, ...coreGQuestions, ...moreHQuestions, ...moreIQuestions, ...moreJQuestions, ...moreKQuestions, ...moreLQ1, ...moreLQ2, ...moreLQ3, ...moreLQ4];
 
 const articleBySlug = new Map(ARTICLES.map((a) => [a.slug, a]));
 const questionById = new Map(QUESTIONS.map((q) => [q.id, q]));
