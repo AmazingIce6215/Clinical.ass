@@ -385,6 +385,12 @@ const list: Source[] = [
   { id: "rcog-gtg38", publisher: "RCOG", title: "Management of gestational trophoblastic disease (Green-top Guideline No. 38)", year: 2020, url: "https://www.rcog.org.uk/guidance/" },
   { id: "nice-cks-vaginal-discharge", publisher: "NICE CKS", title: "Vaginal discharge", url: "https://cks.nice.org.uk/topics/vaginal-discharge/" },
   { id: "rcog-gtg37a", publisher: "RCOG", title: "Reducing the risk of venous thromboembolism during pregnancy and the puerperium (Green-top Guideline No. 37a)", year: 2015, url: "https://www.rcog.org.uk/guidance/" },
+  { id: "nice-cg78", publisher: "NICE", title: "Borderline personality disorder: recognition and management (CG78)", year: 2009, url: "https://www.nice.org.uk/guidance/cg78" },
+  { id: "nice-cg77", publisher: "NICE", title: "Antisocial personality disorder: prevention and management (CG77)", year: 2009, url: "https://www.nice.org.uk/guidance/cg77" },
+  { id: "nice-ng134", publisher: "NICE", title: "Depression in children and young people: identification and management (NG134)", year: 2019, url: "https://www.nice.org.uk/guidance/ng134" },
+  { id: "nice-cks-insomnia", publisher: "NICE CKS", title: "Insomnia", url: "https://cks.nice.org.uk/topics/insomnia/" },
+  { id: "who-mh-legislation-2023", publisher: "WHO and OHCHR", title: "Mental health, human rights and legislation: guidance and practice", year: 2023, url: "https://www.who.int/publications/i/item/9789240080737" },
+  { id: "sl-mental-diseases-ordinance", publisher: "Government of Sri Lanka", title: "Mental Diseases Ordinance (No. 1 of 1873, as amended)", url: "https://www.lawnet.gov.lk/" },
 ];
 
 export const SOURCES: Record<string, Source> = Object.fromEntries(list.map((s) => [s.id, s]));
