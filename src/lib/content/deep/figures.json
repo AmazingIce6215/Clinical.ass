@@ -182,5 +182,35 @@
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     ]
+  },
+  "community-acquired-pneumonia": {
+    "investigations": [
+      {
+        "src": "/figures/lobar-pneumonia-cxr.jpg",
+        "alt": "Chest X-ray showing right middle lobe consolidation",
+        "caption": "Lobar pneumonia: dense consolidation of the right middle lobe, blurring the right heart border.",
+        "credit": "Mikael Häggström, M.D. Author info - Reusing images- Conflicts of interest: None Mikael Häggström, M.D.Consent note: Wri",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:X-ray_of_lobar_pneumonia.jpg",
+        "width": 900,
+        "height": 716,
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    ]
+  },
+  "gout": {
+    "clinical-features": [
+      {
+        "src": "/figures/gouty-tophus.jpg",
+        "alt": "Pathology specimen of gouty tophi in the foot",
+        "caption": "Chalky white urate deposits (tophi) eroding bone in chronic tophaceous gout.",
+        "credit": "Ed Uthman from Houston, TX, USA",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gouty_Tophi_Eroding_Sesamoid_Bone_of_Foot_(8116242498).jpg",
+        "width": 900,
+        "height": 675,
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
   }
 }

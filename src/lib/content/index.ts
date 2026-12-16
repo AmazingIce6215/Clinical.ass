@@ -30,6 +30,7 @@ import { coreGQuestions } from "./questions/core-g";
 import { moreHQuestions } from "./questions/more-h";
 import { moreIQuestions } from "./questions/more-i";
 import { moreJQuestions } from "./questions/more-j";
+import { moreKQuestions } from "./questions/more-k";
 import { moreKArticles } from "./articles/more-k";
 import { deepSectionsFor } from "./deep";
 import { SUBJECT_PAPER, type Article, type ErpmPaper, type Question, type Subject } from "./types";
@@ -45,7 +46,7 @@ export const ARTICLES: Article[] = BASE_ARTICLES.map((a) => {
   return deep ? { ...a, sections: deep } : a;
 });
 
-export const QUESTIONS: Question[] = [...paper1Questions, ...paper1MoreQuestions, ...paper2Questions, ...paper2MoreQuestions, ...paper3Questions, ...paper3MoreQuestions, ...coreAQuestions, ...coreBQuestions, ...coreCQuestions, ...coreDQuestions, ...coreEQuestions, ...coreFQuestions, ...coreGQuestions, ...moreHQuestions, ...moreIQuestions, ...moreJQuestions];
+export const QUESTIONS: Question[] = [...paper1Questions, ...paper1MoreQuestions, ...paper2Questions, ...paper2MoreQuestions, ...paper3Questions, ...paper3MoreQuestions, ...coreAQuestions, ...coreBQuestions, ...coreCQuestions, ...coreDQuestions, ...coreEQuestions, ...coreFQuestions, ...coreGQuestions, ...moreHQuestions, ...moreIQuestions, ...moreJQuestions, ...moreKQuestions];
 
 const articleBySlug = new Map(ARTICLES.map((a) => [a.slug, a]));
 const questionById = new Map(QUESTIONS.map((q) => [q.id, q]));
