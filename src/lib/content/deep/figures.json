@@ -38,6 +38,44 @@
         "width": 900,
         "height": 1143,
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "src": "/figures/hump-nosed-viper.jpg",
+        "alt": "Small brown hump-nosed pit viper with an upturned snout tip",
+        "caption": "Hump-nosed pit viper (Hypnale hypnale): the commonest venomous biter in Sri Lanka. There is no specific antivenom; watch for acute kidney injury.",
+        "credit": "Dr. Raju Kasambe",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hump-nosed_Pit_Viper_Hypnale_hypnale_by_Raju_Kasambe_DSCN2495_(5)_01.jpg",
+        "width": 900,
+        "height": 675,
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  "leptospirosis": {
+    "aetiology": [
+      {
+        "src": "/figures/leptospira-em.png",
+        "alt": "Electron micrograph of thin, coiled Leptospira bacteria with hooked ends",
+        "caption": "Leptospira interrogans under the electron microscope: a thin, tightly coiled spirochaete with hooked ends.",
+        "credit": "Obtained from the CDC Public Health Image Library. Image credit: CDC/NCID/HIP/Janice Carr (PHIL #1220).",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leptospira_interrogans_strain_RGA_01.png",
+        "width": 900,
+        "height": 596
+      }
+    ],
+    "clinical-features": [
+      {
+        "src": "/figures/lepto-conjunctival-suffusion.jpg",
+        "alt": "Both eyes red from dilated conjunctival vessels without discharge",
+        "caption": "Conjunctival suffusion in leptospirosis: redness of the conjunctiva without pus, a useful bedside clue.",
+        "credit": "Daniel Ostermayer, from Houston, Texas, United States",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Conjunctival_suffusion_of_the_eyes_due_to_leptospirosis.jpg",
+        "width": 900,
+        "height": 637,
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
       }
     ]
   }
