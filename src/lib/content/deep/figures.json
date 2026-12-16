@@ -123,5 +123,20 @@
         "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
       }
     ]
+  },
+  "tuberculosis": {
+    "investigations": [
+      {
+        "src": "/figures/miliary-tb-cxr.jpg",
+        "alt": "Chest X-ray with countless tiny nodules evenly scattered through both lungs",
+        "caption": "Miliary tuberculosis: innumerable 1 to 3 mm nodules throughout both lungs from blood-borne spread.",
+        "credit": "Benjamín Herreros, Isabel Plaza, Rebeca García, Marta Chichón, Carmen Guerrero and Emilio Pintor",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chest_radiograph_of_miliary_tuberculosis_2.jpg",
+        "width": 900,
+        "height": 826,
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
   }
 }
