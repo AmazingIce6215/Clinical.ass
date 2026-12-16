@@ -1,0 +1,44 @@
+{
+  "dengue": {
+    "aetiology": [
+      {
+        "src": "/figures/aedes-aegypti-feeding.jpg",
+        "alt": "Female Aedes aegypti mosquito taking a blood meal on human skin",
+        "caption": "Aedes aegypti, the main dengue vector. Note the white bands on the legs and body; it bites during the day.",
+        "credit": "James Gathany",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aedes_aegypti_CDC9177.tif",
+        "width": 900,
+        "height": 605
+      }
+    ],
+    "clinical-features": [
+      {
+        "src": "/figures/dengue-recovery-rash.jpg",
+        "alt": "Red rash on the leg with scattered pale islands of spared skin",
+        "caption": "Convalescent rash of dengue: islands of white in a sea of red, typical of the recovery phase.",
+        "credit": "Ranjan Premaratna. Professor in medicine. Department of medicine. University of kelaniya. Sri Lanka.",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dengue_recovery_rash_(White_islands_in_red_sea).jpg",
+        "width": 900,
+        "height": 684,
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  "snakebite": {
+    "epidemiology": [
+      {
+        "src": "/figures/russells-viper.jpg",
+        "alt": "Russell's viper coiled, showing rows of dark oval blotches with pale borders",
+        "caption": "Russell's viper (Daboia russelii), the leading cause of serious envenoming in Sri Lanka. Three rows of dark, pale-edged oval blotches run along the body.",
+        "credit": "Noukayami",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Russell%27s_Viper_(Daboia_russelii).jpg",
+        "width": 900,
+        "height": 1143,
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+}

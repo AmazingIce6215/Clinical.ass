@@ -30,12 +30,21 @@ import { coreGQuestions } from "./questions/core-g";
 import { moreHQuestions } from "./questions/more-h";
 import { moreIQuestions } from "./questions/more-i";
 import { moreJQuestions } from "./questions/more-j";
+import { moreKArticles } from "./articles/more-k";
+import { deepSectionsFor } from "./deep";
 import { SUBJECT_PAPER, type Article, type ErpmPaper, type Question, type Subject } from "./types";
 
 export * from "./types";
 export { SOURCES, getSource, formatSource } from "./sources";
 
-export const ARTICLES: Article[] = [...paper1Articles, ...paper1MoreArticles, ...paper2Articles, ...paper2MoreArticles, ...paper3Articles, ...paper3MoreArticles, ...coreAArticles, ...coreBArticles, ...coreCArticles, ...coreDArticles, ...coreEArticles, ...coreFArticles, ...coreGArticles, ...moreHArticles, ...moreIArticles, ...moreJArticles];
+const BASE_ARTICLES: Article[] = [...paper1Articles, ...paper1MoreArticles, ...paper2Articles, ...paper2MoreArticles, ...paper3Articles, ...paper3MoreArticles, ...coreAArticles, ...coreBArticles, ...coreCArticles, ...coreDArticles, ...coreEArticles, ...coreFArticles, ...coreGArticles, ...moreHArticles, ...moreIArticles, ...moreJArticles, ...moreKArticles];
+
+/** Full AMBOSS-style sections live in ./deep and replace the short ones where written. */
+export const ARTICLES: Article[] = BASE_ARTICLES.map((a) => {
+  const deep = deepSectionsFor(a.slug);
+  return deep ? { ...a, sections: deep } : a;
+});
+
 export const QUESTIONS: Question[] = [...paper1Questions, ...paper1MoreQuestions, ...paper2Questions, ...paper2MoreQuestions, ...paper3Questions, ...paper3MoreQuestions, ...coreAQuestions, ...coreBQuestions, ...coreCQuestions, ...coreDQuestions, ...coreEQuestions, ...coreFQuestions, ...coreGQuestions, ...moreHQuestions, ...moreIQuestions, ...moreJQuestions];
 
 const articleBySlug = new Map(ARTICLES.map((a) => [a.slug, a]));

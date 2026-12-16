@@ -55,11 +55,29 @@ export interface Source {
 
 export type ReviewStatus = "author-checked" | "doctor-reviewed";
 
+/** An openly licensed image, stored in /public/figures with its credit. */
+export interface ArticleFigure {
+  /** Path under /public, e.g. "/figures/dengue-rash.jpg". */
+  src: string;
+  alt: string;
+  caption: string;
+  /** Author as the source credits them. */
+  credit: string;
+  /** Short licence name, e.g. "CC BY-SA 4.0" or "Public domain". */
+  licence: string;
+  licenceUrl?: string;
+  /** The page the image came from (its Wikimedia Commons file page). */
+  sourceUrl: string;
+  width: number;
+  height: number;
+}
+
 export interface ArticleSection {
   id: string;
   heading: string;
   /** Paragraphs. A line starting with "- " renders as a bullet. */
   body: string[];
+  figures?: ArticleFigure[];
 }
 
 export interface Article {

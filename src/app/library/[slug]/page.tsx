@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AlertTriangle, Calculator, ExternalLink, MessageCircleQuestion } from "lucide-react";
@@ -6,7 +7,7 @@ import { AppShell } from "@/components/app-shell";
 import { ArticleActions, ArticleReadTracker, TestYourself } from "@/components/library/article-client";
 import { ReportErrorButton } from "@/components/report-error";
 import { getCalculator } from "@/lib/calculators/registry";
-import { ARTICLES, SUBJECT_LABEL, getArticle, getSource, questionsForArticle } from "@/lib/content";
+import { ARTICLES, SUBJECT_LABEL, getArticle, getSource, questionsForArticle, type ArticleFigure } from "@/lib/content";
 
 interface ArticlePageProps {
   params: Promise<{ slug: string }>;
@@ -53,6 +54,45 @@ function Body({ lines }: { lines: string[] }) {
           g.items.map((t, j) => <Paragraph key={`${i}-${j}`} text={t} />)
         ),
       )}
+    </div>
+  );
+}
+
+function Figures({ figures }: { figures: ArticleFigure[] }) {
+  return (
+    <div className={`mt-5 grid gap-4 ${figures.length > 1 ? "sm:grid-cols-2" : ""}`}>
+      {figures.map((f) => (
+        <figure key={f.src} className="overflow-hidden rounded-[14px] border border-border bg-surface">
+          <a href={f.src} target="_blank" rel="noreferrer" className="block bg-surface-subtle">
+            <Image
+              src={f.src}
+              alt={f.alt}
+              width={f.width}
+              height={f.height}
+              unoptimized
+              sizes="(max-width: 640px) 100vw, 420px"
+              className="h-auto max-h-[360px] w-full object-contain"
+            />
+          </a>
+          <figcaption className="space-y-1 p-3 text-sm leading-6 text-foreground">
+            <span className="block">{f.caption}</span>
+            <span className="block text-xs text-muted">
+              {f.credit.replace(/[.,;\s]+$/, "")},{" "}
+              {f.licenceUrl ? (
+                <a href={f.licenceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">{f.licence}</a>
+              ) : f.licence}
+              {f.sourceUrl ? (
+                <>
+                  , via{" "}
+                  <a href={f.sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+                    {f.sourceUrl.includes("wikimedia.org") ? "Wikimedia Commons" : "source"}
+                  </a>
+                </>
+              ) : null}
+            </span>
+          </figcaption>
+        </figure>
+      ))}
     </div>
   );
 }
@@ -110,6 +150,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <section key={s.id} id={s.id} aria-labelledby={`h-${s.id}`} className="mt-8 scroll-mt-24">
               <h2 id={`h-${s.id}`} className="mb-3 text-xl font-semibold tracking-[-0.02em] text-foreground">{s.heading}</h2>
               <Body lines={s.body} />
+              {s.figures?.length ? <Figures figures={s.figures} /> : null}
             </section>
           ))}
 

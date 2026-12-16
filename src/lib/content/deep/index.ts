@@ -1,0 +1,27 @@
+import type { ArticleFigure, ArticleSection } from "../types";
+import figureManifest from "./figures.json";
+import { cardioA } from "./cardio-a";
+import { tropicalA } from "./tropical-a";
+
+/**
+ * Full-length article bodies, keyed by article slug. Each follows the same
+ * order: definition, epidemiology, aetiology, pathophysiology, clinical
+ * features, investigations, differentials, management, complications and
+ * prognosis. Written in Orizon's own words; every fact traces to the
+ * article's listed sources.
+ */
+export const DEEP_SECTIONS: Record<string, ArticleSection[]> = {
+  ...tropicalA,
+  ...cardioA,
+};
+
+const FIGURES = figureManifest as Record<string, Record<string, ArticleFigure[]>>;
+
+/** Sections for a slug with their figures attached, or undefined when not yet written in full. */
+export function deepSectionsFor(slug: string): ArticleSection[] | undefined {
+  const sections = DEEP_SECTIONS[slug];
+  if (!sections) return undefined;
+  const figs = FIGURES[slug];
+  if (!figs) return sections;
+  return sections.map((s) => (figs[s.id] ? { ...s, figures: [...(s.figures ?? []), ...figs[s.id]] } : s));
+}
