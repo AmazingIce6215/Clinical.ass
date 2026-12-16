@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AlertTriangle, Calculator, ExternalLink, MessageCircleQuestion } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
-import { ArticleActions, ArticleReadTracker, TestYourself } from "@/components/library/article-client";
+import { ArticleActions, ArticleNotes, ArticleReadTracker, TestYourself } from "@/components/library/article-client";
 import { ReportErrorButton } from "@/components/report-error";
 import { getCalculator } from "@/lib/calculators/registry";
 import { ARTICLES, SUBJECT_LABEL, getArticle, getSource, questionsForArticle, type ArticleFigure } from "@/lib/content";
@@ -162,6 +162,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               {article.consultantAsks.map((q) => <li key={q}>{q}</li>)}
             </ol>
           </section>
+
+          <ArticleNotes slug={article.slug} />
 
           {questions.length ? <TestYourself slug={article.slug} count={questions.length} /> : null}
 

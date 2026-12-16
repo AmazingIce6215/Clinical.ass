@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { Bookmark, BookmarkCheck, GalleryVerticalEnd, GraduationCap, Sparkles } from "lucide-react";
+import { Bookmark, BookmarkCheck, GalleryVerticalEnd, GraduationCap, NotebookPen, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { askOrizon } from "@/components/ask-panel";
-import { addFlashcard, markArticleRead, toggleBookmark, useLearner } from "@/lib/learner/store";
+import { addFlashcard, markArticleRead, setArticleNote, toggleBookmark, useLearner } from "@/lib/learner/store";
 
 export function ArticleReadTracker({ slug }: { slug: string }) {
   useEffect(() => {
@@ -55,6 +55,39 @@ export function TestYourself({ slug, count }: { slug: string; count: number }) {
       <Link href={`/practice/session?article=${slug}`} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] bg-accent px-4 text-sm font-semibold text-accent-foreground">
         <GraduationCap aria-hidden="true" className="h-4 w-4" /> Start
       </Link>
+    </section>
+  );
+}
+
+/** The learner's own note on this article: kept on the device, synced when cloud sync is on. */
+export function ArticleNotes({ slug }: { slug: string }) {
+  const learner = useLearner();
+  const savedText = learner.notes?.[slug]?.text ?? "";
+  const [draft, setDraft] = useState<string | null>(null);
+  const text = draft ?? savedText;
+
+  useEffect(() => {
+    if (draft === null || draft === savedText) return;
+    const t = window.setTimeout(() => setArticleNote(slug, draft), 600);
+    return () => window.clearTimeout(t);
+  }, [draft, savedText, slug]);
+
+  return (
+    <section aria-labelledby="my-notes" className="mt-8 rounded-[16px] border border-dashed border-border p-5">
+      <h2 id="my-notes" className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] text-muted">
+        <NotebookPen aria-hidden="true" className="h-4 w-4" /> My notes
+      </h2>
+      <label htmlFor={`note-${slug}`} className="sr-only">Your notes on this topic</label>
+      <textarea
+        id={`note-${slug}`}
+        value={text}
+        onChange={(e) => setDraft(e.target.value)}
+        maxLength={5000}
+        rows={text ? Math.min(12, Math.max(3, text.split("\n").length + 1)) : 3}
+        placeholder="Add your own points: a case you saw, a mnemonic, what your consultant said."
+        className="reading mt-3 w-full resize-y rounded-[10px] border border-border bg-surface p-3 text-[15px] leading-7 text-foreground placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-brand"
+      />
+      <p className="mt-1 text-xs text-muted">{draft !== null && draft !== savedText ? "Saving..." : savedText ? "Saved on this device." : "Notes stay on this device, and sync if you sign in."}</p>
     </section>
   );
 }

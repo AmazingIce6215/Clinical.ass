@@ -212,5 +212,44 @@
         "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
       }
     ]
+  },
+  "childhood-rashes": {
+    "viral": [
+      {
+        "src": "/figures/koplik-spots.jpg",
+        "alt": "Inside of the cheek showing tiny white spots on a red background",
+        "caption": "Koplik spots of measles: tiny white specks on the buccal mucosa, seen 1 to 2 days before the rash appears.",
+        "credit": "CDC",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koplik_spots,_measles_6111_lores.jpg",
+        "width": 900,
+        "height": 621
+      },
+      {
+        "src": "/figures/measles-rash.jpg",
+        "alt": "Child's back and buttocks covered in a red blotchy rash",
+        "caption": "Measles rash on day 3: a red maculopapular rash that starts behind the ears and spreads down, becoming confluent.",
+        "credit": "Unknown",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Measles_rash_PHIL_4497_lores.jpg",
+        "width": 900,
+        "height": 624
+      }
+    ]
+  },
+  "iron-deficiency-anaemia": {
+    "clinical-features": [
+      {
+        "src": "/figures/koilonychia.jpg",
+        "alt": "Fingernails that are thin and curved upward like a spoon",
+        "caption": "Koilonychia (spoon-shaped nails), a sign of long-standing iron deficiency.",
+        "credit": "CHeitz",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koilonychia_iron_deficiency_anemia.jpg",
+        "width": 900,
+        "height": 562,
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
   }
 }

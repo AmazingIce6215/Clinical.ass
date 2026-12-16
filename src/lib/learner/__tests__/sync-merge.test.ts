@@ -19,6 +19,15 @@ function state(partial: Partial<LearnerState>): LearnerState {
 }
 
 describe("mergeLearner", () => {
+  it("keeps the newer note for each article from either device", () => {
+    const local = state({ notes: { a: { text: "local newer", at: NOW }, b: { text: "local older", at: NOW - DAY } } });
+    const remote = state({ notes: { a: { text: "remote older", at: NOW - DAY }, b: { text: "", at: NOW }, c: { text: "remote only", at: NOW } } });
+    const merged = mergeLearner(local, remote, NOW);
+    expect(merged.notes?.a.text).toBe("local newer");
+    expect(merged.notes?.b.text).toBe("");
+    expect(merged.notes?.c.text).toBe("remote only");
+  });
+
   it("keeps answers from both devices without duplicates", () => {
     const a = { questionId: "q1", at: 1, marks: 1, maxMarks: 1 } as unknown as LearnerState["answers"][number];
     const b = { questionId: "q2", at: 2, marks: 0, maxMarks: 1 } as unknown as LearnerState["answers"][number];

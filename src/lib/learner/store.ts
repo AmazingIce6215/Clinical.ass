@@ -39,6 +39,13 @@ export interface LearnerState {
   bookmarkedAt?: Record<string, number>;
   /** Tombstones ("card:<id>", "bookmark:<slug>") so deletions survive a sync merge. */
   deleted?: Record<string, number>;
+  /** Personal notes per article. An empty text with a newer time means deleted. */
+  notes?: Record<string, ArticleNote>;
+}
+
+export interface ArticleNote {
+  text: string;
+  at: number;
 }
 
 const KEY = "orizon:learner:v1";
@@ -182,6 +189,12 @@ export function toggleBookmark(slug: string, now = Date.now()) {
     }
     return { ...s, bookmarks: [...s.bookmarks, slug], bookmarkedAt: { ...s.bookmarkedAt, [slug]: now } };
   });
+}
+
+/** Save (or clear, with empty text) the learner's own note on an article. */
+export function setArticleNote(slug: string, text: string, now = Date.now()) {
+  const trimmed = text.slice(0, 5000);
+  update((s) => ({ ...s, notes: { ...s.notes, [slug]: { text: trimmed, at: now } } }));
 }
 
 export function setExamDate(date: string | undefined) {

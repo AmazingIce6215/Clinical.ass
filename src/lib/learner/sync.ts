@@ -34,6 +34,10 @@ export function mergeLearner(local: LearnerState, remote: Partial<LearnerState> 
     // Keep whichever copy has been reviewed more.
     if (!existing || c.schedule.reps + c.schedule.lapses >= existing.schedule.reps + existing.schedule.lapses) cards.set(c.id, c);
   }
+  const notes: NonNullable<LearnerState["notes"]> = { ...(remote.notes ?? {}) };
+  for (const [slug, note] of Object.entries(local.notes ?? {})) {
+    if (!notes[slug] || note.at >= notes[slug].at) notes[slug] = note;
+  }
   const read: Record<string, number> = { ...(remote.readArticles ?? {}) };
   for (const [slug, at] of Object.entries(local.readArticles)) read[slug] = Math.max(at, read[slug] ?? 0);
   return {
@@ -48,6 +52,7 @@ export function mergeLearner(local: LearnerState, remote: Partial<LearnerState> 
     bookmarkedAt,
     deleted,
     activeDays: [...new Set([...(remote.activeDays ?? []), ...local.activeDays])].sort().slice(-400),
+    notes,
     examDate: local.examDate ?? remote.examDate,
     displayName: local.displayName ?? remote.displayName,
   };
