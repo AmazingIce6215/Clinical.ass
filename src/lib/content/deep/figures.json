@@ -295,5 +295,19 @@
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     ]
+  },
+  "pleural-effusion": {
+    "investigations": [
+      {
+        "src": "/figures/pleural-effusion-cxr.jpg",
+        "alt": "Chest X-ray with a white opacity filling the lower right chest and a curved upper edge",
+        "caption": "Right pleural effusion on chest X-ray: homogeneous opacity at the base with a meniscus. About 200 mL is needed before costophrenic blunting shows on an erect PA film.",
+        "credit": "User InvictaHOG on en.wikipedia Edited by InvictaHOG, all edits released into public domain Commons upload by Magnus Man",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pleural_effusion.jpg",
+        "width": 900,
+        "height": 724
+      }
+    ]
   }
 }
