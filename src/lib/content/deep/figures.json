@@ -108,5 +108,20 @@
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     ]
+  },
+  "acute-coronary-syndrome": {
+    "investigations": [
+      {
+        "src": "/figures/ecg-inferior-stemi.jpg",
+        "alt": "12-lead ECG with ST elevation in leads II, III and aVF and reciprocal ST depression",
+        "caption": "Inferior STEMI: ST elevation in II, III and aVF with reciprocal depression in I and aVL. Check right-sided leads (V4R) for right ventricular involvement.",
+        "credit": "http://en.wikipedia.org/wiki/User:Glenlarson",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:ECG_001.jpg",
+        "width": 900,
+        "height": 485,
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ]
   }
 }
