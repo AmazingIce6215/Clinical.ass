@@ -391,6 +391,21 @@ const list: Source[] = [
   { id: "nice-cks-insomnia", publisher: "NICE CKS", title: "Insomnia", url: "https://cks.nice.org.uk/topics/insomnia/" },
   { id: "who-mh-legislation-2023", publisher: "WHO and OHCHR", title: "Mental health, human rights and legislation: guidance and practice", year: 2023, url: "https://www.who.int/publications/i/item/9789240080737" },
   { id: "sl-mental-diseases-ordinance", publisher: "Government of Sri Lanka", title: "Mental Diseases Ordinance (No. 1 of 1873, as amended)", url: "https://www.lawnet.gov.lk/" },
+  { id: "who-dwq-2022", publisher: "WHO", title: "Guidelines for drinking-water quality, 4th edition incorporating the first and second addenda", year: 2022, url: "https://www.who.int/publications/i/item/9789240045064" },
+  { id: "who-sanitation-2018", publisher: "WHO", title: "Guidelines on sanitation and health", year: 2018, url: "https://www.who.int/publications/i/item/9789241514705" },
+  { id: "who-ncd-best-buys-2024", publisher: "WHO", title: "Tackling NCDs: best buys and other recommended interventions for the prevention and control of noncommunicable diseases", year: 2024, url: "https://www.who.int/publications/i/item/9789240091078" },
+  { id: "who-hearts-2020", publisher: "WHO", title: "HEARTS technical package for cardiovascular disease management in primary health care", year: 2020, url: "https://www.who.int/publications/i/item/9789240001367" },
+  { id: "who-ottawa-1986", publisher: "WHO", title: "Ottawa Charter for Health Promotion", year: 1986, url: "https://www.who.int/publications/i/item/WH-1987" },
+  { id: "who-health-systems-2007", publisher: "WHO", title: "Everybody's business: strengthening health systems to improve health outcomes (WHO framework for action)", year: 2007, url: "https://www.who.int/publications/i/item/everybody-s-business----strengthening-health-systems-to-improve-health-outcomes" },
+  { id: "sl-moh-health-bulletin", publisher: "Ministry of Health, Sri Lanka", title: "Annual Health Bulletin and health statistics", url: "https://www.health.gov.lk/" },
+  { id: "who-fp-handbook-2022", publisher: "WHO and Johns Hopkins CCP", title: "Family planning: a global handbook for providers (2022 update)", year: 2022, url: "https://www.who.int/publications/i/item/9780999203705" },
+  { id: "who-hps-2021", publisher: "WHO and UNESCO", title: "Making every school a health-promoting school: global standards and indicators", year: 2021, url: "https://www.who.int/publications/i/item/9789240025059" },
+  { id: "sendai-2015", publisher: "UNDRR", title: "Sendai Framework for Disaster Risk Reduction 2015-2030", year: 2015, url: "https://www.undrr.org/publication/sendai-framework-disaster-risk-reduction-2015-2030" },
+  { id: "sphere-2018", publisher: "Sphere Association", title: "The Sphere Handbook: humanitarian charter and minimum standards in humanitarian response", year: 2018, url: "https://spherestandards.org/handbook/" },
+  { id: "who-gvcr-2017", publisher: "WHO", title: "Global vector control response 2017-2030", year: 2017, url: "https://www.who.int/publications/i/item/9789241512978" },
+  { id: "sackett-ebm-1996", publisher: "BMJ", title: "Sackett DL et al. Evidence based medicine: what it is and what it isn't", year: 1996, url: "https://doi.org/10.1136/bmj.312.7023.71" },
+  { id: "grade-2008", publisher: "BMJ", title: "Guyatt GH et al. GRADE: an emerging consensus on rating quality of evidence and strength of recommendations", year: 2008, url: "https://doi.org/10.1136/bmj.39489.470347.AD" },
+  { id: "ocebm-2011", publisher: "Oxford Centre for Evidence-Based Medicine", title: "OCEBM levels of evidence", year: 2011, url: "https://www.cebm.ox.ac.uk/resources/levels-of-evidence/ocebm-levels-of-evidence" },
 ];
 
 export const SOURCES: Record<string, Source> = Object.fromEntries(list.map((s) => [s.id, s]));
