@@ -505,6 +505,11 @@ export const paedsA: Record<string, ArticleSection[]> = {
       ],
     },
     {
+      id: "investigations",
+      heading: "Investigations",
+      body: ["- Pulse oximetry and peak flow (if 5 years or older and able) before and after bronchodilator.", "- Blood gas only in life-threatening asthma (a normal or high CO₂ is a danger sign).", "- Chest X-ray only for suspected pneumothorax, consolidation or failure to respond."],
+    },
+    {
       id: "differentials",
       heading: "Differentials",
       body: ["Viral-induced wheeze (common under 5), bronchiolitis (under 2), foreign body aspiration (sudden onset, unilateral signs), pneumonia, anaphylaxis, croup (stridor)."],
@@ -553,6 +558,17 @@ export const paedsA: Record<string, ArticleSection[]> = {
         "- Turns to sound 6 to 7 months; babbles 6 to 9 months; 'mama' and 'dada' meaningfully 12 months; two-word phrases 2 years; three-word sentences 3 years.",
         "Social:",
         "- Social smile 6 weeks (refer if not by 8 weeks); stranger anxiety 8 to 9 months; waves bye-bye 10 to 12 months; plays alongside others 2 years; plays with others 3 years.",
+      ],
+    },
+    {
+      id: "assessment",
+      heading: "How to assess development",
+      body: [
+        "- Take a developmental history across the four domains, plus pregnancy, birth, neonatal problems, family history and social circumstances.",
+        "- Observe the child playing; use age-appropriate toys (cubes, pencil, picture book).",
+        "- Correct for prematurity until 2 years of age.",
+        "- Use structured tools where available (Ages and Stages Questionnaire, Denver II).",
+        "- Examine growth, head size, dysmorphic features, skin (neurocutaneous signs), tone, reflexes, vision and hearing.",
       ],
     },
     {
