@@ -69,7 +69,7 @@ const MAP: MapSpecialtySource[] = [
     topics: [
       "*Diabetic ketoacidosis", "*Hypoglycaemia in adults|hypoglycaemia", "*Type 2 diabetes", "*Type 1 diabetes",
       "*Hyperosmolar hyperglycaemic state", "*Thyroid disease: hyper- and hypothyroidism", "Diabetic foot", "Adrenal insufficiency",
-      "Cushing's syndrome", "Pituitary disease", "Hypercalcaemia", "Osteoporosis", "Phaeochromocytoma", "Obesity", "Polycystic ovary syndrome",
+      "Cushing's syndrome", "Pituitary disease", "Hypercalcaemia|calcium-and-phosphate-disorders", "Osteoporosis", "Phaeochromocytoma", "Obesity", "Polycystic ovary syndrome",
     ],
   },
   {
