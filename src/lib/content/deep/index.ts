@@ -1,5 +1,6 @@
 import type { ArticleFigure, ArticleSection } from "../types";
 import figureManifest from "./figures.json";
+import { moreLOrthoDeep } from "../articles/more-l-ortho";
 import { moreLSurgeryDeep } from "../articles/more-l-surgery";
 import { moreLPaedsBDeep } from "../articles/more-l-paeds-b";
 import { moreLPaedsADeep } from "../articles/more-l-paeds-a";
@@ -40,6 +41,7 @@ import { tropicalA } from "./tropical-a";
  * article's listed sources.
  */
 export const DEEP_SECTIONS: Record<string, ArticleSection[]> = {
+  ...moreLOrthoDeep,
   ...moreLSurgeryDeep,
   ...moreLPaedsBDeep,
   ...moreLPaedsADeep,
