@@ -1,5 +1,7 @@
 import type { ArticleFigure, ArticleSection } from "../types";
 import figureManifest from "./figures.json";
+import { moreLRheumDermDeep } from "../articles/more-l-rheumderm";
+import { moreLNeuroDeep } from "../articles/more-l-neuro";
 import { moreLToxDeep } from "../articles/more-l-tox";
 import { moreLInfectDeep } from "../articles/more-l-infect";
 import { moreLHaemDeep } from "../articles/more-l-haem";
@@ -32,6 +34,8 @@ import { tropicalA } from "./tropical-a";
  * article's listed sources.
  */
 export const DEEP_SECTIONS: Record<string, ArticleSection[]> = {
+  ...moreLRheumDermDeep,
+  ...moreLNeuroDeep,
   ...moreLToxDeep,
   ...moreLInfectDeep,
   ...moreLHaemDeep,

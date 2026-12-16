@@ -190,7 +190,7 @@ const MAP: MapSpecialtySource[] = [
       "*Trauma primary survey|trauma-primary-survey", "*Head injury", "*Burns", "*Chest trauma", "*Abdominal trauma", "*Fractures: principles",
       "*Open fractures", "*Compartment syndrome", "Spinal injury", "Hip fracture", "Wrist fractures", "Shoulder dislocation",
       "Osteomyelitis", "Bone tumours", "Sports injuries of the knee", "Developmental dysplasia of the hip", "Slipped upper femoral epiphysis",
-      "Club foot", "Low back pain", "Hand injuries",
+      "Club foot", "Low back pain|back-pain", "Hand injuries",
     ],
   },
   {
