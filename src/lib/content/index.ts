@@ -32,6 +32,7 @@ import { moreIQuestions } from "./questions/more-i";
 import { moreJQuestions } from "./questions/more-j";
 import { moreKQuestions } from "./questions/more-k";
 import { moreKArticles } from "./articles/more-k";
+import { moreLPaedsBArticles } from "./articles/more-l-paeds-b";
 import { moreLPaedsAArticles } from "./articles/more-l-paeds-a";
 import { moreLNeoArticles } from "./articles/more-l-neo";
 import { moreLElderlyArticles } from "./articles/more-l-elderly";
@@ -48,7 +49,7 @@ import { SUBJECT_PAPER, type Article, type ErpmPaper, type Question, type Subjec
 export * from "./types";
 export { SOURCES, getSource, formatSource } from "./sources";
 
-const BASE_ARTICLES: Article[] = [...paper1Articles, ...paper1MoreArticles, ...paper2Articles, ...paper2MoreArticles, ...paper3Articles, ...paper3MoreArticles, ...coreAArticles, ...coreBArticles, ...coreCArticles, ...coreDArticles, ...coreEArticles, ...coreFArticles, ...coreGArticles, ...moreHArticles, ...moreIArticles, ...moreJArticles, ...moreKArticles, ...moreLPaedsAArticles, ...moreLNeoArticles, ...moreLElderlyArticles, ...moreLAcuteArticles, ...moreLRheumDermArticles, ...moreLNeuroArticles, ...moreLToxArticles, ...moreLInfectArticles, ...moreLHaemArticles, ...moreLEndoArticles];
+const BASE_ARTICLES: Article[] = [...paper1Articles, ...paper1MoreArticles, ...paper2Articles, ...paper2MoreArticles, ...paper3Articles, ...paper3MoreArticles, ...coreAArticles, ...coreBArticles, ...coreCArticles, ...coreDArticles, ...coreEArticles, ...coreFArticles, ...coreGArticles, ...moreHArticles, ...moreIArticles, ...moreJArticles, ...moreKArticles, ...moreLPaedsBArticles, ...moreLPaedsAArticles, ...moreLNeoArticles, ...moreLElderlyArticles, ...moreLAcuteArticles, ...moreLRheumDermArticles, ...moreLNeuroArticles, ...moreLToxArticles, ...moreLInfectArticles, ...moreLHaemArticles, ...moreLEndoArticles];
 
 /** Full AMBOSS-style sections live in ./deep and replace the short ones where written. */
 export const ARTICLES: Article[] = BASE_ARTICLES.map((a) => {
