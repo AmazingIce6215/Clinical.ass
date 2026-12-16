@@ -251,5 +251,49 @@
         "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
       }
     ]
+  },
+  "diabetic-foot": {
+    "clinical-features": [
+      {
+        "src": "/figures/diabetic-foot-ulcer.jpg",
+        "alt": "Foot of a person with diabetes showing an ulcer",
+        "caption": "Diabetic foot ulcer. Neuropathy, ischaemia and infection combine; examine both feet at every diabetes review.",
+        "credit": "Intermedichbo",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Diabetic_foot_syndrome.Serbia.JPG",
+        "width": 900,
+        "height": 675,
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  "fungal-skin-infections": {
+    "clinical-features": [
+      {
+        "src": "/figures/tinea-corporis-arm.jpg",
+        "alt": "Ring-shaped red scaly patch on the forearm with a clearer centre",
+        "caption": "Tinea corporis (ringworm): an annular lesion with a raised scaly advancing edge and central clearing.",
+        "credit": "CDC/ Dr. Lucille K. Georg",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ringworm_on_the_arm,_or_tinea_corporis_due_to_Trichophyton_mentagrophytes_PHIL_2938_lores.jpg",
+        "width": 900,
+        "height": 638
+      }
+    ]
+  },
+  "bullous-disorders": {
+    "clinical-features": [
+      {
+        "src": "/figures/bullous-pemphigoid-legs.jpg",
+        "alt": "Lower legs with many large tense and burst blisters on red skin",
+        "caption": "Bullous pemphigoid: tense blisters on an urticarial base in an older person; they stay intact longer than the flaccid blisters of pemphigus.",
+        "credit": "Jubward",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Legs_Bullous_Pemphigoid.jpg",
+        "width": 900,
+        "height": 1200,
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
   }
 }

@@ -5,7 +5,7 @@ import { BookOpenText, Flame, GalleryVerticalEnd, GraduationCap, Target, Timer }
 import { useNow } from "@/lib/use-now";
 import { AppShell } from "@/components/app-shell";
 import { askOrizon } from "@/components/ask-panel";
-import { ExamCard, StudyChart, SyllabusMap, todayLabel } from "@/components/today/overview";
+import { ExamCard, StudyChart, StudyPlanCard, SyllabusMap, todayLabel } from "@/components/today/overview";
 import { useAuth } from "@/context/auth-context";
 import { ARTICLES, SUBJECT_LABEL, getArticle } from "@/lib/content";
 import { dueFlashcards, topicStats, useLearner } from "@/lib/learner/store";
@@ -71,6 +71,8 @@ export default function DashboardPage() {
             <ExamCard learner={learner} now={now} />
           </div>
         ) : null}
+
+        {now ? <StudyPlanCard learner={learner} now={now} /> : null}
 
         <SyllabusMap learner={learner} />
 

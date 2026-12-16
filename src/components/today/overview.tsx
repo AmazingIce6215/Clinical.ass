@@ -5,7 +5,8 @@ import { useState } from "react";
 import { ARTICLES, QUESTIONS, SUBJECT_LABEL, SUBJECT_PAPER, type Article, type ErpmPaper, type Subject } from "@/lib/content";
 import { TOPIC_MAP, topicMapStats } from "@/lib/content/topic-map";
 import { articleMastery, dailyTallies, overallAccuracy, type MasteryBand } from "@/lib/learner/overview";
-import { daysUntil, setExamDate, streak, type LearnerState } from "@/lib/learner/store";
+import { daysUntil, dueFlashcards, setExamDate, streak, topicStats, type LearnerState } from "@/lib/learner/store";
+import { studyPlan } from "@/lib/learner/plan";
 import { cn } from "@/lib/utils";
 
 const WEEKDAY = new Intl.DateTimeFormat("en-GB", { weekday: "narrow" });
@@ -264,4 +265,77 @@ export function SyllabusMap({ learner }: { learner: LearnerState }) {
 
 export function todayLabel(now: number) {
   return LONG_DATE.format(now);
+}
+
+const CORE_SLUGS = [...new Set(TOPIC_MAP.flatMap((sp) => sp.topics).filter((t) => t.core && t.written).map((t) => t.slug))];
+const CORE_SET = new Set(CORE_SLUGS);
+const OTHER_SLUGS = ARTICLES.map((a) => a.slug).filter((slug) => !CORE_SET.has(slug));
+const QUESTION_IDS = QUESTIONS.map((q) => q.id);
+const TITLE = new Map(ARTICLES.map((a) => [a.slug, a.title]));
+
+function PlanRow({ done, target, label, children, count = true }: { done: number; target: number; label: string; children?: React.ReactNode; count?: boolean }) {
+  const pct = target ? Math.min(100, Math.round((done / target) * 100)) : 100;
+  return (
+    <div>
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="font-semibold text-foreground">{label}</p>
+        {count ? <p className="shrink-0 text-sm tabular-nums text-muted">{Math.min(done, target)} / {target}</p> : null}
+      </div>
+      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-subtle" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={label}>
+        <div className={cn("h-full rounded-full", pct >= 100 ? "bg-[var(--mastery-3)]" : "bg-accent")} style={{ width: `${Math.max(3, pct)}%` }} />
+      </div>
+      {children}
+    </div>
+  );
+}
+
+/** Today's targets from the exam date: what to read, how many questions, flashcards due. */
+export function StudyPlanCard({ learner, now }: { learner: LearnerState; now: number }) {
+  const weakSlugs = topicStats(learner).filter((t) => t.percent < 70 && t.articleSlug).map((t) => t.articleSlug!);
+  const plan = studyPlan({ learner, now, coreSlugs: CORE_SLUGS, otherSlugs: OTHER_SLUGS, questionIds: QUESTION_IDS, weakSlugs });
+  const due = dueFlashcards(learner, now).length;
+  const finishBy = plan.daysLeft !== null && plan.phase === "learn" ? SHORT_DATE.format(new Date(now + plan.studyDays * 86_400_000)) : null;
+
+  const intro =
+    plan.phase === "no-date" ? "Set your exam date and this plan will pace itself. For now it assumes 60 days."
+      : plan.phase === "revise" ? "Final week: no new topics. Mixed questions, mock papers and your flashcards."
+        : plan.phase === "past" ? "Your exam date has passed. Set the next one to start a new plan."
+          : `${plan.coreLeft} core topic${plan.coreLeft === 1 ? "" : "s"} left. At this pace you cover them by ${finishBy}, with a week spare for revision.`;
+
+  return (
+    <section className="surface-card" aria-labelledby="plan-h">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="plan-h" className="text-lg font-bold text-foreground">Today&apos;s plan</h2>
+        {plan.phase === "revise" ? (
+          <Link href="/practice/mock" className="text-sm font-semibold text-brand underline underline-offset-4">Sit a mock paper</Link>
+        ) : null}
+      </div>
+      <p className="mt-1 text-sm leading-6 text-muted">{intro}</p>
+      <div className="mt-4 grid gap-5 md:grid-cols-3">
+        {plan.readTarget ? (
+          <PlanRow done={plan.readDoneToday} target={plan.readTarget} label={`Read ${plan.readTarget} topic${plan.readTarget === 1 ? "" : "s"}`}>
+            <ul className="mt-2 space-y-1 text-sm">
+              {plan.readToday.map((slug) => (
+                <li key={slug}>
+                  <Link href={`/library/${slug}`} className={cn("underline decoration-border underline-offset-4 hover:decoration-brand", learner.readArticles[slug] ? "text-muted line-through" : "text-foreground")}>
+                    {TITLE.get(slug) ?? slug}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </PlanRow>
+        ) : null}
+        {plan.questionTarget ? (
+          <PlanRow done={plan.questionsDoneToday} target={plan.questionTarget} label={`Answer ${plan.questionTarget} questions`}>
+            <Link href={`/practice/session?count=${Math.min(20, Math.max(5, plan.questionTarget - plan.questionsDoneToday))}&unseen=1`} className="mt-2 inline-block text-sm font-semibold text-brand underline underline-offset-4">
+              {plan.questionsDoneToday >= plan.questionTarget ? "Done. Keep going?" : "Start a set"}
+            </Link>
+          </PlanRow>
+        ) : null}
+        <PlanRow count={false} done={due ? 0 : 1} target={1} label={due ? `Review ${due} flashcard${due === 1 ? "" : "s"}` : "Flashcards: all caught up"}>
+          {due ? <Link href="/practice/review" className="mt-2 inline-block text-sm font-semibold text-brand underline underline-offset-4">Review now</Link> : null}
+        </PlanRow>
+      </div>
+    </section>
+  );
 }
