@@ -78,5 +78,35 @@
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
       }
     ]
+  },
+  "heart-failure": {
+    "investigations": [
+      {
+        "src": "/figures/pulmonary-oedema-cxr.jpg",
+        "alt": "Frontal chest X-ray showing bilateral perihilar shadowing, upper lobe diversion and septal lines",
+        "caption": "Acute pulmonary oedema on chest X-ray: upper lobe blood diversion, interstitial (Kerley B) lines and bat-wing alveolar shadowing.",
+        "credit": "Frank Gaillard",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pulmonary_oedema.jpg",
+        "width": 900,
+        "height": 884,
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  "atrial-fibrillation": {
+    "investigations": [
+      {
+        "src": "/figures/af-ecg.jpg",
+        "alt": "12-lead ECG with an irregularly irregular rhythm and no P waves",
+        "caption": "Atrial fibrillation with a controlled ventricular rate: irregularly irregular QRS complexes, no P waves, a fibrillating baseline.",
+        "credit": "Ewingdo",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:ECG_Atrial_Fibrillation_90_bpm.jpg",
+        "width": 900,
+        "height": 415,
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
   }
 }
