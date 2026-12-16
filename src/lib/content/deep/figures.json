@@ -1,0 +1,313 @@
+{
+  "dengue": {
+    "aetiology": [
+      {
+        "src": "/figures/aedes-aegypti-feeding.jpg",
+        "alt": "Female Aedes aegypti mosquito taking a blood meal on human skin",
+        "caption": "Aedes aegypti, the main dengue vector. Note the white bands on the legs and body; it bites during the day.",
+        "credit": "James Gathany",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aedes_aegypti_CDC9177.tif",
+        "width": 900,
+        "height": 605
+      }
+    ],
+    "clinical-features": [
+      {
+        "src": "/figures/dengue-recovery-rash.jpg",
+        "alt": "Red rash on the leg with scattered pale islands of spared skin",
+        "caption": "Convalescent rash of dengue: islands of white in a sea of red, typical of the recovery phase.",
+        "credit": "Ranjan Premaratna. Professor in medicine. Department of medicine. University of kelaniya. Sri Lanka.",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dengue_recovery_rash_(White_islands_in_red_sea).jpg",
+        "width": 900,
+        "height": 684,
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  "snakebite": {
+    "epidemiology": [
+      {
+        "src": "/figures/russells-viper.jpg",
+        "alt": "Russell's viper coiled, showing rows of dark oval blotches with pale borders",
+        "caption": "Russell's viper (Daboia russelii), the leading cause of serious envenoming in Sri Lanka. Three rows of dark, pale-edged oval blotches run along the body.",
+        "credit": "Noukayami",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Russell%27s_Viper_(Daboia_russelii).jpg",
+        "width": 900,
+        "height": 1143,
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "src": "/figures/hump-nosed-viper.jpg",
+        "alt": "Small brown hump-nosed pit viper with an upturned snout tip",
+        "caption": "Hump-nosed pit viper (Hypnale hypnale): the commonest venomous biter in Sri Lanka. There is no specific antivenom; watch for acute kidney injury.",
+        "credit": "Dr. Raju Kasambe",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hump-nosed_Pit_Viper_Hypnale_hypnale_by_Raju_Kasambe_DSCN2495_(5)_01.jpg",
+        "width": 900,
+        "height": 675,
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  "leptospirosis": {
+    "aetiology": [
+      {
+        "src": "/figures/leptospira-em.png",
+        "alt": "Electron micrograph of thin, coiled Leptospira bacteria with hooked ends",
+        "caption": "Leptospira interrogans under the electron microscope: a thin, tightly coiled spirochaete with hooked ends.",
+        "credit": "Obtained from the CDC Public Health Image Library. Image credit: CDC/NCID/HIP/Janice Carr (PHIL #1220).",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leptospira_interrogans_strain_RGA_01.png",
+        "width": 900,
+        "height": 596
+      }
+    ],
+    "clinical-features": [
+      {
+        "src": "/figures/lepto-conjunctival-suffusion.jpg",
+        "alt": "Both eyes red from dilated conjunctival vessels without discharge",
+        "caption": "Conjunctival suffusion in leptospirosis: redness of the conjunctiva without pus, a useful bedside clue.",
+        "credit": "Daniel Ostermayer, from Houston, Texas, United States",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Conjunctival_suffusion_of_the_eyes_due_to_leptospirosis.jpg",
+        "width": 900,
+        "height": 637,
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  },
+  "heart-failure": {
+    "investigations": [
+      {
+        "src": "/figures/pulmonary-oedema-cxr.jpg",
+        "alt": "Frontal chest X-ray showing bilateral perihilar shadowing, upper lobe diversion and septal lines",
+        "caption": "Acute pulmonary oedema on chest X-ray: upper lobe blood diversion, interstitial (Kerley B) lines and bat-wing alveolar shadowing.",
+        "credit": "Frank Gaillard",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pulmonary_oedema.jpg",
+        "width": 900,
+        "height": 884,
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  "atrial-fibrillation": {
+    "investigations": [
+      {
+        "src": "/figures/af-ecg.jpg",
+        "alt": "12-lead ECG with an irregularly irregular rhythm and no P waves",
+        "caption": "Atrial fibrillation with a controlled ventricular rate: irregularly irregular QRS complexes, no P waves, a fibrillating baseline.",
+        "credit": "Ewingdo",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:ECG_Atrial_Fibrillation_90_bpm.jpg",
+        "width": 900,
+        "height": 415,
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  "acute-coronary-syndrome": {
+    "investigations": [
+      {
+        "src": "/figures/ecg-inferior-stemi.jpg",
+        "alt": "12-lead ECG with ST elevation in leads II, III and aVF and reciprocal ST depression",
+        "caption": "Inferior STEMI: ST elevation in II, III and aVF with reciprocal depression in I and aVL. Check right-sided leads (V4R) for right ventricular involvement.",
+        "credit": "http://en.wikipedia.org/wiki/User:Glenlarson",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:ECG_001.jpg",
+        "width": 900,
+        "height": 485,
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ]
+  },
+  "tuberculosis": {
+    "investigations": [
+      {
+        "src": "/figures/miliary-tb-cxr.jpg",
+        "alt": "Chest X-ray with countless tiny nodules evenly scattered through both lungs",
+        "caption": "Miliary tuberculosis: innumerable 1 to 3 mm nodules throughout both lungs from blood-borne spread.",
+        "credit": "Benjamín Herreros, Isabel Plaza, Rebeca García, Marta Chichón, Carmen Guerrero and Emilio Pintor",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chest_radiograph_of_miliary_tuberculosis_2.jpg",
+        "width": 900,
+        "height": 826,
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  },
+  "thalassaemia": {
+    "investigations": [
+      {
+        "src": "/figures/target-cells.jpg",
+        "alt": "Blood film with many red cells showing a central dark spot inside a pale ring",
+        "caption": "Target cells (codocytes) on a blood film: red cells with a central dense spot, seen in thalassaemia, liver disease and after splenectomy.",
+        "credit": "Prof. Osaro Erhabor",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Target_cells.jpg",
+        "width": 900,
+        "height": 720,
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    ]
+  },
+  "malaria": {
+    "investigations": [
+      {
+        "src": "/figures/falciparum-rings.jpg",
+        "alt": "Thin blood film with small ring-shaped parasites inside red blood cells",
+        "caption": "Plasmodium falciparum ring forms on a thin blood film. Several rings per cell and high parasitaemia suggest falciparum.",
+        "credit": "MichaelZahniser",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Plasmodium_falciparum_(malaria)_parasite_in_blood.jpg",
+        "width": 900,
+        "height": 900
+      }
+    ]
+  },
+  "infective-endocarditis": {
+    "clinical-features": [
+      {
+        "src": "/figures/janeway-lesion.jpg",
+        "alt": "Painless red-purple macules on the palm",
+        "caption": "Janeway lesions: painless haemorrhagic macules on the palm in a man with staphylococcal endocarditis.",
+        "credit": "Warfieldian",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Janeway_lesion.JPG",
+        "width": 900,
+        "height": 675,
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  "community-acquired-pneumonia": {
+    "investigations": [
+      {
+        "src": "/figures/lobar-pneumonia-cxr.jpg",
+        "alt": "Chest X-ray showing right middle lobe consolidation",
+        "caption": "Lobar pneumonia: dense consolidation of the right middle lobe, blurring the right heart border.",
+        "credit": "Mikael Häggström, M.D. Author info - Reusing images- Conflicts of interest: None Mikael Häggström, M.D.Consent note: Wri",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:X-ray_of_lobar_pneumonia.jpg",
+        "width": 900,
+        "height": 716,
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    ]
+  },
+  "gout": {
+    "clinical-features": [
+      {
+        "src": "/figures/gouty-tophus.jpg",
+        "alt": "Pathology specimen of gouty tophi in the foot",
+        "caption": "Chalky white urate deposits (tophi) eroding bone in chronic tophaceous gout.",
+        "credit": "Ed Uthman from Houston, TX, USA",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gouty_Tophi_Eroding_Sesamoid_Bone_of_Foot_(8116242498).jpg",
+        "width": 900,
+        "height": 675,
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  "childhood-rashes": {
+    "viral": [
+      {
+        "src": "/figures/koplik-spots.jpg",
+        "alt": "Inside of the cheek showing tiny white spots on a red background",
+        "caption": "Koplik spots of measles: tiny white specks on the buccal mucosa, seen 1 to 2 days before the rash appears.",
+        "credit": "CDC",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koplik_spots,_measles_6111_lores.jpg",
+        "width": 900,
+        "height": 621
+      },
+      {
+        "src": "/figures/measles-rash.jpg",
+        "alt": "Child's back and buttocks covered in a red blotchy rash",
+        "caption": "Measles rash on day 3: a red maculopapular rash that starts behind the ears and spreads down, becoming confluent.",
+        "credit": "Unknown",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Measles_rash_PHIL_4497_lores.jpg",
+        "width": 900,
+        "height": 624
+      }
+    ]
+  },
+  "iron-deficiency-anaemia": {
+    "clinical-features": [
+      {
+        "src": "/figures/koilonychia.jpg",
+        "alt": "Fingernails that are thin and curved upward like a spoon",
+        "caption": "Koilonychia (spoon-shaped nails), a sign of long-standing iron deficiency.",
+        "credit": "CHeitz",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koilonychia_iron_deficiency_anemia.jpg",
+        "width": 900,
+        "height": 562,
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  "diabetic-foot": {
+    "clinical-features": [
+      {
+        "src": "/figures/diabetic-foot-ulcer.jpg",
+        "alt": "Foot of a person with diabetes showing an ulcer",
+        "caption": "Diabetic foot ulcer. Neuropathy, ischaemia and infection combine; examine both feet at every diabetes review.",
+        "credit": "Intermedichbo",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Diabetic_foot_syndrome.Serbia.JPG",
+        "width": 900,
+        "height": 675,
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  "fungal-skin-infections": {
+    "clinical-features": [
+      {
+        "src": "/figures/tinea-corporis-arm.jpg",
+        "alt": "Ring-shaped red scaly patch on the forearm with a clearer centre",
+        "caption": "Tinea corporis (ringworm): an annular lesion with a raised scaly advancing edge and central clearing.",
+        "credit": "CDC/ Dr. Lucille K. Georg",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ringworm_on_the_arm,_or_tinea_corporis_due_to_Trichophyton_mentagrophytes_PHIL_2938_lores.jpg",
+        "width": 900,
+        "height": 638
+      }
+    ]
+  },
+  "bullous-disorders": {
+    "clinical-features": [
+      {
+        "src": "/figures/bullous-pemphigoid-legs.jpg",
+        "alt": "Lower legs with many large tense and burst blisters on red skin",
+        "caption": "Bullous pemphigoid: tense blisters on an urticarial base in an older person; they stay intact longer than the flaccid blisters of pemphigus.",
+        "credit": "Jubward",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Legs_Bullous_Pemphigoid.jpg",
+        "width": 900,
+        "height": 1200,
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  "pleural-effusion": {
+    "investigations": [
+      {
+        "src": "/figures/pleural-effusion-cxr.jpg",
+        "alt": "Chest X-ray with a white opacity filling the lower right chest and a curved upper edge",
+        "caption": "Right pleural effusion on chest X-ray: homogeneous opacity at the base with a meniscus. About 200 mL is needed before costophrenic blunting shows on an erect PA film.",
+        "credit": "User InvictaHOG on en.wikipedia Edited by InvictaHOG, all edits released into public domain Commons upload by Magnus Man",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pleural_effusion.jpg",
+        "width": 900,
+        "height": 724
+      }
+    ]
+  }
+}

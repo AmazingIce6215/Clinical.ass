@@ -202,7 +202,7 @@ export default function ImageDiagnosisPage() {
         previewUrl: dataUrl,
       }));
 
-      const response = await fetch("/api/gemini-vision", {
+      const response = await fetch("/api/image-analysis", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -259,9 +259,9 @@ export default function ImageDiagnosisPage() {
             De-identify the image before upload
           </h2>
           <p className="mt-1 text-sm leading-6">
-            Remove names, dates of birth, record numbers, embedded labels, and other direct
-            identifiers. The selected image is processed by Google Gemini to generate an
-            educational response.
+            Use textbook or openly licensed images, or your own photos with no face, tattoo,
+            name band, label or record number in view. The image is sent to Groq to write an
+            educational response. Groq does not keep it, and nothing is stored here.
           </p>
         </div>
       </section>

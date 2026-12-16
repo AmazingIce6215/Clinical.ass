@@ -21,6 +21,7 @@ import {
 import { setLibraryUserId } from "@/lib/case-library";
 import { setStatsUserId } from "@/lib/teaching-stats";
 import { setOsceStatsUserId } from "@/lib/osce-stats";
+import { startLearnerSync, stopLearnerSync } from "@/lib/learner/sync";
 
 interface AuthContextValue {
   session: AuthSession | null;
@@ -63,6 +64,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setLibraryUserId(session?.userId ?? null);
     setStatsUserId(session?.userId ?? null);
     setOsceStatsUserId(session?.userId ?? null);
+    if (session?.accountType === "hosted") void startLearnerSync(session.userId);
+    else stopLearnerSync();
   }, [session]);
 
   const create = useCallback(async (firstName: string, email: string, password: string) => {

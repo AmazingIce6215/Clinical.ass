@@ -9,14 +9,16 @@ import {
   CircleHelp,
   LayoutDashboard,
   LogOut,
-  Menu,
+  Search,
   Settings,
   ShieldCheck,
-  X,
 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from "react";
+import { useEffect, useMemo, type ButtonHTMLAttributes, type ReactNode } from "react";
+import { useSyncStatus, type SyncStatus } from "@/lib/learner/sync";
 import { cn } from "@/lib/utils";
-import { getModuleByPath, moduleGroups, modules } from "@/lib/modules";
+import { getModuleByPath, getTabByPath, modulesForTab, tabs } from "@/lib/modules";
+import { CommandPalette, openSearch } from "@/components/command-palette";
+import { AskPanel, AskButton, AskSidebarButton } from "@/components/ask-panel";
 import { ModuleIcon } from "@/components/ui/icons";
 import { BrandMark } from "@/components/brand-mark";
 import { useAuth } from "@/context/auth-context";
@@ -53,7 +55,7 @@ function NavLink({
       className={cn(
         "flex min-h-11 items-center gap-3 rounded-[10px] px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
         active
-          ? "bg-brand-soft text-brand-strong"
+          ? "bg-brand-soft font-semibold text-brand-strong"
           : "text-muted hover:bg-surface-subtle hover:text-foreground",
       )}
     >
@@ -63,8 +65,64 @@ function NavLink({
   );
 }
 
+const SYNC_TEXT: Record<SyncStatus, string> = {
+  local: "Saved on this device",
+  syncing: "Syncing…",
+  synced: "Synced",
+  unavailable: "Not synced, saved on this device",
+};
+
+function SyncLine() {
+  const { status } = useSyncStatus();
+  return (
+    <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted" role="status">
+      <span
+        aria-hidden="true"
+        className={cn(
+          "h-1.5 w-1.5 shrink-0 rounded-full",
+          status === "synced" ? "bg-accent" : status === "syncing" ? "bg-brand" : status === "unavailable" ? "bg-warning" : "bg-border",
+        )}
+      />
+      <span className="truncate">{SYNC_TEXT[status]}</span>
+    </span>
+  );
+}
+
+/** Pages anyone can read without signing in (and search engines can index). */
+export function isPublicPath(pathname: string) {
+  return /^\/(library|calculators)(\/|$)/.test(pathname);
+}
+
+function SignInLink({ compact }: { compact: boolean }) {
+  const pathname = usePathname();
+  return (
+    <Link
+      href={`/sign-in?next=${encodeURIComponent(pathname || "/dashboard")}`}
+      className={cn(
+        "flex min-h-11 items-center justify-center rounded-[10px] bg-accent text-sm font-semibold text-accent-foreground hover:opacity-90",
+        compact ? "px-3" : "w-full px-4",
+      )}
+    >
+      {compact ? "Sign in" : "Sign in to save progress"}
+    </Link>
+  );
+}
+
 function AccountMenu({ compact = false }: { compact?: boolean }) {
   const { session, logout } = useAuth();
+  if (!session) return <SignInLink compact={compact} />;
+  return <AccountMenuInner compact={compact} session={session} logout={logout} />;
+}
+
+function AccountMenuInner({
+  compact,
+  session,
+  logout,
+}: {
+  compact: boolean;
+  session: NonNullable<ReturnType<typeof useAuth>["session"]>;
+  logout: ReturnType<typeof useAuth>["logout"];
+}) {
   const displayName = session?.firstName?.trim() || "Guest learner";
   const initial = displayName.charAt(0).toUpperCase();
 
@@ -89,9 +147,7 @@ function AccountMenu({ compact = false }: { compact?: boolean }) {
           <>
             <span className="min-w-0 flex-1 text-left">
               <span className="block truncate text-sm font-semibold text-foreground">{displayName}</span>
-              <span className="block truncate text-[11px] text-muted">
-                {session?.email || "Device-only session"}
-              </span>
+              <SyncLine />
             </span>
             <ChevronDown aria-hidden="true" className="h-4 w-4 text-muted transition-transform group-open:rotate-180" />
           </>
@@ -103,6 +159,10 @@ function AccountMenu({ compact = false }: { compact?: boolean }) {
           compact ? "top-[calc(100%+0.5rem)]" : "bottom-[calc(100%+0.5rem)]",
         )}
       >
+        <p className="px-2.5 pb-1.5 pt-1 text-xs text-muted">
+          {session?.email ? <span className="block truncate">{session.email}</span> : null}
+          <SyncLine />
+        </p>
         <Link href="/settings" className="menu-item">
           <Settings aria-hidden="true" className="h-4 w-4" /> Settings
         </Link>
@@ -121,43 +181,44 @@ function AccountMenu({ compact = false }: { compact?: boolean }) {
 }
 
 function DesktopSidebar({ pathname }: { pathname: string }) {
+  const activeTab = getTabByPath(pathname)?.id;
   return (
     <aside className="sticky top-0 hidden h-dvh w-[264px] shrink-0 border-r border-border bg-surface lg:flex lg:flex-col">
       <div className="px-5 py-5">
         <BrandMark />
       </div>
-      <nav className="flex-1 overflow-y-auto px-3 pb-4" aria-label="Workspace navigation">
-        <NavLink href="/dashboard" label="Overview" active={pathname === "/dashboard"} />
-        {moduleGroups.map((group) => {
-          const items = modules.filter((module) => module.group === group.id);
+      <div className="px-3">
+        <SearchTrigger />
+        <AskSidebarButton />
+      </div>
+      <nav className="mt-4 flex-1 overflow-y-auto px-3 pb-4" aria-label="Workspace navigation">
+        {tabs.map((tab) => {
+          const subModules = modulesForTab(tab.id).filter((m) => m.href !== tab.href);
+          const open = activeTab === tab.id;
           return (
-            <div key={group.id} className="mt-6">
-              <p className="px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">
-                {group.label}
-              </p>
-              <div className="mt-1.5 space-y-0.5">
-                {items.map((module) => (
-                  <NavLink
-                    key={module.id}
-                    href={module.href}
-                    label={module.label}
-                    icon={module.icon}
-                    active={pathname === module.href || pathname.startsWith(`${module.href}/`)}
-                  />
-                ))}
-              </div>
+            <div key={tab.id} className="mb-1">
+              <NavLink href={tab.href} label={tab.label} icon={tab.icon} active={pathname === tab.href} />
+              {open && subModules.length ? (
+                <div className="mb-2 ml-[22px] mt-0.5 space-y-0.5 border-l border-border pl-3">
+                  {subModules.map((module) => (
+                    <NavLink
+                      key={module.id}
+                      href={module.href}
+                      label={module.label}
+                      active={pathname === module.href || pathname.startsWith(`${module.href}/`)}
+                      leading={<span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current opacity-50" />}
+                    />
+                  ))}
+                </div>
+              ) : null}
             </div>
           );
         })}
-        <div className="mt-6">
-          <p className="px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">Account</p>
-          <div className="mt-1.5 space-y-0.5">
-            <NavLink href="/settings" label="Settings" active={pathname === "/settings"} leading={<Settings aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={1.8} />} />
-            <NavLink href="/privacy-policy" label="Privacy" active={pathname === "/privacy-policy"} leading={<ShieldCheck aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={1.8} />} />
-            <NavLink href="/about-developer" label="Help and feedback" active={pathname === "/about-developer"} leading={<CircleHelp aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={1.8} />} />
-          </div>
-        </div>
       </nav>
+      <div className="mx-3 mb-3 rounded-[12px] border border-border bg-surface-subtle p-3 text-xs leading-5 text-muted">
+        <p className="font-semibold text-foreground">Educational support</p>
+        <p className="mt-1">Confirm everything with your team and local guidelines.</p>
+      </div>
       <div className="border-t border-border p-3">
         <AccountMenu />
       </div>
@@ -165,135 +226,66 @@ function DesktopSidebar({ pathname }: { pathname: string }) {
   );
 }
 
+function SearchTrigger({ compact = false }: { compact?: boolean }) {
+  return (
+    <button
+      type="button"
+      onClick={() => openSearch()}
+      className={cn(
+        compact
+          ? "icon-button"
+          : "flex min-h-11 w-full items-center gap-2.5 rounded-[10px] border border-border bg-surface-subtle px-3 text-sm text-muted transition-colors hover:border-brand/30 hover:text-foreground",
+      )}
+      aria-label="Search Orizon"
+    >
+      <Search aria-hidden="true" className="h-4 w-4" />
+      {compact ? null : (
+        <>
+          <span className="flex-1 text-left">Search or ask…</span>
+          <span className="kbd">⌘K</span>
+        </>
+      )}
+    </button>
+  );
+}
+
 function MobileNavigation({ pathname }: { pathname: string }) {
-  const [open, setOpen] = useState(false);
-  const primary = modules.filter((module) => module.mobilePrimary);
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    closeButtonRef.current?.focus();
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        setOpen(false);
-        return;
-      }
-      if (event.key !== "Tab") return;
-      const panel = closeButtonRef.current?.closest("[data-navigation-panel]");
-      const focusable = panel?.querySelectorAll<HTMLElement>("a[href], button:not([disabled]), summary, [tabindex]:not([tabindex='-1'])");
-      if (!focusable?.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = previousOverflow;
-      previousFocus?.focus();
-    };
-  }, [open]);
+  const activeTab = getTabByPath(pathname)?.id;
+  const subModules = activeTab ? modulesForTab(activeTab) : [];
 
   return (
     <>
-      <header className="sticky top-0 z-40 flex min-h-16 items-center justify-between border-b border-border bg-surface px-4 pt-safe lg:hidden">
-        <BrandMark />
-        <div className="flex items-center gap-2">
-          <AccountMenu compact />
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            className="icon-button"
-            aria-label="Open navigation"
-          >
-            <Menu aria-hidden="true" className="h-5 w-5" />
-          </button>
-        </div>
-      </header>
-
-      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-border bg-surface px-2 pb-safe lg:hidden" aria-label="Primary navigation">
-        <MobileTab href="/dashboard" label="Overview" active={pathname === "/dashboard"}>
-          <LayoutDashboard aria-hidden="true" className="h-5 w-5" strokeWidth={1.8} />
-        </MobileTab>
-        {primary.map((module) => (
-          <MobileTab
-            key={module.id}
-            href={module.href}
-            label={module.shortLabel}
-            active={pathname === module.href || pathname.startsWith(`${module.href}/`)}
-          >
-            <ModuleIcon name={module.icon} className="h-5 w-5" />
-          </MobileTab>
-        ))}
-        <button
-          type="button"
-          className="flex min-h-16 flex-col items-center justify-center gap-1 rounded-[8px] text-[11px] font-medium text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-          onClick={() => setOpen(true)}
-          aria-expanded={open}
-        >
-          <Menu aria-hidden="true" className="h-5 w-5" />
-          More
-        </button>
-      </nav>
-
-      {open ? (
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Workspace navigation">
-          <button
-            type="button"
-            className="absolute inset-0 bg-slate-950/35"
-            onClick={() => setOpen(false)}
-            aria-label="Close navigation"
-          />
-          <div data-navigation-panel className="absolute inset-y-0 right-0 flex w-[min(88vw,360px)] flex-col border-l border-border bg-surface shadow-panel">
-            <div className="flex min-h-16 items-center justify-between border-b border-border px-4 pt-safe">
-              <BrandMark />
-              <button ref={closeButtonRef} type="button" className="icon-button" onClick={() => setOpen(false)} aria-label="Close navigation">
-                <X aria-hidden="true" className="h-5 w-5" />
-              </button>
-            </div>
-            <nav className="flex-1 overflow-y-auto p-3" aria-label="All modules">
-              <NavLink href="/dashboard" label="Overview" active={pathname === "/dashboard"} onClick={() => setOpen(false)} />
-              {moduleGroups.map((group) => (
-                <div key={group.id} className="mt-5">
-                  <p className="px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">{group.label}</p>
-                  <div className="mt-1.5 space-y-0.5">
-                    {modules.filter((module) => module.group === group.id).map((module) => (
-                      <NavLink
-                        key={module.id}
-                        href={module.href}
-                        label={module.label}
-                        icon={module.icon}
-                        active={pathname === module.href || pathname.startsWith(`${module.href}/`)}
-                        onClick={() => setOpen(false)}
-                      />
-                    ))}
-                  </div>
-                </div>
-              ))}
-              <div className="mt-5">
-                <p className="px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">Account</p>
-                <div className="mt-1.5 space-y-0.5">
-                  <NavLink href="/settings" label="Settings" active={pathname === "/settings"} onClick={() => setOpen(false)} leading={<Settings aria-hidden="true" className="h-[18px] w-[18px]" />} />
-                  <NavLink href="/privacy-policy" label="Privacy" active={pathname === "/privacy-policy"} onClick={() => setOpen(false)} leading={<ShieldCheck aria-hidden="true" className="h-[18px] w-[18px]" />} />
-                  <NavLink href="/about-developer" label="Help and feedback" active={pathname === "/about-developer"} onClick={() => setOpen(false)} leading={<CircleHelp aria-hidden="true" className="h-[18px] w-[18px]" />} />
-                </div>
-              </div>
-            </nav>
+      <header className="sticky top-0 z-40 border-b border-border bg-surface/95 pt-safe backdrop-blur lg:hidden">
+        <div className="flex min-h-16 items-center justify-between px-4">
+          <BrandMark showTagline={false} />
+          <div className="flex items-center gap-2">
+            <SearchTrigger compact />
+            <AccountMenu compact />
           </div>
         </div>
-      ) : null}
+        {subModules.length > 1 ? (
+          <nav aria-label="Section" className="flex gap-2 overflow-x-auto px-4 pb-3 [scrollbar-width:none]">
+            {subModules.map((m) => (
+              <Link
+                key={m.id}
+                href={m.href}
+                className="chip shrink-0"
+                data-active={pathname === m.href || (m.href !== "/library" && m.href !== "/practice" && pathname.startsWith(`${m.href}/`)) ? "true" : undefined}
+              >
+                {m.shortLabel}
+              </Link>
+            ))}
+          </nav>
+        ) : null}
+      </header>
+
+      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-border bg-surface/95 px-1 pb-safe backdrop-blur lg:hidden" aria-label="Primary navigation">
+        {tabs.map((tab) => (
+          <MobileTab key={tab.id} href={tab.href} label={tab.label} active={activeTab === tab.id}>
+            <ModuleIcon name={tab.icon} className="h-5 w-5" />
+          </MobileTab>
+        ))}
+      </nav>
     </>
   );
 }
@@ -314,11 +306,11 @@ function MobileTab({
       href={href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex min-h-16 flex-col items-center justify-center gap-1 rounded-[8px] text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
-        active ? "text-brand-strong" : "text-muted",
+        "flex min-h-16 flex-col items-center justify-center gap-0.5 rounded-[8px] text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+        active ? "text-accent" : "text-muted",
       )}
     >
-      {children}
+      <span className={cn("grid h-8 w-12 place-items-center rounded-full transition-colors", active && "bg-accent/12")}>{children}</span>
       {label}
     </Link>
   );
@@ -354,13 +346,15 @@ export function AppShell({
   const { session, ready } = useAuth();
   const activeModule = useMemo(() => getModuleByPath(pathname), [pathname]);
 
+  const isPublic = isPublicPath(pathname);
+
   useEffect(() => {
-    if (!ready || session) return;
+    if (isPublic || !ready || session) return;
     const next = pathname.startsWith("/") ? pathname : "/dashboard";
     router.replace(`/sign-in?next=${encodeURIComponent(next)}`);
-  }, [pathname, ready, router, session]);
+  }, [isPublic, pathname, ready, router, session]);
 
-  if (!ready || !session) return <WorkspaceLoading />;
+  if (!isPublic && (!ready || !session)) return <WorkspaceLoading />;
 
   const shellTitle = title || activeModule?.label || "Workspace";
   const showBack = Boolean(backHref || onBack);
@@ -387,7 +381,7 @@ export function AppShell({
               ) : null}
               <div className="min-w-0">
                 <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-xs text-muted">
-                  <Link href="/dashboard" className="shrink-0 hover:text-foreground">Overview</Link>
+                  <Link href="/dashboard" className="shrink-0 hover:text-foreground">Today</Link>
                   {activeModule ? (
                     <>
                       <ChevronRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
@@ -413,8 +407,11 @@ export function AppShell({
           <main id="main-content" className="min-w-0 flex-1" tabIndex={-1}>
             {children}
           </main>
+          <CommandPalette />
+          <AskPanel />
+          <AskButton />
           <footer className="mt-10 border-t border-border pt-4 text-xs leading-5 text-muted">
-            Orizon supports supervised clinical learning and formative practice. It is not a substitute for clinical judgement, senior review, or local protocols.
+            Orizon is educational support for supervised clinical learning. Articles and question bank answers cite their source. AI practice cases are marked as not checked. It is not a substitute for clinical judgement, your team, or local protocols.
           </footer>
         </div>
       </div>

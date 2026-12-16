@@ -38,47 +38,50 @@ describe("workspace entry and navigation", () => {
     jest.clearAllMocks();
   });
 
-  test("creates a guest session before opening the dashboard", async () => {
+  test("a first visit goes straight to five questions as a guest", async () => {
     const user = userEvent.setup();
     mockSession = null;
 
     render(<LandingActions />);
-    await user.click(screen.getByRole("button", { name: "Try as guest" }));
+    await user.click(screen.getByRole("button", { name: "Start the 5 questions" }));
 
     expect(mockGoAnonymous).toHaveBeenCalledTimes(1);
-    expect(mockPush).toHaveBeenCalledWith("/dashboard");
-    expect(screen.getByRole("link", { name: "Sign in or create account" })).toHaveAttribute("href", "/sign-in");
+    expect(mockPush).toHaveBeenCalledWith("/practice/session?count=5&first=1");
+    expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/sign-in");
   });
 
   test("marks the current module and provides workspace breadcrumbs", () => {
     mockPathname = "/teaching";
 
     render(
-      <AppShell title="Teaching bank">
+      <AppShell title="AI practice (not checked)">
         <h1>Teaching workspace</h1>
       </AppShell>,
     );
 
-    expect(screen.getAllByRole("link", { name: "Teaching bank" }).some((link) => link.getAttribute("aria-current") === "page")).toBe(true);
-    expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toHaveTextContent("OverviewTeaching bank");
+    expect(screen.getAllByRole("link", { name: /AI practice/ }).some((link) => link.getAttribute("aria-current") === "page")).toBe(true);
+    expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toHaveTextContent(/Today.*AI practice/);
     expect(screen.getByRole("link", { name: "Skip to main content" })).toHaveAttribute("href", "#main-content");
   });
 
-  test("renders a useful dashboard without decorative canvas content", () => {
+  test("a first visit sees the full overview with a clear first step", () => {
     const { container } = render(<DashboardPage />);
 
-    expect(screen.getByRole("heading", { name: "Your clinical toolkit" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Core encounter tools" })).toBeInTheDocument();
-    expect(screen.getByText("Educational use only", { selector: "p" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Start 5 questions" })).toHaveAttribute("href", "/practice/session?count=5&first=1");
+    expect(screen.getByRole("heading", { name: "Your last two weeks" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Your syllabus" })).toBeInTheDocument();
+    expect(screen.getByText("Your answers will show up here, one bar a day.")).toBeInTheDocument();
     expect(container.querySelector("canvas")).toBeNull();
   });
 
-  test("presents the core clinical tools without apologetic product copy", () => {
+  test("landing page offers a real question to answer straight away", async () => {
+    const user = userEvent.setup();
     render(<HomePage />);
 
-    expect(screen.getByRole("heading", { name: "Think clearly. See more. Present with confidence." })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Clinical reasoning" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Image diagnosis" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Five ERPM questions. No sign-up." })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Fluid overload in the recovery phase/ }));
+    expect(screen.getByText("Correct.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Now try 5 more" })).toBeInTheDocument();
     expect(screen.queryByText(/independent modules/i)).not.toBeInTheDocument();
   });
 });

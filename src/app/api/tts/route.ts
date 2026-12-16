@@ -2,6 +2,7 @@ import { EdgeTTS } from "@andresaya/edge-tts";
 import { spawn } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { guardRequest } from "@/lib/api-guard";
 
 function getPiperConfig() {
   const piperBin = process.env.PIPER_BIN || process.env.PIPER_PATH;
@@ -62,6 +63,8 @@ export const maxDuration = 30;
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
+  const blocked = guardRequest(request, "ai", "tts");
+  if (blocked) return blocked;
   try {
     const { text, voice, rate, pitch } = (await request.json()) as {
       text: string;

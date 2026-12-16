@@ -82,7 +82,7 @@ export default function StatsPage() {
           eyebrow="Progress"
           title="Learning record"
           description="Review activity stored on this device. Percentages describe practice-question performance and are not clinical competency assessments."
-          actions={<ButtonLink href="/teaching" variant="primary">Start teaching session</ButtonLink>}
+          actions={<ButtonLink href="/practice" variant="primary">Start cited questions</ButtonLink>}
         />
 
         <section aria-labelledby="summary-heading">

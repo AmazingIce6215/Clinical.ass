@@ -3,12 +3,16 @@ import { aiJsonCompletion, AI_MODELS } from "@/lib/ai";
 import { buildClinicalAiContext, CLINICAL_DIAGNOSIS_SYSTEM } from "@/lib/clinical-ai";
 import { getFallbackDiagnosis, getFallbackReasonFromError } from "@/lib/clinical-fallback";
 import type { DiagnosisResult, PatientCase } from "@/lib/types";
+import { guardRequest } from "@/lib/api-guard";
+import { scrubDeep } from "@/lib/rounds/deidentify";
 
 export const maxDuration = 60;
 
 export async function POST(request: Request) {
+  const blocked = guardRequest(request, "ai-heavy", "clinical/diagnose");
+  if (blocked) return blocked;
   try {
-    const body = (await request.json()) as { patientCase: PatientCase };
+    const body = scrubDeep(await request.json()) as { patientCase: PatientCase };
     const { patientCase } = body;
 
     const context = buildClinicalAiContext(patientCase);

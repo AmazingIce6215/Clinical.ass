@@ -18,11 +18,11 @@ const sections = [
   },
   {
     title: "Clinical text and generated cases",
-    body: "Information entered into Clinical, Classic, Teaching, and OSCE modules is sent through Orizon server routes to configured AI providers, including Groq or Google Gemini, to generate a response. Orizon does not intentionally persist these request bodies in an application database, but infrastructure and model providers may process operational logs under their own policies.",
+    body: "Information entered into Clinical, Classic, Teaching, and OSCE modules is sent through Orizon server routes to Groq, our only AI provider, to generate a response. Before that, the server removes anything that looks like a name, date, phone, NIC or record number. Orizon does not intentionally persist these request bodies in an application database, but infrastructure and model providers may process operational logs under their own policies.",
   },
   {
     title: "Uploaded images",
-    body: "Images submitted for educational analysis pass through an Orizon server route to Google Gemini. Do not upload names, identifiers, faces, labels, or other information that could identify a patient. Uploaded images are not added to the Orizon case library by the application.",
+    body: "Images submitted for educational analysis pass through an Orizon server route to Groq, which does not keep inference data. Do not upload names, identifiers, faces, labels, or other information that could identify a patient. Uploaded images are not added to the Orizon case library by the application.",
   },
   {
     title: "Clinical calculators",

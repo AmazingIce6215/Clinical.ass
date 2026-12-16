@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { aiJsonCompletion, AI_MODELS } from "@/lib/ai";
 import type { ClinicalAiInsight, CoPilotInsight, PatientCase } from "@/lib/types";
+import { guardRequest } from "@/lib/api-guard";
+import { scrubDeep } from "@/lib/rounds/deidentify";
 
 const CO_PILOT_SYSTEM = `You are a clinical thinking coach for a learner using Orizon. Do NOT generate final diagnoses, ranked differentials, or treatment plans. You only help with:
 - what to ask next
@@ -56,8 +58,10 @@ function buildAiSidebarHint(aiInsight?: ClinicalAiInsight | null) {
 export const maxDuration = 30;
 
 export async function POST(request: Request) {
+  const blocked = guardRequest(request, "ai", "clinical/copilot");
+  if (blocked) return blocked;
   try {
-    const body = (await request.json()) as {
+    const body = scrubDeep(await request.json()) as {
       patientCase: PatientCase;
       aiInsight?: ClinicalAiInsight | null;
     };

@@ -39,7 +39,7 @@ describe("ImageDiagnosisPage", () => {
     render(<ImageDiagnosisPage />);
 
     expect(screen.getByText(/de-identify the image before upload/i)).toBeInTheDocument();
-    expect(screen.getByText(/processed by google gemini/i)).toBeInTheDocument();
+    expect(screen.getByText(/sent to groq/i)).toBeInTheDocument();
     expect(screen.getByText(/ai-generated educational interpretation/i)).toBeInTheDocument();
   });
 
@@ -85,7 +85,7 @@ describe("ImageDiagnosisPage", () => {
   });
 
   it("uses a neutral message for unexpected client or network failures", async () => {
-    fetchMock.mockRejectedValue(new Error("GEMINI_API_KEY debug detail"));
+    fetchMock.mockRejectedValue(new Error("GROQ_API_KEY debug detail"));
     const user = userEvent.setup();
     render(<ImageDiagnosisPage />);
     const input = screen.getByLabelText(/choose an image/i);
@@ -98,6 +98,6 @@ describe("ImageDiagnosisPage", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "The image could not be analyzed right now. Please try again.",
     );
-    expect(screen.queryByText(/GEMINI_API_KEY/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/GROQ_API_KEY/i)).not.toBeInTheDocument();
   });
 });

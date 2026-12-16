@@ -7,6 +7,7 @@ import {
 } from "@/lib/teaching-fingerprint";
 import { getSubject } from "@/lib/teaching-subjects";
 import type { GeneratedTeachingCase } from "@/lib/types";
+import { guardRequest } from "@/lib/api-guard";
 
 export const maxDuration = 60;
 
@@ -154,6 +155,8 @@ function difficultyPrompt(difficulty: "easy" | "medium" | "hard"): string {
 }
 
 export async function POST(request: Request) {
+  const blocked = guardRequest(request, "ai-heavy", "teaching/generate");
+  if (blocked) return blocked;
   try {
     const body = (await request.json()) as TeachingGenerateBody;
     const subjectInfo = getSubject(body.subject);

@@ -63,6 +63,7 @@ import { killip } from "./definitions/killip";
 import { lightsCriteria } from "./definitions/lights-criteria";
 import { lille } from "./definitions/lille";
 import { maintenanceFluids } from "./definitions/maintenance-fluids";
+import { dengueFluidQuota } from "./definitions/dengue-fluid-quota";
 import { map } from "./definitions/map";
 import { mascc } from "./definitions/mascc";
 import { mdrdEgfr } from "./definitions/mdrd-egfr";
@@ -169,6 +170,7 @@ const calculators: readonly CalculatorDefinition[] = [
   lightsCriteria,
   lille,
   maintenanceFluids,
+  dengueFluidQuota,
   map,
   mascc,
   mdrdEgfr,

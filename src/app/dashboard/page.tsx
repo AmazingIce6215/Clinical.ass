@@ -1,170 +1,103 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, BookOpenCheck, Clock3, ShieldCheck, X, type LucideIcon } from "lucide-react";
-import { useSyncExternalStore } from "react";
+import { BookOpenText, Flame, GalleryVerticalEnd, GraduationCap, Target, Timer } from "lucide-react";
+import { useNow } from "@/lib/use-now";
 import { AppShell } from "@/components/app-shell";
-import { ModuleIcon } from "@/components/ui/icons";
-import { Badge, Notice, PageHeader, Surface } from "@/components/ui/primitives";
+import { askOrizon } from "@/components/ask-panel";
+import { ExamCard, StudyChart, StudyPlanCard, SyllabusMap, todayLabel } from "@/components/today/overview";
 import { useAuth } from "@/context/auth-context";
-import { searchLibrary } from "@/lib/case-library";
-import { modules, moduleGroups } from "@/lib/modules";
-import { getOsceOverallStats } from "@/lib/osce-stats";
-import { getUserStats } from "@/lib/teaching-stats";
+import { ARTICLES, SUBJECT_LABEL, getArticle } from "@/lib/content";
+import { dueFlashcards, topicStats, useLearner } from "@/lib/learner/store";
+import { useRoundsCards } from "@/lib/rounds/cards";
 
-const ONBOARDING_KEY = "clinicalass_onboarded";
-const ONBOARDING_EVENT = "orizon:onboarding-change";
 
-function subscribeClient() {
-  return () => {};
-}
-
-function subscribeOnboarding(notify: () => void) {
-  window.addEventListener("storage", notify);
-  window.addEventListener(ONBOARDING_EVENT, notify);
-  return () => {
-    window.removeEventListener("storage", notify);
-    window.removeEventListener(ONBOARDING_EVENT, notify);
-  };
+function greeting(hour: number) {
+  if (hour < 5) return "Burning the midnight oil";
+  if (hour < 12) return "Good morning";
+  if (hour < 17) return "Good afternoon";
+  return "Good evening";
 }
 
 export default function DashboardPage() {
   const { session } = useAuth();
-  const isClient = useSyncExternalStore(subscribeClient, () => true, () => false);
-  const showGuide = useSyncExternalStore(
-    subscribeOnboarding,
-    () => !localStorage.getItem(ONBOARDING_KEY),
-    () => false,
-  );
+  const learner = useLearner();
+  const cards = useRoundsCards();
+  const now = useNow();
 
-  const savedCount = isClient ? searchLibrary("").length : 0;
-  const teachingStats = isClient ? getUserStats() : null;
-  const osceStats = isClient ? getOsceOverallStats() : null;
-  const questions = teachingStats
-    ? Object.values(teachingStats.subjectStats).reduce((total, subject) => total + subject.attempted, 0)
-    : 0;
+  const due = now ? dueFlashcards(learner, now) : [];
+  const weak = topicStats(learner).filter((t) => t.percent < 70);
+  const answered = new Set(learner.answers.map((a) => a.questionId)).size;
+  const unread = ARTICLES.filter((a) => !learner.readArticles[a.slug]);
+  const nextRead = weak[0]?.articleSlug ? getArticle(weak[0].articleSlug) : unread[0];
+  const name = session?.firstName?.trim();
+  const hour = now ? new Date(now).getHours() : 9;
 
-  const dismissGuide = () => {
-    localStorage.setItem(ONBOARDING_KEY, "true");
-    window.dispatchEvent(new Event(ONBOARDING_EVENT));
-  };
+  const steps: Array<{ href: string; title: string; detail: string; Icon: typeof Flame; tone: string }> = [];
+  if (due.length) steps.push({ href: "/practice/review", title: `Review ${due.length} flashcard${due.length === 1 ? "" : "s"}`, detail: "Made from questions you missed. About " + Math.max(1, Math.round(due.length * 0.5)) + " min.", Icon: GalleryVerticalEnd, tone: "bg-accent text-accent-foreground" });
+  if (weak[0]) steps.push({ href: `/practice/session?topic=${encodeURIComponent(weak[0].topic)}`, title: `Shore up ${weak[0].topic}`, detail: `You're at ${weak[0].percent}% here. Five focused questions.`, Icon: Target, tone: "bg-brand text-surface" });
+  steps.push({ href: "/practice/session?count=10", title: "Quickfire 10", detail: "Ten mixed ERPM-style questions with instant explanations.", Icon: GraduationCap, tone: "bg-brand-soft text-brand-strong" });
+  if (nextRead) steps.push({ href: `/library/${nextRead.slug}`, title: `Read: ${nextRead.title}`, detail: `${SUBJECT_LABEL[nextRead.subject]} · ${nextRead.nutshell.length} nutshell points`, Icon: BookOpenText, tone: "bg-surface-subtle text-brand-strong" });
+  if (!due.length) steps.push({ href: "/practice/mock", title: "Sit a mock paper", detail: "Timed Part I paper with the real subject mix.", Icon: Timer, tone: "bg-surface-subtle text-brand-strong" });
+
+  const plan = !answered
+    ? { text: "Start with five questions. Anything you miss comes back tomorrow as a flashcard.", href: "/practice/session?count=5&first=1", cta: "Start 5 questions" }
+    : due.length
+    ? { text: `Review ${due.length} flashcard${due.length === 1 ? "" : "s"}, then try something new.`, href: "/practice/review", cta: "Start with your flashcards" }
+    : weak[0]
+      ? { text: `Shore up ${weak[0].topic}, where you're at ${weak[0].percent}%.`, href: `/practice/session?topic=${encodeURIComponent(weak[0].topic)}`, cta: `Practise ${weak[0].topic}` }
+      : { text: "Ten fresh questions you haven't seen yet.", href: "/practice/session?count=10&unseen=1", cta: "Start 10 new questions" };
+  const upNext = steps.filter((s) => s.href !== plan.href).slice(0, 3);
 
   return (
     <AppShell>
-      <div className="space-y-8">
-        <PageHeader
-          eyebrow="Overview"
-          title={session?.firstName ? `Welcome back, ${session.firstName}` : "Your clinical toolkit"}
-          description="Reason through patient findings, review a clinical image, prepare a case report, or continue your learning."
-          actions={
-            <Link href="/clinical" className="inline-flex min-h-11 items-center gap-2 rounded-[10px] bg-accent px-4 text-sm font-semibold text-accent-foreground">
-              Open clinical reasoning <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </Link>
-          }
-        />
+      <div className="space-y-5 pb-6">
+        <header className="flex flex-col gap-5 pt-1 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-muted">{now ? todayLabel(now) : "\u00a0"}</p>
+            <h1 className="mt-1 text-3xl font-bold tracking-[-0.03em] text-foreground sm:text-4xl">
+              {greeting(hour)}{name ? `, ${name}` : ""}.
+            </h1>
+            <p className="mt-2 max-w-xl text-lg leading-7 text-muted">{plan.text}</p>
+          </div>
+          <Link href={plan.href} className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-[6px] bg-accent px-6 font-bold text-accent-foreground hover:bg-[color-mix(in_srgb,var(--accent)_88%,black)]">
+            {plan.cta}
+          </Link>
+        </header>
 
-        {showGuide ? (
-          <Surface className="relative border-brand/20 bg-brand-soft/45 p-5 sm:p-6">
-            <button type="button" onClick={dismissGuide} className="icon-button absolute right-3 top-3" aria-label="Dismiss getting started guide">
-              <X aria-hidden="true" className="h-4 w-4" />
-            </button>
-            <div className="max-w-3xl pr-12">
-              <Badge tone="info">Quick start</Badge>
-              <h2 className="mt-3 text-xl font-semibold tracking-[-0.03em] text-foreground">Start with the clinical task in front of you</h2>
-              <p className="mt-2 text-sm leading-6 text-muted">Use the core encounter tools for structured reasoning and image review, or open a focused workspace for reporting and practice.</p>
-            </div>
-            <div className="mt-5 grid gap-3 sm:grid-cols-3">
-              {[
-                ["1", "Reason through a case", "Organize de-identified findings and review an AI-assisted differential."],
-                ["2", "Review a clinical image", "Upload a de-identified image for a structured interpretation."],
-                ["3", "Prepare a case report", "Turn collected findings into a clear report for supervisor review."],
-              ].map(([number, title, description]) => (
-                <div key={number} className="rounded-[10px] border border-border bg-surface p-4">
-                  <span className="font-mono text-xs font-semibold text-brand-strong">{number.padStart(2, "0")}</span>
-                  <p className="mt-2 text-sm font-semibold text-foreground">{title}</p>
-                  <p className="mt-1 text-xs leading-5 text-muted">{description}</p>
-                </div>
-              ))}
-            </div>
-          </Surface>
+        {now ? (
+          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+            <StudyChart learner={learner} now={now} />
+            <ExamCard learner={learner} now={now} />
+          </div>
         ) : null}
 
-        <section aria-labelledby="recommended-heading">
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <p className="section-label">Clinical encounter</p>
-              <h2 id="recommended-heading" className="mt-1 text-xl font-semibold tracking-[-0.03em] text-foreground">Core encounter tools</h2>
-            </div>
-            <span className="hidden text-xs text-muted sm:block">Designed for supervised educational use.</span>
-          </div>
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
-            {modules.filter((module) => module.featured).map((module) => (
-              <Link key={module.id} href={module.href} className="group rounded-[14px] border border-border bg-surface p-5 shadow-card transition-colors hover:border-accent/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-                <div className="flex items-start justify-between">
-                  <span className="module-card__icon"><ModuleIcon name={module.icon} className="h-5 w-5" /></span>
-                  <ArrowRight aria-hidden="true" className="h-4 w-4 text-muted transition-transform group-hover:translate-x-0.5" />
-                </div>
-                <h3 className="mt-5 text-base font-semibold text-foreground">{module.label}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted">{module.description}</p>
-              </Link>
+        {now ? <StudyPlanCard learner={learner} now={now} /> : null}
+
+        <SyllabusMap learner={learner} />
+
+        <section aria-labelledby="next-heading">
+          <h2 id="next-heading" className="text-lg font-bold text-foreground">Up next</h2>
+          <ol className="mt-3 grid gap-3 md:grid-cols-3">
+            {upNext.map((s) => (
+              <li key={s.href}>
+                <Link href={s.href} className="surface-card surface-card--interactive flex h-full items-start gap-3 !p-4">
+                  <s.Icon aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+                  <span className="min-w-0">
+                    <span className="block font-bold text-foreground">{s.title}</span>
+                    <span className="mt-0.5 block text-sm leading-6 text-muted">{s.detail}</span>
+                  </span>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ol>
         </section>
 
-        <section className="grid gap-6 xl:grid-cols-[1fr_320px]" aria-labelledby="all-modules-heading">
-          <div className="min-w-0">
-            <p className="section-label">All modules</p>
-            <h2 id="all-modules-heading" className="mt-1 text-xl font-semibold tracking-[-0.03em] text-foreground">Clinical tools and learning modes</h2>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {moduleGroups.map((group) => (
-                <Surface key={group.id} className="min-w-0 p-4">
-                  <h3 className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">{group.label}</h3>
-                  <div className="mt-2 divide-y divide-border">
-                    {modules.filter((module) => module.group === group.id).map((module) => (
-                      <Link key={module.id} href={module.href} className="group flex min-h-14 items-center gap-3 rounded-[8px] px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-                        <ModuleIcon name={module.icon} className="h-[18px] w-[18px] text-brand-strong" />
-                        <span className="min-w-0 flex-1">
-                          <span className="block text-sm font-semibold text-foreground">{module.label}</span>
-                          <span className="block truncate text-xs text-muted">{module.description}</span>
-                        </span>
-                        <ArrowRight aria-hidden="true" className="h-4 w-4 text-muted transition-transform group-hover:translate-x-0.5" />
-                      </Link>
-                    ))}
-                  </div>
-                </Surface>
-              ))}
-            </div>
-          </div>
-
-          <div className="space-y-4">
-            <Surface className="p-5">
-              <p className="section-label">Your activity</p>
-              <dl className="mt-4 space-y-4">
-                <Metric icon={BookOpenCheck} label="Teaching questions" value={questions} />
-                <Metric icon={Clock3} label="OSCE sessions" value={osceStats?.totalSessions ?? 0} />
-                <Metric icon={ShieldCheck} label="Saved items" value={savedCount} />
-              </dl>
-              <div className="mt-5 grid grid-cols-2 gap-2">
-                <Link href="/stats" className="inline-flex min-h-11 items-center justify-center rounded-[9px] border border-border text-sm font-semibold text-foreground hover:bg-surface-subtle">Progress</Link>
-                <Link href="/library" className="inline-flex min-h-11 items-center justify-center rounded-[9px] border border-border text-sm font-semibold text-foreground hover:bg-surface-subtle">Library</Link>
-              </div>
-            </Surface>
-            <Notice title="Educational use only">
-              Do not enter identifiable patient information. Check generated suggestions against current guidance, senior review, and local protocols.
-            </Notice>
-          </div>
-        </section>
+        <p className="text-sm text-muted">
+            On the ward today? Add a patient in <Link href="/rounds" className="font-semibold text-brand underline underline-offset-4">Rounds</Link>{cards.length ? ` (${cards.length} card${cards.length === 1 ? "" : "s"} saved)` : ""}, or{" "}
+            <button type="button" onClick={() => askOrizon()} className="font-semibold text-brand underline underline-offset-4">ask Orizon</button> a question.
+          </p>
       </div>
     </AppShell>
-  );
-}
-
-function Metric({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: number }) {
-  return (
-    <div className="flex items-center gap-3">
-      <span className="grid h-9 w-9 place-items-center rounded-[9px] bg-surface-subtle text-brand-strong"><Icon aria-hidden="true" className="h-4 w-4" /></span>
-      <dt className="min-w-0 flex-1 text-sm text-muted">{label}</dt>
-      <dd className="font-mono text-base font-semibold tabular-nums text-foreground">{value}</dd>
-    </div>
   );
 }

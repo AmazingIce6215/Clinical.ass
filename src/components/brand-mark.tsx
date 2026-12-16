@@ -13,27 +13,13 @@ export function BrandLogo({
   size?: number;
   className?: string;
 }) {
-  const shared = cn("shrink-0 rounded-[9px] object-cover", className);
-
+  // The Orizon ring from the app icon, drawn in the ward palette.
   return (
-    <>
-      <img
-        src={LOGO_LIGHT_SRC}
-        alt=""
-        width={size}
-        height={size}
-        className={cn(shared, "dark:hidden")}
-        aria-hidden="true"
-      />
-      <img
-        src={LOGO_DARK_SRC}
-        alt=""
-        width={size}
-        height={size}
-        className={cn(shared, "hidden dark:block")}
-        aria-hidden="true"
-      />
-    </>
+    <svg viewBox="0 0 512 512" width={size} height={size} aria-hidden="true" className={cn("shrink-0 rounded-[9px]", className)}>
+      <rect width="512" height="512" fill="#12332e" />
+      <circle cx="256" cy="256" r="142" fill="none" stroke="#f4f7f6" strokeWidth="54" />
+      <path d="M356 155a142 142 0 0 1 0 202" fill="none" stroke="#4fc2a3" strokeWidth="54" strokeLinecap="round" />
+    </svg>
   );
 }
 
@@ -64,7 +50,7 @@ export function BrandMark({
             <span className="block text-[15px] font-semibold tracking-[-0.02em] text-foreground">
               Orizon
             </span>
-            <span className="block text-[11px] text-muted">Clinical toolkit for students</span>
+            <span className="block text-[11px] text-muted">ERPM prep and ward toolkit</span>
           </span>
         ) : (
           <span className="text-base font-semibold tracking-[-0.025em] text-foreground">Orizon</span>

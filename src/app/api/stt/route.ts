@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import Groq from "groq-sdk";
+import { guardRequest } from "@/lib/api-guard";
 
 export const maxDuration = 30;
 
@@ -12,6 +13,8 @@ function getGroqClient() {
 }
 
 export async function POST(request: Request) {
+  const blocked = guardRequest(request, "ai", "stt");
+  if (blocked) return blocked;
   try {
     const groq = getGroqClient();
     if (!groq) {

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { aiJsonCompletion, AI_MODELS } from "@/lib/ai";
 import type { SubjectAiInsight } from "@/lib/types";
+import { guardRequest } from "@/lib/api-guard";
+import { scrubDeep } from "@/lib/rounds/deidentify";
 
 export const maxDuration = 60;
 
@@ -29,8 +31,10 @@ Return ONLY valid JSON:
 }`;
 
 export async function POST(request: Request) {
+  const blocked = guardRequest(request, "ai-heavy", "teaching/analyze");
+  if (blocked) return blocked;
   try {
-    const body = (await request.json()) as {
+    const body = scrubDeep(await request.json()) as {
       subject: string;
       subjectName: string;
       attempts: Array<{

@@ -1,0 +1,266 @@
+import type { Article, ArticleSection } from "../types";
+
+const checked = { status: "author-checked", checkedAt: "2026-12-16", by: "Orizon editorial" } as const;
+
+type Brief = Omit<Article, "calculators" | "review"> & { calculators?: string[] };
+const a = (b: Brief): Article => ({ calculators: [], review: checked, ...b });
+const s = (id: string, heading: string, body: string[]): ArticleSection => ({ id, heading, body });
+
+/** General surgery, written in full. */
+export const moreLSurgeryArticles: Article[] = [
+  a({
+    slug: "anorectal-conditions",
+    title: "Anorectal conditions",
+    subject: "surgery",
+    aliases: ["haemorrhoids", "anal fissure", "perianal abscess", "fistula in ano", "pilonidal sinus", "rectal prolapse", "piles"],
+    summary: "Haemorrhoids, anal fissure, perianal abscess and fistula, pilonidal disease and rectal prolapse are common causes of anal pain, bleeding and swelling. Most are diagnosed by history and examination. Always exclude colorectal cancer in older patients or those with change in bowel habit, weight loss or anaemia.",
+    nutshell: [
+      "Painless bright red bleeding on the paper or in the pan after defecation: haemorrhoids.",
+      "Severe pain on defecation with bleeding, posterior midline tear: anal fissure.",
+      "Throbbing constant pain and swelling with fever: perianal abscess, needs incision and drainage.",
+      "Recurrent discharge from an opening near the anus after an abscess: fistula in ano.",
+      "Red flags for cancer: age over 50, change in bowel habit, weight loss, iron deficiency anaemia, mass.",
+    ],
+    redFlags: ["Thrombosed or strangulated haemorrhoids with severe pain.", "Perianal sepsis in diabetics or immunocompromised (Fournier's gangrene).", "Atypical or lateral fissures (Crohn's disease, TB, HIV, syphilis, cancer)."],
+    consultantAsks: ["How are haemorrhoids graded?", "What is the management of an anal fissure?", "What is Goodsall's rule?"],
+    sourceIds: ["nice-cks-haemorrhoids", "acpgbi-fissure-2017", "nice-ng12"],
+    sections: [
+      s("anatomy", "Anatomy", ["- The dentate line separates the upper anal canal (endoderm, autonomic supply, painless) from the lower canal (ectoderm, somatic pudendal supply, painful).", "- Haemorrhoids are vascular cushions at 3, 7 and 11 o'clock (lithotomy position) that become enlarged and prolapse.", "- Anal glands open at the dentate line; infection causes abscesses and fistulae.", "- Internal sphincter (involuntary, continuation of circular muscle) and external sphincter (voluntary)."]),
+      s("haemorrhoids", "Haemorrhoids", ["- Risk factors: constipation and straining, low-fibre diet, pregnancy, prolonged sitting, portal hypertension.", "- Internal haemorrhoids graded: I bleed but do not prolapse; II prolapse and reduce spontaneously; III prolapse and need manual reduction; IV permanently prolapsed.", "- External haemorrhoids below the dentate line can thrombose (acute painful blue lump).", "- Management: high-fibre diet, fluids, stool softeners, avoid straining, topical soothing agents short-term; rubber band ligation for grade I to III; injection sclerotherapy; haemorrhoidal artery ligation or stapled haemorrhoidopexy; excisional haemorrhoidectomy for grade III to IV (pain, bleeding, stenosis are complications).", "- Thrombosed external haemorrhoid within 72 hours: consider excision under local; otherwise conservative."]),
+      s("fissure", "Anal fissure", ["- Linear tear in the anoderm, usually posterior midline, from passage of hard stool; internal sphincter spasm reduces blood flow and prevents healing.", "- Severe pain during and after defecation, bright red blood; sentinel tag and hypertrophied papilla in chronic fissure (over 6 weeks).", "- Do not do digital rectal exam if too painful; diagnose by gentle parting of buttocks.", "- Management: fibre, fluids, laxatives, warm sitz baths, topical anaesthetic; topical glyceryl trinitrate 0.4% or diltiazem 2% for 6 to 8 weeks; botulinum toxin injection; lateral internal sphincterotomy for chronic fissures (small risk of incontinence)."]),
+      s("abscess-fistula", "Perianal abscess and fistula", ["- Abscess types: perianal, ischiorectal, intersphincteric, supralevator.", "- Features: constant throbbing pain, swelling, fever; tender fluctuant mass.", "- Treatment: urgent incision and drainage under anaesthesia; antibiotics only if cellulitis, systemic sepsis or immunocompromise.", "- Fistula in ano: abnormal tract between anal canal and perianal skin; persistent discharge, recurrent abscesses; associated with Crohn's disease, TB.", "- Goodsall's rule: external openings posterior to a line through the anus track curvilinearly to the posterior midline; anterior openings track radially.", "- Imaging: MRI pelvis or endoanal ultrasound for complex fistulae.", "- Treatment: fistulotomy for low simple fistulae; seton, advancement flap, or LIFT procedure for high fistulae to protect continence."]),
+      s("other", "Pilonidal disease and rectal prolapse", ["- Pilonidal sinus: hair-containing sinus in the natal cleft, young hairy men; abscess needs drainage; elective excision with off-midline closure (for example Karydakis or Limberg flap); hair removal reduces recurrence.", "- Rectal prolapse: protrusion of rectum through the anus, elderly women and children (cystic fibrosis); mucosal versus full-thickness; perineal (Delorme's, Altemeier) or abdominal rectopexy.", "- Pruritus ani: hygiene, treat causes (threadworm, dermatitis, haemorrhoids).", "- Anal cancer: squamous cell carcinoma linked to HPV; chemoradiotherapy (Nigro protocol)."]),
+    ],
+  }),
+
+  a({
+    slug: "gastric-cancer",
+    title: "Gastric cancer",
+    subject: "surgery",
+    aliases: ["stomach cancer", "gastric adenocarcinoma", "Virchow's node", "linitis plastica", "gastrectomy"],
+    summary: "Gastric adenocarcinoma is often diagnosed late because early symptoms are vague (dyspepsia, early satiety). Risk factors include Helicobacter pylori, smoking, salted and smoked foods, pernicious anaemia and family history. Diagnosis is by endoscopy and biopsy, staging with CT and laparoscopy, and treatment by perioperative chemotherapy with gastrectomy for resectable disease.",
+    nutshell: [
+      "Urgent endoscopy for dysphagia, or age 55 and over with weight loss plus dyspepsia, reflux or upper abdominal pain (NICE).",
+      "Alarm features: weight loss, anaemia, vomiting, dysphagia, upper abdominal mass, GI bleeding.",
+      "Signs of spread: Virchow's node (left supraclavicular), Sister Mary Joseph nodule (umbilicus), Krukenberg tumours (ovaries), ascites.",
+      "Staging: CT chest-abdomen-pelvis, endoscopic ultrasound, staging laparoscopy.",
+      "Resectable disease: perioperative FLOT chemotherapy and gastrectomy with D2 lymphadenectomy.",
+    ],
+    redFlags: ["Gastric outlet obstruction (projectile vomiting, succussion splash).", "Upper GI bleeding.", "Perforation."],
+    consultantAsks: ["What are the risk factors for gastric cancer?", "How is it staged?", "What are the signs of metastatic spread?"],
+    sourceIds: ["nice-ng83", "nice-ng12"],
+    sections: [
+      s("epidemiology", "Epidemiology and risk factors", ["- Fifth most common cancer worldwide; highest in East Asia; more common in men and older adults.", "- Risk factors: H. pylori (chronic atrophic gastritis, intestinal metaplasia), smoking, high salt, smoked and preserved foods, low fruit and vegetables, pernicious anaemia, previous partial gastrectomy, family history, blood group A, hereditary diffuse gastric cancer (CDH1), Lynch syndrome.", "- H. pylori eradication reduces risk."]),
+      s("pathology", "Pathology", ["- Adenocarcinoma in over 90%: intestinal type (well-differentiated, gland-forming, linked to H. pylori and metaplasia, often antrum) and diffuse type (signet ring cells, poorly cohesive, younger patients, linitis plastica 'leather bottle stomach').", "- Others: gastrointestinal stromal tumours (GIST, KIT-positive, treat with surgery and imatinib), MALT lymphoma (associated with H. pylori, may regress with eradication), neuroendocrine tumours.", "- HER2 overexpression in a subset guides trastuzumab use."]),
+      s("clinical-features", "Clinical features", ["- Early: vague dyspepsia, epigastric discomfort, early satiety, anorexia.", "- Advanced: weight loss, vomiting, dysphagia (cardia tumours), iron deficiency anaemia, melaena or haematemesis, epigastric mass.", "- Metastatic: Virchow's node (Troisier's sign), Sister Mary Joseph nodule, hepatomegaly, ascites, Krukenberg tumours, Blumer's shelf on rectal exam.", "- Paraneoplastic: acanthosis nigricans, Leser-Trélat sign, migratory thrombophlebitis (Trousseau)."]),
+      s("investigations", "Investigations and staging", ["- Upper GI endoscopy with multiple biopsies.", "- CT chest, abdomen and pelvis for metastases.", "- Endoscopic ultrasound for T and N staging.", "- Staging laparoscopy with peritoneal washings for locally advanced tumours (peritoneal disease is often missed on CT).", "- PET-CT in selected patients.", "- FBC, liver function, albumin, nutritional assessment.", "- TNM staging guides treatment."]),
+      s("management", "Management", ["- Early (T1a): endoscopic mucosal resection or endoscopic submucosal dissection.", "- Resectable: perioperative chemotherapy (FLOT: fluorouracil, leucovorin, oxaliplatin, docetaxel) and radical gastrectomy (total or subtotal distal) with D2 lymphadenectomy; Roux-en-Y reconstruction.", "- Advanced or metastatic: palliative chemotherapy (platinum and fluoropyrimidine, plus trastuzumab if HER2-positive, plus immunotherapy such as nivolumab in PD-L1-positive disease), stents or palliative gastrojejunostomy for obstruction, radiotherapy for bleeding, nutritional support.", "- Post-gastrectomy issues: dumping syndrome, vitamin B12 deficiency (lifelong injections after total gastrectomy), iron deficiency, weight loss, bile reflux, osteoporosis."]),
+      s("prognosis", "Prognosis", ["Overall 5-year survival is about 20 to 30% in most countries because most present late; early gastric cancer detected by screening (as in Japan and Korea) has 5-year survival above 90%."]),
+    ],
+  }),
+
+  a({
+    slug: "oesophageal-cancer",
+    title: "Oesophageal cancer",
+    subject: "surgery",
+    aliases: ["oesophageal carcinoma", "squamous cell carcinoma oesophagus", "oesophageal adenocarcinoma", "Barrett's oesophagus", "progressive dysphagia"],
+    summary: "Two main types: squamous cell carcinoma (upper and middle oesophagus, linked to smoking, alcohol, hot drinks and betel chewing, common in Asia) and adenocarcinoma (lower oesophagus, linked to reflux, Barrett's and obesity, common in the West). It presents with progressive dysphagia for solids then liquids, and weight loss. Endoscopy is urgent for anyone with new dysphagia.",
+    nutshell: [
+      "Any new dysphagia needs urgent endoscopy (2-week wait in the UK).",
+      "Progressive dysphagia for solids first, then liquids, with weight loss: suspect cancer.",
+      "Squamous cell: smoking, alcohol, betel quid, hot beverages, achalasia, Plummer-Vinson syndrome.",
+      "Adenocarcinoma: GORD, Barrett's oesophagus, obesity, male sex.",
+      "Curative: neoadjuvant chemoradiotherapy or chemotherapy then oesophagectomy; palliation with stents.",
+    ],
+    redFlags: ["Complete dysphagia (unable to swallow saliva).", "Aspiration pneumonia.", "Hoarseness (recurrent laryngeal nerve involvement) or tracheo-oesophageal fistula (coughing on swallowing)."],
+    consultantAsks: ["What are the risk factors for each type of oesophageal cancer?", "How is Barrett's oesophagus managed?", "How do you palliate dysphagia?"],
+    sourceIds: ["nice-ng83", "nice-ng12"],
+    sections: [
+      s("epidemiology", "Epidemiology and risk factors", ["- Squamous cell carcinoma: most common worldwide and in South Asia including Sri Lanka; risk factors are smoking, alcohol, chewing betel quid with tobacco, very hot drinks, nutritional deficiencies, achalasia, caustic injury, Plummer-Vinson syndrome, tylosis.", "- Adenocarcinoma: rising in high-income countries; risk factors are long-standing GORD, Barrett's oesophagus (intestinal metaplasia), obesity, smoking, male sex, white ethnicity."]),
+      s("barretts", "Barrett's oesophagus", ["- Metaplastic columnar epithelium replacing squamous lining in the distal oesophagus from chronic reflux.", "- Progression: metaplasia, low-grade dysplasia, high-grade dysplasia, adenocarcinoma (about 0.3% per year without dysplasia).", "- Management: PPI, endoscopic surveillance every 2 to 5 years depending on length; endoscopic resection and radiofrequency ablation for dysplasia."]),
+      s("clinical-features", "Clinical features", ["- Progressive dysphagia (solids then liquids), odynophagia, regurgitation, weight loss, anorexia.", "- Retrosternal pain, iron deficiency anaemia, haematemesis.", "- Hoarseness, cough on swallowing (fistula), Horner's syndrome, cervical lymphadenopathy, hepatomegaly in advanced disease."]),
+      s("investigations", "Investigations and staging", ["- Upper GI endoscopy with biopsies (barium swallow only if endoscopy not feasible: 'apple core' stricture).", "- CT chest, abdomen and pelvis.", "- PET-CT to detect occult metastases in potential surgical candidates.", "- Endoscopic ultrasound for T and N stage.", "- Bronchoscopy for upper and middle tumours near the airway.", "- Fitness assessment: cardiopulmonary exercise testing, nutrition."]),
+      s("management", "Management", ["- Multidisciplinary team decision.", "- Early (T1a): endoscopic resection.", "- Locally advanced resectable: neoadjuvant chemoradiotherapy (CROSS regimen) or perioperative chemotherapy (FLOT for adenocarcinoma) then oesophagectomy (Ivor Lewis two-stage, McKeown three-stage, or minimally invasive); adjuvant nivolumab if residual disease.", "- Definitive chemoradiotherapy for squamous cell carcinoma (especially cervical oesophagus) or unfit patients.", "- Complications of oesophagectomy: anastomotic leak, pneumonia, chylothorax, recurrent laryngeal nerve injury, conduit necrosis, stricture.", "- Palliation: self-expanding metal stents, brachytherapy or external radiotherapy, palliative chemotherapy and immunotherapy, nutritional support (feeding tube), management of fistula with covered stents."]),
+      s("prognosis", "Prognosis", ["Overall 5-year survival is about 15 to 20%, as most present with advanced disease. Survival after curative treatment is about 40 to 50%. Reducing tobacco, alcohol and betel use, and treating reflux, are the main prevention strategies."]),
+    ],
+  }),
+
+  a({
+    slug: "pancreatic-cancer",
+    title: "Pancreatic cancer",
+    subject: "surgery",
+    aliases: ["pancreatic adenocarcinoma", "carcinoma of the head of pancreas", "Whipple's procedure", "Courvoisier's law", "painless jaundice"],
+    summary: "Pancreatic ductal adenocarcinoma is aggressive and usually advanced at diagnosis. Cancers in the head of the pancreas present with painless obstructive jaundice; body and tail tumours with back pain and weight loss. Only about 15 to 20% are resectable (Whipple's procedure), and adjuvant chemotherapy improves survival.",
+    nutshell: [
+      "Painless jaundice with a palpable gallbladder: likely not gallstones (Courvoisier's law), think pancreatic or periampullary cancer.",
+      "Other features: weight loss, epigastric pain radiating to the back, new-onset diabetes, steatorrhoea, migratory thrombophlebitis.",
+      "Investigation: pancreatic protocol CT; CA 19-9 for monitoring; EUS-guided biopsy.",
+      "Resectable: pancreaticoduodenectomy then adjuvant mFOLFIRINOX.",
+      "Palliation: biliary stenting, duodenal stent or bypass, pain control (coeliac plexus block), pancreatic enzyme replacement.",
+    ],
+    redFlags: ["Cholangitis with jaundice (fever, rigors).", "Gastric outlet obstruction.", "New diabetes in an older thin person with weight loss."],
+    consultantAsks: ["What is Courvoisier's law?", "How do you decide resectability?", "What is a Whipple's procedure?"],
+    sourceIds: ["nice-ng85", "nice-ng12"],
+    sections: [
+      s("epidemiology", "Epidemiology and risk factors", ["- Usually over 60 years; one of the leading causes of cancer death worldwide.", "- Risk factors: smoking (strongest modifiable), obesity, type 2 diabetes, chronic pancreatitis (including tropical calcific pancreatitis seen in South Asia), alcohol, family history, hereditary syndromes (BRCA2, Lynch, Peutz-Jeghers, familial atypical multiple mole melanoma), intraductal papillary mucinous neoplasms."]),
+      s("pathology", "Pathology", ["- Ductal adenocarcinoma (about 90%); 60 to 70% in the head.", "- KRAS mutation in most; early perineural invasion and spread.", "- Cystic lesions: serous cystadenoma (benign), mucinous cystic neoplasm and IPMN (premalignant).", "- Neuroendocrine tumours (insulinoma, gastrinoma) have a better prognosis.", "- Periampullary tumours (ampulla, distal bile duct, duodenum) present similarly but with better outcomes."]),
+      s("clinical-features", "Clinical features", ["- Head: painless progressive obstructive jaundice, dark urine, pale stools, pruritus, palpable gallbladder.", "- Body and tail: dull epigastric pain radiating to the back, relieved by leaning forward; weight loss; late presentation.", "- Anorexia, cachexia, steatorrhoea (exocrine failure), new diabetes, depression.", "- Trousseau's sign (migratory superficial thrombophlebitis), DVT and PE.", "- Advanced: hepatomegaly, ascites, Virchow's node, duodenal obstruction."]),
+      s("investigations", "Investigations", ["- Liver function tests (cholestatic pattern), bilirubin.", "- Ultrasound shows dilated bile ducts and possibly a mass.", "- Pancreatic protocol contrast CT for diagnosis and staging: resectable, borderline (vessel abutment), locally advanced or metastatic.", "- EUS with fine needle biopsy if tissue needed or CT equivocal.", "- ERCP for biliary drainage and brushings; MRCP.", "- CA 19-9 (not for diagnosis; useful for prognosis and monitoring; raised in cholestasis).", "- Staging laparoscopy in selected patients."]),
+      s("management", "Management", ["- Resectable head tumours: pancreaticoduodenectomy (Whipple's: removal of head of pancreas, duodenum, distal bile duct, gallbladder, sometimes distal stomach, with pancreaticojejunostomy, hepaticojejunostomy and gastrojejunostomy) or pylorus-preserving variant; body and tail: distal pancreatectomy with splenectomy.", "- Avoid routine preoperative biliary stenting unless cholangitis or surgery is delayed.", "- Adjuvant chemotherapy: modified FOLFIRINOX for fit patients, or gemcitabine with capecitabine.", "- Borderline resectable: neoadjuvant chemotherapy then surgery.", "- Complications of Whipple's: pancreatic fistula, delayed gastric emptying, haemorrhage, bile leak, diabetes, exocrine insufficiency.", "- Advanced: chemotherapy (FOLFIRINOX or gemcitabine with nab-paclitaxel), endoscopic biliary metal stent, duodenal stent, pain management (opioids, coeliac plexus neurolysis), pancreatic enzyme replacement (creon) with meals, nutritional and palliative care support."]),
+      s("prognosis", "Prognosis", ["Overall 5-year survival is under 10%. After resection and adjuvant chemotherapy, median survival is about 4 to 5 years in trials. Early palliative care improves quality of life."]),
+    ],
+  }),
+
+  a({
+    slug: "neck-lumps",
+    title: "Neck lumps",
+    subject: "surgery",
+    aliases: ["neck swelling", "cervical lymphadenopathy", "thyroid nodule", "thyroglossal cyst", "branchial cyst", "goitre", "salivary gland swelling"],
+    summary: "Neck lumps are common. In children most are reactive lymph nodes. In adults over 40, a persistent neck lump is cancer until proven otherwise (head and neck squamous cell carcinoma, lymphoma, thyroid cancer, metastases). The approach is anatomical (midline or lateral, triangles), plus triple assessment: clinical examination, imaging (ultrasound) and fine needle aspiration cytology.",
+    nutshell: [
+      "Midline: thyroglossal cyst (moves up with tongue protrusion), thyroid isthmus, dermoid cyst.",
+      "Anterior triangle: lymph nodes, branchial cyst, thyroid lobe, carotid body tumour, salivary glands.",
+      "Posterior triangle: lymph nodes, cystic hygroma (children), cervical rib.",
+      "Ultrasound with fine needle aspiration cytology is the key investigation; avoid open biopsy of a suspected SCC node.",
+      "TB lymphadenitis is common in Sri Lanka: matted nodes, cold abscess, sinus.",
+    ],
+    redFlags: ["Lump present over 3 weeks in an adult, hard, fixed, enlarging.", "Hoarseness, dysphagia, otalgia, stridor, weight loss, night sweats.", "Smoker, betel chewer, alcohol use."],
+    consultantAsks: ["What is your approach to a neck lump?", "How do you differentiate a thyroglossal cyst from a dermoid?", "How do you investigate a thyroid nodule?"],
+    sourceIds: ["nice-ng12", "bts-thyroid-nodule", "nice-ng145"],
+    sections: [
+      s("approach", "Approach", ["- History: age, duration, growth, pain, infection, constitutional symptoms (fever, night sweats, weight loss), ENT symptoms (hoarseness, dysphagia, otalgia, nasal obstruction, epistaxis), thyroid symptoms, risk factors (smoking, alcohol, betel quid, HPV, radiation exposure, TB contact).", "- Examination: site, size, shape, surface, consistency, tenderness, mobility, fixity, transillumination, pulsatility, movement with swallowing (thyroid, thyroglossal cyst) or tongue protrusion (thyroglossal cyst).", "- Examine all nodal levels, the oral cavity, oropharynx, scalp, skin, thyroid and salivary glands; nasendoscopy for upper aerodigestive tract.", "- Examine for lymphadenopathy elsewhere and hepatosplenomegaly."]),
+      s("causes", "Causes", ["- Congenital: thyroglossal duct cyst (midline, children and young adults, moves with tongue protrusion; Sistrunk's operation removes cyst, tract and central hyoid), branchial cyst (anterior border of sternocleidomastoid, young adults, contains cholesterol crystals), cystic hygroma (lymphatic malformation, transilluminates), dermoid cyst.", "- Inflammatory and infective: reactive lymphadenitis, TB lymphadenitis (scrofula), infectious mononucleosis, toxoplasmosis, HIV, cat scratch disease, deep neck space abscess.", "- Neoplastic: metastatic SCC from head and neck primary, lymphoma, thyroid cancer, salivary tumours (pleomorphic adenoma most common, Warthin's tumour), metastases from below the clavicle (Virchow's node).", "- Thyroid: goitre (iodine deficiency, multinodular), nodules, thyroiditis.", "- Vascular: carotid body tumour (pulsatile, moves side to side not up and down), aneurysm.", "- Other: lipoma, sebaceous cyst, pharyngeal pouch, laryngocele, cervical rib."]),
+      s("investigations", "Investigations", ["- Ultrasound of the neck: first line; characterises nodes and thyroid nodules (U classification).", "- Fine needle aspiration cytology under ultrasound guidance; core biopsy for suspected lymphoma.", "- CT or MRI neck and chest for staging cancers; PET-CT for unknown primary.", "- Blood tests: FBC, ESR, monospot, TFTs, HIV, calcium; TB tests (Mantoux, IGRA, AFB, GeneXpert on aspirate).", "- Panendoscopy with biopsies for suspected head and neck SCC.", "- Excision biopsy of a node only after other tests, and preferably not for SCC (risk of tumour seeding)."]),
+      s("thyroid-nodules", "Thyroid nodules", ["- Common, mostly benign; cancer in about 5%.", "- Suspicious features: rapid growth, hard, fixed, hoarseness, lymphadenopathy, history of neck irradiation, family history, extremes of age, male sex.", "- TSH first: low TSH suggests a toxic nodule (scan).", "- Ultrasound grading and FNAC graded by Thy (UK) or Bethesda categories.", "- Thyroid cancer types: papillary (most common, lymphatic spread, good prognosis), follicular (blood spread), medullary (calcitonin, MEN2), anaplastic (elderly, rapid, poor prognosis); lymphoma (Hashimoto's association).", "- Treatment: hemithyroidectomy or total thyroidectomy, radioiodine ablation for selected differentiated cancers, TSH suppression."]),
+      s("management", "Management principles", ["- Children: most nodes are reactive; observe with safety netting unless red flags (over 2 cm, supraclavicular, hard, persistent beyond 6 weeks, systemic symptoms).", "- Adults: urgent referral (2-week wait) for an unexplained neck lump in those over 45 or any persistent lump with red flags.", "- TB lymphadenitis: standard anti-TB therapy for 6 months; nodes may enlarge paradoxically during treatment.", "- Head and neck SCC: surgery, radiotherapy, chemoradiotherapy per stage; stop smoking, betel and alcohol.", "- Lymphoma: haematology referral."]),
+    ],
+  }),
+
+  a({
+    slug: "lower-gi-bleeding",
+    title: "Lower GI bleeding",
+    subject: "surgery",
+    aliases: ["rectal bleeding", "haematochezia", "diverticular bleeding", "angiodysplasia", "Oakland score"],
+    summary: "Bleeding from the bowel distal to the ligament of Treitz, mostly from the colon. Common causes are diverticular disease, haemorrhoids, colitis, angiodysplasia and colorectal cancer. Most stop spontaneously. Risk-stratify with the Oakland score, resuscitate, consider upper GI bleeding if unstable, and use CT angiography to localise active bleeding.",
+    nutshell: [
+      "Massive fresh rectal bleeding with shock may be an upper GI source: consider OGD (and check urea).",
+      "Oakland score 8 or less: safe for outpatient investigation.",
+      "Unstable: resuscitate, transfuse (restrictive threshold Hb 70 g/L, 80 g/L if cardiovascular disease), then CT angiography.",
+      "Active bleeding on CTA: catheter angiography and embolisation; surgery as last resort.",
+      "Stable: colonoscopy on the next available list.",
+    ],
+    redFlags: ["Shock index (HR/SBP) over 1.", "Ongoing bleeding needing transfusion.", "Anticoagulated patients."],
+    consultantAsks: ["What are the causes of lower GI bleeding?", "How do you assess severity?", "When is CT angiography indicated?"],
+    sourceIds: ["bsg-lgib-2019"],
+    sections: [
+      s("causes", "Causes", ["- Diverticular disease (most common cause of major bleeding; painless, often right-sided vessels).", "- Haemorrhoids and anal fissure (bright red, on paper or pan).", "- Colitis: ischaemic (older patients, abdominal pain then bloody diarrhoea), infective (Shigella, Campylobacter, amoebic, E. coli O157), inflammatory bowel disease, radiation proctitis.", "- Angiodysplasia (elderly, aortic stenosis association: Heyde's syndrome).", "- Colorectal cancer and polyps, including post-polypectomy bleeding.", "- Meckel's diverticulum (children and young adults, painless bleeding).", "- Upper GI source with rapid transit (about 15% of apparent lower bleeds).", "- Small bowel sources (angiodysplasia, tumours, NSAID ulcers, Crohn's)."]),
+      s("assessment", "Assessment", ["- History: volume, colour (bright red, maroon, melaena), associated pain, change in bowel habit, weight loss, previous bleeding, comorbidities, medications (anticoagulants, antiplatelets, NSAIDs).", "- Examination: haemodynamic status, abdominal examination, digital rectal examination and proctoscopy.", "- Bloods: FBC, urea (raised urea/creatinine ratio suggests upper source), creatinine, coagulation, group and cross-match, liver function.", "- Shock index over 1 indicates instability.", "- Oakland score (age, sex, previous LGIB admission, DRE findings, heart rate, systolic BP, haemoglobin): 8 or less predicts safe discharge."]),
+      s("management", "Management (BSG 2019)", ["- Resuscitation: two large-bore cannulae, crystalloid, blood transfusion with restrictive thresholds, major haemorrhage protocol if needed.", "- Anticoagulation: interrupt warfarin and reverse with prothrombin complex concentrate and vitamin K if life-threatening; idarucizumab for dabigatran, andexanet alfa for factor Xa inhibitors where available; continue aspirin for secondary prevention if possible.", "- Unstable or shock index over 1 after resuscitation: CT angiography; if positive, catheter angiography with embolisation within 60 minutes in centres with access.", "- If CTA negative and unstable, consider OGD for an upper source.", "- Stable major bleeds: admit for colonoscopy on next available list; endoscopic therapy (clips, adrenaline, thermal) for diverticular bleeding or angiodysplasia.", "- Minor bleeds (Oakland 8 or less): discharge for outpatient investigation.", "- Surgery (segmental colectomy if localised, subtotal colectomy if not) only after all other measures fail."]),
+      s("follow-up", "After the bleed", ["- Investigate the colon (colonoscopy or CT colonography) in all patients whose source is unclear, to exclude cancer.", "- Review antithrombotics: restart anticoagulants within about 7 days in most patients with a strong indication; stop NSAIDs.", "- Treat iron deficiency.", "- Explain recurrence risk and when to return (dizziness, ongoing bleeding, black stools)."]),
+      s("specific", "Specific conditions", ["- Diverticular bleeding: stops spontaneously in about 80%; recurrence 10 to 40%.", "- Angiodysplasia: argon plasma coagulation; iron supplementation; octreotide or thalidomide for recurrent bleeding.", "- Ischaemic colitis: supportive care; surgery if gangrene or perforation.", "- Meckel's diverticulum: technetium-99m pertechnetate scan; resection."]),
+    ],
+  }),
+
+  a({
+    slug: "mesenteric-ischaemia",
+    title: "Mesenteric ischaemia",
+    subject: "surgery",
+    aliases: ["acute mesenteric ischaemia", "bowel ischaemia", "chronic mesenteric ischaemia", "intestinal angina", "ischaemic colitis", "superior mesenteric artery embolus"],
+    summary: "Reduced blood flow to the intestine. Acute mesenteric ischaemia presents with severe abdominal pain out of proportion to examination findings, often in a patient with atrial fibrillation or vascular disease. It is a surgical emergency with high mortality; diagnosis is by CT angiography, and treatment is revascularisation and resection of dead bowel.",
+    nutshell: [
+      "Pain out of proportion to signs in an older patient with AF: think acute mesenteric ischaemia.",
+      "Causes: arterial embolus (SMA, often from AF), arterial thrombosis on atherosclerosis, non-occlusive (low flow), venous thrombosis.",
+      "Lactate may be normal early; do not let it delay CT angiography.",
+      "Treat: resuscitation, heparin, urgent revascularisation (embolectomy, endovascular stenting) and resection of non-viable bowel; second-look laparotomy.",
+      "Chronic: postprandial pain, food fear and weight loss.",
+    ],
+    redFlags: ["Peritonitis, metabolic acidosis, rising lactate: bowel infarction.", "Bloody diarrhoea with severe pain in an elderly patient."],
+    consultantAsks: ["How does acute mesenteric ischaemia present?", "What is the investigation of choice?", "What are the causes?"],
+    sourceIds: ["esvs-mesenteric-2017"],
+    sections: [
+      s("anatomy", "Anatomy and pathophysiology", ["- Coeliac trunk (foregut), superior mesenteric artery (midgut: duodenum to two-thirds of transverse colon), inferior mesenteric artery (hindgut).", "- Watershed areas: splenic flexure (Griffiths' point) and rectosigmoid junction (Sudeck's point) are vulnerable in low flow.", "- Mucosa is most sensitive to ischaemia; infarction progresses to full thickness within hours, causing perforation, peritonitis and sepsis."]),
+      s("aetiology", "Causes", ["- Arterial embolism (about 50%): from left atrium in AF, mural thrombus after MI, valvular disease; lodges in the SMA distal to the middle colic origin.", "- Arterial thrombosis (about 25%): on atherosclerotic SMA origin, often with previous chronic symptoms.", "- Non-occlusive mesenteric ischaemia: low cardiac output, shock, vasopressors, cardiac surgery, digoxin, cocaine.", "- Mesenteric venous thrombosis: thrombophilia, portal hypertension, malignancy, pancreatitis, oral contraceptives; younger patients, more insidious.", "- Others: aortic dissection, vasculitis, strangulated hernia or volvulus."]),
+      s("clinical-features", "Clinical features", ["- Acute: sudden severe periumbilical pain, out of proportion to tenderness early; vomiting, diarrhoea, GI bleeding; later distension, peritonitis, shock.", "- Ischaemic colitis: left-sided abdominal pain followed by bloody diarrhoea, usually in elderly; usually transient.", "- Chronic mesenteric ischaemia: postprandial pain 15 to 60 minutes after eating, food fear, weight loss, abdominal bruit; usually two or more vessels stenosed."]),
+      s("investigations", "Investigations", ["- Bloods: raised white count, lactate (late), metabolic acidosis, raised amylase, D-dimer (sensitive but non-specific).", "- CT angiography (arterial and portal venous phases) is the investigation of choice: vessel occlusion, bowel wall thickening or thinning, pneumatosis intestinalis, portal venous gas.", "- ECG for AF; echocardiography for source of emboli.", "- Colonoscopy for suspected ischaemic colitis.", "- Duplex ultrasound or CTA for chronic ischaemia."]),
+      s("management", "Management", ["- Resuscitation, oxygen, fluids, broad-spectrum antibiotics, IV unfractionated heparin.", "- Embolic: open embolectomy via laparotomy or endovascular aspiration or thrombolysis.", "- Thrombotic: endovascular stenting of SMA or surgical bypass.", "- Resection of non-viable bowel, often leaving the abdomen open for a second-look laparotomy at 24 to 48 hours.", "- Non-occlusive: treat the cause, optimise cardiac output, intra-arterial vasodilators (papaverine).", "- Venous thrombosis: anticoagulation for at least 3 to 6 months; surgery if infarction.", "- Ischaemic colitis: supportive (bowel rest, fluids, antibiotics), surgery if gangrene.", "- Chronic: endovascular stenting or bypass; nutritional support.", "- Long-term: anticoagulation for AF, statins, antiplatelets; short bowel syndrome may need parenteral nutrition."]),
+      s("prognosis", "Prognosis", ["Mortality of acute mesenteric ischaemia remains 50 to 80%, mainly due to delayed diagnosis. Early CT angiography and revascularisation within 6 hours improve survival."]),
+    ],
+  }),
+
+  a({
+    slug: "peri-operative-care",
+    title: "Peri-operative care",
+    subject: "surgery",
+    aliases: ["preoperative assessment", "postoperative care", "enhanced recovery", "ERAS", "fasting before surgery", "postoperative complications"],
+    summary: "Care of the surgical patient before, during and after an operation: assessing and optimising fitness, consent, fasting, managing medicines (anticoagulants, diabetes), VTE prophylaxis, enhanced recovery, and recognising postoperative complications early. Good peri-operative care reduces morbidity, length of stay and death.",
+    nutshell: [
+      "Pre-op: history, examination, ASA grade, frailty, investigations tailored to the patient and surgery, consent.",
+      "Fasting: no food for 6 hours, clear fluids allowed until 2 hours before anaesthesia (some centres allow sips until called).",
+      "Medicines: stop or bridge anticoagulants, adjust diabetes medicines, continue most cardiac drugs, stop SGLT2 inhibitors 3 days before.",
+      "Enhanced recovery: carbohydrate drinks, minimal invasive surgery, multimodal analgesia, early feeding and mobilisation.",
+      "Postoperative complications by time: day 1 bleeding and atelectasis; days 3 to 5 infection; days 5 to 7 anastomotic leak; days 7 to 10 DVT and PE.",
+    ],
+    redFlags: ["Tachycardia, hypotension, oliguria after surgery: bleeding or sepsis.", "Fever with abdominal pain after bowel surgery: anastomotic leak.", "Sudden breathlessness or chest pain: PE."],
+    consultantAsks: ["How do you assess fitness for surgery?", "How do you manage warfarin before surgery?", "What causes postoperative fever?"],
+    sourceIds: ["nice-ng180", "nice-ng45", "nice-ng89"],
+    sections: [
+      s("preop", "Pre-operative assessment", ["- History: cardiac (angina, heart failure, valvular disease), respiratory (COPD, asthma, OSA), diabetes, kidney and liver disease, bleeding tendency, previous anaesthetic problems, family history of malignant hyperthermia or suxamethonium apnoea, medications and allergies, smoking and alcohol, functional capacity (4 METs or more = climbing 2 flights of stairs).", "- Examination: airway assessment (Mallampati), cardiorespiratory, BP, BMI.", "- ASA physical status classification (I healthy to V moribund, VI brain-dead donor; E for emergency).", "- Risk tools: revised cardiac risk index, frailty scales, P-POSSUM, NELA for emergency laparotomy.", "- Investigations (NICE NG45) tailored: FBC, U&E, ECG, glucose or HbA1c, coagulation if on anticoagulants or liver disease, pregnancy test in women of childbearing age, group and save for procedures with blood loss, chest X-ray only if indicated; echo or CPET for selected high-risk patients.", "- Optimisation: stop smoking, correct anaemia (IV iron), control diabetes, treat infections, prehabilitation (exercise and nutrition)."]),
+      s("medicines", "Peri-operative medicines", ["- Warfarin: stop 5 days before; INR checked the day before; bridge with LMWH if high thrombotic risk (mechanical mitral valve, recent VTE); restart 12 to 24 hours after surgery if haemostasis secured.", "- DOACs: stop 24 to 48 hours (or longer for high bleeding risk or impaired kidney function); no bridging.", "- Antiplatelets: continue aspirin for most; clopidogrel stopped 7 days before high-bleeding-risk surgery (not within 12 months of coronary stent without cardiology advice).", "- Diabetes: omit oral agents on the day (metformin may be continued for short procedures if eGFR normal); reduce long-acting insulin by 20%; variable-rate insulin infusion if long fast or poor control; first on the morning list.", "- Steroids: continue and give peri-operative cover (hydrocortisone) to prevent adrenal crisis.", "- Continue beta-blockers, statins, antiepileptics, inhalers; consider withholding ACE inhibitors and diuretics on the morning of surgery.", "- Stop combined oral contraceptive 4 weeks before major surgery; SGLT2 inhibitors 3 days before (euglycaemic DKA risk)."]),
+      s("intraop", "Intra-operative safety", ["- WHO Surgical Safety Checklist (sign in, time out, sign out).", "- Antibiotic prophylaxis within 60 minutes before incision where indicated.", "- Normothermia, positioning and pressure area care, VTE prophylaxis (stockings, intermittent pneumatic compression).", "- Goal-directed fluid therapy in high-risk surgery."]),
+      s("postop", "Postoperative care", ["- Observations, early warning scores, fluid balance, urine output (aim 0.5 mL/kg/h or more).", "- Multimodal analgesia: paracetamol, NSAIDs if safe, regional blocks, opioids as needed; antiemetics.", "- VTE prophylaxis: LMWH for an appropriate duration (for example 28 days after major abdominal or pelvic cancer surgery), early mobilisation.", "- Early oral intake, removal of catheters and drains, chest physiotherapy.", "- Enhanced recovery after surgery (ERAS) bundles reduce length of stay by about 30%."]),
+      s("complications", "Postoperative complications", ["- Immediate (within 24 hours): primary haemorrhage, airway problems, hypotension, nausea and vomiting, urinary retention, reactions to anaesthesia.", "- Early (days 1 to 30): atelectasis (day 1 to 2 fever), pneumonia, wound infection (days 3 to 7), urinary tract infection, line infection, anastomotic leak (days 5 to 7), paralytic ileus, delirium, AKI, DVT and PE (days 7 to 10), secondary haemorrhage (infection), wound dehiscence (days 7 to 10, 'pink fluid'), C. difficile.", "- Late: incisional hernia, adhesions and bowel obstruction, chronic pain, keloids.", "- Causes of postoperative fever: 5 Ws (wind: atelectasis or pneumonia; water: UTI; wound; walking: DVT; wonder drugs: drug fever or transfusion reaction)."]),
+    ],
+  }),
+
+  a({
+    slug: "surgical-site-infection",
+    title: "Surgical site infection",
+    subject: "surgery",
+    aliases: ["SSI", "wound infection", "postoperative wound infection", "antibiotic prophylaxis in surgery", "necrotising fasciitis after surgery"],
+    summary: "Infection of the incision or deeper tissues within 30 days of surgery (90 days if an implant). It is one of the most common healthcare-associated infections, especially in low- and middle-income countries. Prevention depends on patient optimisation, timely antibiotic prophylaxis, skin preparation and good technique; treatment involves opening and draining the wound and antibiotics if there is cellulitis or systemic infection.",
+    nutshell: [
+      "Classification: superficial incisional, deep incisional, organ or space.",
+      "Wound classes: clean, clean-contaminated, contaminated, dirty; infection risk rises with each.",
+      "Prevention: shower beforehand, no shaving (clip if needed), prophylactic antibiotics within 60 minutes of incision, chlorhexidine-alcohol skin prep, normothermia, glucose control.",
+      "Organisms: Staphylococcus aureus (including MRSA) commonest; gram-negatives and anaerobes after bowel surgery.",
+      "Treat: open and drain collections, swab, antibiotics for cellulitis or sepsis, imaging for deep collections.",
+    ],
+    redFlags: ["Severe pain, crepitus, rapidly spreading erythema, skin necrosis: necrotising fasciitis.", "Sepsis.", "Wound dehiscence or burst abdomen."],
+    consultantAsks: ["How do you prevent SSI?", "What is the timing of antibiotic prophylaxis?", "How are wounds classified?"],
+    sourceIds: ["nice-ng125", "who-ssi-2016"],
+    sections: [
+      s("definition", "Definitions and classification", ["- CDC definitions: superficial incisional (skin and subcutaneous tissue), deep incisional (fascia and muscle), organ or space (for example intra-abdominal abscess).", "- Wound classes: clean (no entry into hollow viscus; for example hernia repair, about 2% infection), clean-contaminated (controlled entry into GI, respiratory or urinary tract, about 5 to 10%), contaminated (spillage, fresh trauma, about 10 to 20%), dirty (pus, perforation, old trauma, over 20 to 40%)."]),
+      s("risk-factors", "Risk factors", ["- Patient: diabetes, obesity, smoking, malnutrition, immunosuppression, steroids, extremes of age, remote infection, prolonged pre-operative stay.", "- Surgical: long operation, contamination, poor haemostasis, haematoma, dead space, foreign body, drains, hypothermia, hypoxia, poor technique.", "- Environmental: theatre traffic, inadequate sterilisation."]),
+      s("prevention", "Prevention (NICE NG125, WHO 2016)", ["- Pre-operative: shower with soap, avoid routine hair removal (clippers on the day if needed, not razors), decolonise known S. aureus carriers (nasal mupirocin and chlorhexidine wash) for some surgeries, treat remote infections, optimise glucose and nutrition, stop smoking.", "- Antibiotic prophylaxis: for clean surgery with implants, clean-contaminated and contaminated surgery; give IV within 60 minutes before incision (cefazolin commonly; add metronidazole for colorectal); repeat dose if surgery is long or blood loss is large; do not continue after surgery.", "- Intra-operative: alcohol-based chlorhexidine skin preparation, sterile technique, maintain normothermia, oxygenation, glucose control, minimise tissue trauma, wound protectors in abdominal surgery, triclosan-coated sutures, consider delayed primary closure in contaminated wounds.", "- Postoperative: sterile dressing for 48 hours, aseptic technique for dressing changes, hand hygiene, early removal of drains and lines.", "- Surveillance and audit of SSI rates."]),
+      s("clinical-features", "Clinical features and diagnosis", ["- Usually days 3 to 7 after surgery (earlier with group A streptococcus or clostridia).", "- Pain, redness, swelling, warmth, purulent discharge, wound dehiscence; fever, tachycardia.", "- Deep infection: tenderness, fluctuation; organ space infection: ileus, abdominal pain, fever, sepsis.", "- Investigations: wound swab (pus preferred), blood cultures if systemic, FBC and CRP, ultrasound or CT for collections."]),
+      s("management", "Management", ["- Superficial: remove some sutures or staples, open and drain, irrigate, dressings (moist wound healing); antibiotics only if cellulitis or systemic signs.", "- Deep or organ space: percutaneous drainage under imaging or surgical re-exploration; targeted antibiotics.", "- Necrotising fasciitis: emergency debridement, broad-spectrum antibiotics (including clindamycin), ICU.", "- Negative pressure wound therapy for complex open wounds.", "- Infected implants may need removal."]),
+    ],
+  }),
+
+  a({
+    slug: "stoma-care",
+    title: "Stoma care",
+    subject: "surgery",
+    aliases: ["ileostomy", "colostomy", "urostomy", "stoma complications", "Hartmann's procedure", "loop ileostomy"],
+    summary: "A stoma is a surgically created opening of the bowel or urinary tract onto the skin. Ileostomies are spouted, usually in the right iliac fossa, with liquid output; colostomies are flush, usually in the left iliac fossa, with formed stool. Good siting, pre-operative counselling and stoma nurse support prevent complications such as skin problems, high output, retraction, prolapse and parastomal hernia.",
+    nutshell: [
+      "Ileostomy: right iliac fossa, spouted (2 to 3 cm), liquid effluent; risk of dehydration and electrolyte loss.",
+      "Colostomy: left iliac fossa, flush, formed stool.",
+      "Urostomy (ileal conduit): right side, spouted, continuous urine.",
+      "End stomas are permanent or semi-permanent; loop stomas are usually temporary to defunction a distal anastomosis.",
+      "High-output stoma (over 1.5 to 2 L/day): restrict hypotonic fluids, give oral rehydration solution, loperamide, and PPIs.",
+    ],
+    redFlags: ["Dark or black stoma: ischaemia or necrosis.", "No output with vomiting and distension: obstruction.", "High output with AKI and low magnesium."],
+    consultantAsks: ["How do you tell an ileostomy from a colostomy?", "What are the complications of stomas?", "How do you manage a high-output ileostomy?"],
+    sourceIds: ["wcet-ostomy-2020", "nice-ng180"],
+    sections: [
+      s("types", "Types and indications", ["- End colostomy: after abdominoperineal resection (permanent) or Hartmann's procedure (sigmoid colectomy for perforated diverticulitis or obstructing cancer, with later reversal possible).", "- Loop colostomy: defunctioning distal obstruction or perineal sepsis.", "- End ileostomy: after panproctocolectomy or subtotal colectomy (ulcerative colitis, familial adenomatous polyposis, Crohn's).", "- Loop ileostomy: to protect a low anterior resection anastomosis or ileal pouch; reversed after 2 to 3 months.", "- Urostomy (ileal conduit): after cystectomy.", "- Feeding stomas: gastrostomy, jejunostomy.", "- Other: mucous fistula, double-barrelled stomas."]),
+      s("preop", "Pre-operative preparation", ["- Counselling by a stoma care nurse: what to expect, body image, diet, work, sex, religion (for example prayer and fasting needs).", "- Siting: marked pre-operatively with the patient sitting, standing and lying, away from skin folds, scars, bony prominences and belt line, within the rectus muscle, visible to the patient."]),
+      s("complications", "Complications", ["- Early: ischaemia and necrosis, retraction, high output, peristomal skin irritation (leakage of effluent; worse with ileostomy), mucocutaneous separation, parastomal abscess, obstruction (food bolus, adhesions).", "- Late: parastomal hernia (common, especially colostomy; prophylactic mesh considered), prolapse, stenosis, retraction, skin problems (contact dermatitis, candida, pyoderma gangrenosum in IBD), varices in portal hypertension, recurrence of disease (Crohn's), psychological and sexual problems.", "- Metabolic: dehydration, hyponatraemia, hypomagnesaemia, AKI, renal stones (uric acid, oxalate), gallstones after ileal resection."]),
+      s("reversal", "Stoma reversal", ["- Loop ileostomy closure usually 6 to 12 weeks after the primary operation, once a contrast enema confirms the distal anastomosis has healed.", "- Hartmann's reversal is a major operation, often 3 to 6 months later; many older patients never have it.", "- After reversal of a loop ileostomy, many patients have low anterior resection syndrome (urgency, frequency, clustering), which improves over months with loperamide, fibre and pelvic floor training.", "- Complications of reversal: anastomotic leak, ileus, wound infection, incisional hernia at the old stoma site."]),
+      s("management", "Management", ["- Appliances: one-piece or two-piece, drainable bags for ileostomy, closed bags for colostomy, convex systems for retracted stomas; template to cut the flange to size.", "- Skin care: protect with barrier films; treat dermatitis and fungal infection; review fit to stop leaks.", "- High output: identify cause (intra-abdominal sepsis, C. difficile, drugs such as metoclopramide, partial obstruction); restrict oral hypotonic fluids to about 500 to 1000 mL, give oral rehydration solution (St Mark's solution), loperamide (high dose, before meals), codeine, PPI; IV fluids and magnesium as needed.", "- Diet: small regular meals, chew well; avoid high-fibre foods that cause blockage with ileostomies initially.", "- Support groups and ongoing stoma nurse follow-up; reversal planning for temporary stomas."]),
+    ],
+  }),
+];
+
+export const moreLSurgeryDeep: Record<string, ArticleSection[]> = Object.fromEntries(moreLSurgeryArticles.map((x) => [x.slug, x.sections]));

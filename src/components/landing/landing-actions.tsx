@@ -1,59 +1,56 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/context/auth-context";
+
+/** Where a first-time visitor lands: five questions, no sign-up. */
+export const FIRST_RUN_HREF = "/practice/session?count=5&first=1";
 
 export function LandingActions({ compact = false, inverted = false }: { compact?: boolean; inverted?: boolean }) {
   const router = useRouter();
   const { session, ready, goAnonymous } = useAuth();
 
-  const enterGuest = () => {
-    if (!session) goAnonymous();
-    router.push("/dashboard");
+  const start = () => {
+    if (!session) {
+      goAnonymous();
+      router.push(FIRST_RUN_HREF);
+    } else {
+      router.push("/dashboard");
+    }
   };
 
   if (compact) {
     return session ? (
-      <Link href="/dashboard" className="inline-flex min-h-11 items-center gap-2 rounded-[10px] bg-accent px-4 text-sm font-semibold text-accent-foreground">
-        Open workspace <ArrowRight aria-hidden="true" className="h-4 w-4" />
+      <Link href="/dashboard" className="inline-flex min-h-11 items-center gap-2 rounded-[6px] bg-accent px-4 text-sm font-semibold text-accent-foreground">
+        Continue
       </Link>
     ) : (
-      <div className="flex items-center gap-2">
-        <Link href="/sign-in" className="hidden min-h-11 items-center px-2 text-sm font-semibold text-foreground sm:inline-flex">Sign in</Link>
-        <button type="button" onClick={enterGuest} disabled={!ready} className="inline-flex min-h-11 items-center gap-2 rounded-[10px] bg-accent px-4 text-sm font-semibold text-accent-foreground disabled:opacity-60">
-          Try Orizon <ArrowRight aria-hidden="true" className="h-4 w-4" />
-        </button>
-      </div>
+      <Link href="/sign-in" className="inline-flex min-h-11 items-center px-3 text-sm font-semibold text-foreground">Sign in</Link>
     );
   }
 
   return (
-    <div className="flex flex-col gap-3 sm:flex-row">
+    <div className="flex flex-col items-start gap-3">
       <button
         type="button"
-        onClick={enterGuest}
+        onClick={start}
         disabled={!ready}
         className={cn(
-          "inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] px-5 text-sm font-semibold transition-colors disabled:opacity-60",
-          inverted ? "bg-white text-brand hover:bg-white/90" : "bg-accent text-accent-foreground hover:bg-accent/90",
+          "inline-flex min-h-14 items-center justify-center gap-2 rounded-[6px] px-7 text-base font-bold transition-colors disabled:opacity-60",
+          inverted ? "bg-white text-accent" : "bg-accent text-accent-foreground hover:bg-[color-mix(in_srgb,var(--accent)_88%,black)]",
         )}
       >
-        {session ? "Open workspace" : "Try as guest"}
-        <ArrowRight aria-hidden="true" className="h-4 w-4" />
+        {session ? "Continue where you left off" : "Start the 5 questions"}
       </button>
       {!session ? (
-        <Link
-          href="/sign-in"
-          className={cn(
-            "inline-flex min-h-12 items-center justify-center rounded-[10px] border px-5 text-sm font-semibold transition-colors",
-            inverted ? "border-white/30 text-white hover:bg-white/10" : "border-border bg-surface text-foreground hover:bg-surface-subtle",
-          )}
-        >
-          Sign in or create account
-        </Link>
+        <p className={cn("text-sm", inverted ? "text-white/70" : "text-muted")}>
+          Have an account?{" "}
+          <Link href="/sign-in" className={cn("font-semibold underline underline-offset-4", inverted ? "text-white" : "text-foreground")}>
+            Sign in
+          </Link>
+        </p>
       ) : null}
     </div>
   );

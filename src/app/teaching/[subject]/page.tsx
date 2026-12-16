@@ -122,7 +122,7 @@ export default function SubjectCasePage({
       >
         <div className="mx-auto w-full max-w-5xl space-y-7">
           <PageHeader
-            eyebrow="Teaching bank"
+            eyebrow="AI practice, not checked"
             title={subjectInfo.name}
             description="Select a difficulty to generate a three-question practice session."
             actions={
@@ -132,9 +132,9 @@ export default function SubjectCasePage({
             }
           />
 
-          <Notice title="Generated session" tone="info">
-            The cases and explanations are created when you begin. Treat them as formative study
-            material and verify clinical details against current guidance.
+          <Notice title="AI practice, not checked" tone="warning">
+            An AI writes these cases when you begin. They have no source and nobody has checked
+            them, so check anything you want to remember against a guideline.
           </Notice>
 
           <fieldset>

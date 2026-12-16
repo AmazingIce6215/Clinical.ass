@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { aiJsonCompletion, AI_MODELS } from "@/lib/ai";
 import type { ClassicPresentation, PatientCase } from "@/lib/types";
+import { guardRequest } from "@/lib/api-guard";
+import { scrubDeep } from "@/lib/rounds/deidentify";
 
 export const maxDuration = 60;
 
@@ -19,8 +21,10 @@ Rules:
 - If data is missing, note it was not assessed`;
 
 export async function POST(request: Request) {
+  const blocked = guardRequest(request, "ai-heavy", "classic/present");
+  if (blocked) return blocked;
   try {
-    const body = (await request.json()) as { patientCase: PatientCase };
+    const body = scrubDeep(await request.json()) as { patientCase: PatientCase };
     const { patientCase } = body;
 
     const userPrompt = `Patient case collected by student:\n${JSON.stringify(patientCase, null, 2)}\n\nGenerate a ward-round case presentation.`;

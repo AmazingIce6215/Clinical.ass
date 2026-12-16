@@ -48,17 +48,26 @@ export const ckdEpi2021: CalculatorDefinition = {
       id: "creatinine",
       label: "Serum creatinine",
       type: "number",
-      suffix: "µmol/L",
-      min: 20,
+      min: 0.1,
       max: 2000,
-      step: 0.1,
-      helpText: "IDMS-traceable creatinine in µmol/L.",
+      step: 0.01,
+      helpText: "IDMS-traceable creatinine, in the unit chosen below (µmol/L unless you pick mg/dL).",
+    },
+    {
+      id: "creatinine_unit",
+      label: "Creatinine unit",
+      type: "select",
+      required: false,
+      options: [
+        { label: "µmol/L", value: "umol", points: 0 },
+        { label: "mg/dL", value: "mgdl", points: 0 },
+      ],
     },
   ],
   calculate: (values) => {
     const age = asNumber(values.age);
-    const scrUmol = asNumber(values.creatinine);
-    const scr = scrUmol / 88.4; // mg/dL
+    const raw = asNumber(values.creatinine);
+    const scr = values.creatinine_unit === "mgdl" ? raw : raw / 88.4; // mg/dL
     const female = values.sex === "female";
     const kappa = female ? 0.7 : 0.9;
     const alpha = female ? -0.241 : -0.302;
@@ -97,7 +106,7 @@ export const ckdEpi2021: CalculatorDefinition = {
       details: [
         { label: "Sex", value: String(values.sex) },
         { label: "Age", value: `${age}` },
-        { label: "Creatinine", value: `${scrUmol} µmol/L` },
+        { label: "Creatinine", value: values.creatinine_unit === "mgdl" ? `${raw} mg/dL` : `${raw} µmol/L` },
         { label: "eGFR", value: `${roundTo(egfr, 1)}` },
       ],
       recommendations: [

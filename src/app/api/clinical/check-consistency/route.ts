@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { aiJsonCompletion, AI_MODELS } from "@/lib/ai";
 import type { PatientCase } from "@/lib/types";
+import { guardRequest } from "@/lib/api-guard";
+import { scrubDeep } from "@/lib/rounds/deidentify";
 
 export const maxDuration = 30;
 
@@ -70,8 +72,10 @@ function buildPatientSummary(caseData: PatientCase): string {
 }
 
 export async function POST(request: Request) {
+  const blocked = guardRequest(request, "ai", "clinical/check-consistency");
+  if (blocked) return blocked;
   try {
-    const body = (await request.json()) as {
+    const body = scrubDeep(await request.json()) as {
       patientCase: PatientCase;
     };
 
