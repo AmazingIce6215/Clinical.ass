@@ -250,8 +250,8 @@ const MAP: MapSpecialtySource[] = [
       "*Depression", "*Self-harm and suicide risk|self-harm-suicide-risk", "*Schizophrenia and first-episode psychosis|schizophrenia",
       "*Bipolar disorder", "*Alcohol withdrawal and Wernicke's encephalopathy|alcohol-withdrawal", "*Delirium",
       "*Psychotropic emergencies", "*Anxiety disorders", "*Mental state examination", "Obsessive-compulsive disorder", "PTSD",
-      "Eating disorders", "Personality disorders", "Substance use disorders", "Dementia in psychiatry", "Child and adolescent psychiatry",
-      "Somatic symptom disorders", "Postnatal depression and psychosis", "Sleep disorders", "Mental health law in Sri Lanka",
+      "Eating disorders", "Personality disorders", "Substance use disorders", "Dementia in psychiatry|dementia", "Child and adolescent psychiatry",
+      "Somatic symptom disorders", "Postnatal depression and psychosis|perinatal-mental-health", "Sleep disorders", "Mental health law in Sri Lanka",
     ],
   },
   {
