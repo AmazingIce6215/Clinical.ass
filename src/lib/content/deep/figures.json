@@ -138,5 +138,34 @@
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
       }
     ]
+  },
+  "thalassaemia": {
+    "investigations": [
+      {
+        "src": "/figures/target-cells.jpg",
+        "alt": "Blood film with many red cells showing a central dark spot inside a pale ring",
+        "caption": "Target cells (codocytes) on a blood film: red cells with a central dense spot, seen in thalassaemia, liver disease and after splenectomy.",
+        "credit": "Prof. Osaro Erhabor",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Target_cells.jpg",
+        "width": 900,
+        "height": 720,
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    ]
+  },
+  "malaria": {
+    "investigations": [
+      {
+        "src": "/figures/falciparum-rings.jpg",
+        "alt": "Thin blood film with small ring-shaped parasites inside red blood cells",
+        "caption": "Plasmodium falciparum ring forms on a thin blood film. Several rings per cell and high parasitaemia suggest falciparum.",
+        "credit": "MichaelZahniser",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Plasmodium_falciparum_(malaria)_parasite_in_blood.jpg",
+        "width": 900,
+        "height": 900
+      }
+    ]
   }
 }
