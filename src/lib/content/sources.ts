@@ -406,6 +406,13 @@ const list: Source[] = [
   { id: "sackett-ebm-1996", publisher: "BMJ", title: "Sackett DL et al. Evidence based medicine: what it is and what it isn't", year: 1996, url: "https://doi.org/10.1136/bmj.312.7023.71" },
   { id: "grade-2008", publisher: "BMJ", title: "Guyatt GH et al. GRADE: an emerging consensus on rating quality of evidence and strength of recommendations", year: 2008, url: "https://doi.org/10.1136/bmj.39489.470347.AD" },
   { id: "ocebm-2011", publisher: "Oxford Centre for Evidence-Based Medicine", title: "OCEBM levels of evidence", year: 2011, url: "https://www.cebm.ox.ac.uk/resources/levels-of-evidence/ocebm-levels-of-evidence" },
+  { id: "interpol-dvi", publisher: "INTERPOL", title: "Disaster Victim Identification (DVI) Guide", url: "https://www.interpol.int/en/How-we-work/Forensics/Disaster-Victim-Identification-DVI" },
+  { id: "who-ipv-2013", publisher: "WHO", title: "Responding to intimate partner violence and sexual violence against women: WHO clinical and policy guidelines", year: 2013, url: "https://www.who.int/publications/i/item/9789241548595" },
+  { id: "sl-pdva-2005", publisher: "Government of Sri Lanka", title: "Prevention of Domestic Violence Act (No. 34 of 2005)", year: 2005, url: "https://www.lawnet.gov.lk/" },
+  { id: "sl-motor-traffic-act", publisher: "Government of Sri Lanka", title: "Motor Traffic Act (as amended): driving under the influence of liquor or drugs", url: "https://www.lawnet.gov.lk/" },
+  { id: "sl-firearms-ordinance", publisher: "Government of Sri Lanka", title: "Firearms Ordinance (No. 33 of 1916, as amended)", url: "https://www.lawnet.gov.lk/" },
+  { id: "who-burns-2023", publisher: "WHO", title: "Burns: fact sheet", year: 2023, url: "https://www.who.int/news-room/fact-sheets/detail/burns" },
+  { id: "montgomery-2015", publisher: "UK Supreme Court", title: "Montgomery v Lanarkshire Health Board [2015] UKSC 11", year: 2015, url: "https://www.supremecourt.uk/cases/uksc-2013-0136" },
 ];
 
 export const SOURCES: Record<string, Source> = Object.fromEntries(list.map((s) => [s.id, s]));

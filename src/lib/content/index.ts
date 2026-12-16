@@ -32,6 +32,7 @@ import { moreIQuestions } from "./questions/more-i";
 import { moreJQuestions } from "./questions/more-j";
 import { moreKQuestions } from "./questions/more-k";
 import { moreKArticles } from "./articles/more-k";
+import { moreLForensicArticles } from "./articles/more-l-forensic";
 import { moreLCommunityArticles } from "./articles/more-l-community";
 import { moreLPsychArticles } from "./articles/more-l-psych";
 import { moreLGynArticles } from "./articles/more-l-gyn";
@@ -57,7 +58,7 @@ import { SUBJECT_PAPER, type Article, type ErpmPaper, type Question, type Subjec
 export * from "./types";
 export { SOURCES, getSource, formatSource } from "./sources";
 
-const BASE_ARTICLES: Article[] = [...paper1Articles, ...paper1MoreArticles, ...paper2Articles, ...paper2MoreArticles, ...paper3Articles, ...paper3MoreArticles, ...coreAArticles, ...coreBArticles, ...coreCArticles, ...coreDArticles, ...coreEArticles, ...coreFArticles, ...coreGArticles, ...moreHArticles, ...moreIArticles, ...moreJArticles, ...moreKArticles, ...moreLCommunityArticles, ...moreLPsychArticles, ...moreLGynArticles, ...moreLObsArticles, ...moreLEntEyeArticles, ...moreLVascUroArticles, ...moreLOrthoArticles, ...moreLSurgeryArticles, ...moreLPaedsBArticles, ...moreLPaedsAArticles, ...moreLNeoArticles, ...moreLElderlyArticles, ...moreLAcuteArticles, ...moreLRheumDermArticles, ...moreLNeuroArticles, ...moreLToxArticles, ...moreLInfectArticles, ...moreLHaemArticles, ...moreLEndoArticles];
+const BASE_ARTICLES: Article[] = [...paper1Articles, ...paper1MoreArticles, ...paper2Articles, ...paper2MoreArticles, ...paper3Articles, ...paper3MoreArticles, ...coreAArticles, ...coreBArticles, ...coreCArticles, ...coreDArticles, ...coreEArticles, ...coreFArticles, ...coreGArticles, ...moreHArticles, ...moreIArticles, ...moreJArticles, ...moreKArticles, ...moreLForensicArticles, ...moreLCommunityArticles, ...moreLPsychArticles, ...moreLGynArticles, ...moreLObsArticles, ...moreLEntEyeArticles, ...moreLVascUroArticles, ...moreLOrthoArticles, ...moreLSurgeryArticles, ...moreLPaedsBArticles, ...moreLPaedsAArticles, ...moreLNeoArticles, ...moreLElderlyArticles, ...moreLAcuteArticles, ...moreLRheumDermArticles, ...moreLNeuroArticles, ...moreLToxArticles, ...moreLInfectArticles, ...moreLHaemArticles, ...moreLEndoArticles];
 
 /** Full AMBOSS-style sections live in ./deep and replace the short ones where written. */
 export const ARTICLES: Article[] = BASE_ARTICLES.map((a) => {
