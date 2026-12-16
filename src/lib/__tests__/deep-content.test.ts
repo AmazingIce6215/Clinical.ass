@@ -17,7 +17,7 @@ describe("full-length articles", () => {
     for (const [slug, sections] of Object.entries(DEEP_SECTIONS)) {
       const ids = sections.map((s) => s.id);
       expect({ slug, dupes: ids.length - new Set(ids).size }).toEqual({ slug, dupes: 0 });
-      expect(sections.length).toBeGreaterThanOrEqual(5);
+      expect({ slug, enough: sections.length >= 5 }).toEqual({ slug, enough: true });
       for (const s of sections) expect(s.body.length).toBeGreaterThan(0);
     }
   });
